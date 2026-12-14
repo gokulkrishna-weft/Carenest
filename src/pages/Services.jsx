@@ -1,20 +1,27 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import {
+  ArrowRight,
   ArrowUpRight,
   BadgeCheck,
+  CalendarCheck,
   CalendarDays,
+  Check,
   ChevronRight,
   ClipboardCheck,
   Clock,
+  House,
+  Moon,
   Phone,
   PhoneCall,
   ReceiptText,
+  Sun,
   UserRound,
 } from 'lucide-react'
 import { photo, site, waLink } from '../data/site'
-import { getService, services } from '../data/services'
+import { categories, getService, services } from '../data/services'
 import Icon, { WhatsAppIcon } from '../components/Icon'
-import { CheckList, Faq, PageHero, Seo } from '../components/Shared'
+import { Faq, Seo } from '../components/Shared'
+import useReveal from '../lib/useReveal'
 import EnquiryForm from '../components/EnquiryForm'
 
 /* Every service is a full-photo tile, two to a row. */
@@ -257,107 +264,186 @@ export function Services() {
   )
 }
 
+/* How a booking option reads at a glance */
+function optionIcon(o) {
+  const t = o.toLowerCase()
+  if (t.includes('live-in') || t.includes('24')) return House
+  if (t.includes('night')) return Moon
+  if (t.includes('day')) return Sun
+  if (t.includes('shift') || t.includes('hour')) return Clock
+  return CalendarCheck
+}
+
+const START = [
+  { title: 'Send a request', text: 'The form, a call or WhatsApp. It takes about two minutes.' },
+  { title: 'A coordinator calls you', text: 'Usually within 30 minutes, to understand what is needed.' },
+  { title: 'Free nurse assessment', text: 'At home, before any care starts. You get a written quote.' },
+]
+
 export function ServiceDetail() {
+  useReveal()
   const { slug } = useParams()
   const service = getService(slug)
   if (!service) return <Navigate to="/services" replace />
-  const others = services.filter((s) => s.slug !== slug).slice(0, 3)
+  const category = categories.find((c) => c.slug === service.category)
+  const idx = services.findIndex((s) => s.slug === slug)
+  const others = [1, 2, 3].map((n) => services[(idx + n) % services.length])
+  const ask = `Hello Carenest, I would like to ask about ${service.name.toLowerCase()}.`
 
   return (
     <>
       <Seo title={`${service.name} in Dubai`} description={`${service.short} ${service.lead}`} />
-      <PageHero
-        crumbs={[{ label: 'Services', to: '/services' }, { label: service.name }]}
-        title={`${service.name} in ${site.city}`}
-        lede={service.lead}
-      >
-        <div className="btn-row" style={{ marginTop: '0.5rem' }}>
-          <a className="btn btn-primary" href="#enquire">
-            Request {service.name.toLowerCase()}
-          </a>
-          <a
-            className="btn btn-wa"
-            href={waLink(`Hello Carenest, I would like to ask about ${service.name.toLowerCase()}.`)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <WhatsAppIcon size={20} />
-            Ask on WhatsApp
-          </a>
-        </div>
-      </PageHero>
 
-      <section className="section">
-        <div className="wrap detail">
-          <article className="detail-main">
-            <div className="detail-photo">
-              <img src={photo(service.photo, 1200, 720)} alt={service.alt} />
+      {/* The tile from the services page, grown into the page */}
+      <section className="sd-top">
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link to="/services">Services</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">{service.name}</span>
+          </nav>
+
+          <div className="sd-hero">
+            <img className="sd-hero-bg" src={photo(service.photo, 1800, 1000)} alt={service.alt} />
+            <div className="sd-hero-copy">
+              <div className="sd-hero-tags">
+                <span className="sd-hero-icon">
+                  <Icon name={service.icon} size={24} />
+                </span>
+                {category && <span className="sd-tag">{category.label}</span>}
+              </div>
+              <h1>{service.name}</h1>
+              <p>{service.lead}</p>
+              <div className="sd-hero-actions">
+                <a className="btn btn-light" href="#enquire">
+                  Request {service.name.toLowerCase()}
+                </a>
+                <a className="btn btn-wa" href={waLink(ask)} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon size={20} />
+                  Ask on WhatsApp
+                </a>
+              </div>
             </div>
-            <p className="lede" style={{ maxWidth: 'none' }}>
+            <ul className="sd-hero-facts" aria-label="Before care starts">
+              <li>
+                <BadgeCheck size={20} aria-hidden="true" />
+                DHA-licensed clinicians
+              </li>
+              <li>
+                <ClipboardCheck size={20} aria-hidden="true" />
+                Free nurse assessment first
+              </li>
+              <li>
+                <ReceiptText size={20} aria-hidden="true" />
+                Written quote before care starts
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="sd-body-section">
+        <div className="wrap sd-body">
+          <div className="sd-main">
+            <p className="sd-summary" data-reveal>
               {service.summary}
             </p>
 
-            <div className="detail-cols">
-              <div>
-                <h2>What is included</h2>
-                <CheckList items={service.includes} />
-              </div>
-              <div>
-                <h2>Who it helps</h2>
-                <CheckList items={service.whoFor} />
-              </div>
-            </div>
-
-            <div className="detail-options">
-              <h2>Ways to book</h2>
-              <ul>
-                {service.options.map((o) => (
-                  <li key={o}>{o}</li>
+            <div className="sd-block" data-reveal>
+              <h2>What is included</h2>
+              <ul className="sd-includes">
+                {service.includes.map((item) => (
+                  <li key={item}>
+                    <span className="sd-tick">
+                      <Check size={16} strokeWidth={3} aria-hidden="true" />
+                    </span>
+                    {item}
+                  </li>
                 ))}
               </ul>
-              <p className="muted small">
-                Cost depends on hours and the skill level needed. You get a written quote after a free nurse
-                assessment. <Link className="text-link" to="/care-plans">Compare care plans</Link>
+            </div>
+
+            <div className="sd-block" data-reveal>
+              <h2>Who it helps</h2>
+              <ul className="sd-who">
+                {service.whoFor.map((w) => (
+                  <li key={w}>
+                    <UserRound size={22} aria-hidden="true" />
+                    <span>{w}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="sd-block" data-reveal>
+              <h2>Ways to book</h2>
+              <ul className="sd-options">
+                {service.options.map((o) => {
+                  const OptionIcon = optionIcon(o)
+                  return (
+                    <li key={o}>
+                      <OptionIcon size={24} aria-hidden="true" />
+                      <b>{o}</b>
+                    </li>
+                  )
+                })}
+              </ul>
+              <p className="sd-price">
+                The cost depends on the hours and the skill level needed. A nurse assesses at home for free, then
+                you get a written quote. <Link to="/care-plans">Compare care plans</Link>
               </p>
             </div>
 
-            <div>
-              <h2 style={{ marginBottom: '1.5rem' }}>Common questions</h2>
+            <div className="sd-block" data-reveal>
+              <h2>How it starts</h2>
+              <ol className="sd-start">
+                {START.map((step, i) => (
+                  <li key={step.title}>
+                    <span className="sd-num">{i + 1}</span>
+                    <b>{step.title}</b>
+                    <span>{step.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="sd-block" data-reveal>
+              <h2>Common questions</h2>
               <Faq items={service.faqs} />
             </div>
-          </article>
+          </div>
 
-          <aside className="detail-side" id="enquire">
-            <EnquiryForm compact defaultService={service.name} heading={`Request ${service.name.toLowerCase()}`} />
-            <a className="detail-call" href={site.phoneHref}>
-              <Phone size={20} aria-hidden="true" />
+          <aside className="sd-side" id="enquire">
+            <div className="sd-form">
+              <EnquiryForm compact defaultService={service.name} heading={`Request ${service.name.toLowerCase()}`} />
+            </div>
+            <a className="sd-call" href={site.phoneHref}>
+              <span className="sd-call-icon">
+                <PhoneCall size={20} aria-hidden="true" />
+              </span>
               <span>
-                Prefer to talk? <b>{site.phone}</b>
+                Prefer to talk?
+                <b>{site.phone}</b>
               </span>
             </a>
           </aside>
         </div>
       </section>
 
-      <section className="section section-tint">
+      <section className="section sd-more-section">
         <div className="wrap">
-          <div className="section-head">
-            <h2>Often combined with</h2>
+          <div className="sd-more-head">
+            <h2>Families often add</h2>
+            <Link className="sd-all" to="/services">
+              All services
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-          <ul className="svc-list svc-list-3">
+          <ul className="bento sd-more">
             {others.map((s) => (
-              <li key={s.slug}>
-                <Link to={`/services/${s.slug}`}>
-                  <span className="svc-icon">
-                    <Icon name={s.icon} size={22} />
-                  </span>
-                  <span className="svc-text">
-                    <span className="svc-name">{s.name}</span>
-                    <span className="svc-short">{s.short}</span>
-                  </span>
-                  <ChevronRight className="svc-chev" size={20} aria-hidden="true" />
-                </Link>
-              </li>
+              <Tile key={s.slug} slug={s.slug} />
             ))}
           </ul>
         </div>

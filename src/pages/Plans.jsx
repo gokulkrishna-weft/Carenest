@@ -4,6 +4,7 @@ import { site, waLink } from '../data/site'
 import { faqs, offers, plans } from '../data/content'
 import { WhatsAppIcon } from '../components/Icon'
 import { CheckList, Faq, Seo } from '../components/Shared'
+import useReveal from '../lib/useReveal'
 
 /* How much of the day each plan covers, drawn as a 24-hour dial */
 const DIAL = {
@@ -89,6 +90,7 @@ const OFFER_TAGS = [
 ]
 
 export default function Plans() {
+  useReveal()
   return (
     <>
       <Seo
@@ -136,11 +138,11 @@ export default function Plans() {
 
       <section className="section pl-compare-section">
         <div className="wrap">
-          <div className="pl-head">
+          <div className="pl-head" data-reveal-stagger>
             <h2>Compare the plans</h2>
             <p className="lede">Every plan includes a free nurse assessment and one coordinator you can call.</p>
           </div>
-          <div className="pl-table-wrap">
+          <div className="pl-table-wrap" data-reveal>
             <table className="pl-table">
               <thead>
                 <tr>
@@ -174,11 +176,11 @@ export default function Plans() {
 
       <section className="section pl-offers-section">
         <div className="wrap">
-          <div className="pl-head">
+          <div className="pl-head" data-reveal-stagger>
             <h2>Current offers</h2>
             <p className="lede">Ask your coordinator which ones apply to your family.</p>
           </div>
-          <ul className="pl-offers">
+          <ul className="pl-offers" data-reveal-stagger="left">
             {offers.map((o, i) => {
               const t = OFFER_TAGS[i % OFFER_TAGS.length]
               return (
@@ -199,10 +201,10 @@ export default function Plans() {
       </section>
 
       <section className="section">
-        <div className="wrap pl-billing">
+        <div className="wrap pl-billing" data-reveal-stagger>
           <div>
             <h2>How pricing works</h2>
-            <ol className="pl-price-steps">
+            <ol className="pl-price-steps" data-reveal-stagger>
               <li>
                 <b>A free visit at home</b>
                 <span>A nurse sees what is needed before any price is given.</span>
@@ -236,7 +238,7 @@ export default function Plans() {
 
       <section className="pl-end-section">
         <div className="wrap">
-          <div className="pl-end">
+          <div className="pl-end" data-reveal="zoom">
             <div>
               <h2>Get a written quote</h2>
               <p>Tell us what you need. A coordinator calls, usually {site.callbackPromise}, and books the free nurse visit.</p>

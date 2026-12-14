@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowUpRight, ChevronRight, Clock } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, ChevronRight, Clock, Info } from 'lucide-react'
 import { photo, waLink } from '../data/site'
 import { WhatsAppIcon } from '../components/Icon'
 import { getPost, posts } from '../data/content'
-import { CtaBand, PageHero, Seo } from '../components/Shared'
+import { PageHero, Seo } from '../components/Shared'
+import useReveal from '../lib/useReveal'
 
 const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -13,6 +14,7 @@ function readTime(p) {
 }
 
 export function Resources() {
+  useReveal()
   const categories = ['All', ...new Set(posts.map((p) => p.category))]
   const [cat, setCat] = useState('All')
   const list = cat === 'All' ? posts : posts.filter((p) => p.category === cat)
@@ -79,7 +81,7 @@ export function Resources() {
           )}
 
           {rest.length > 0 && (
-            <ul className="rs-grid">
+            <ul className="rs-grid" data-reveal-stagger>
               {rest.map((p) => (
                 <li key={p.slug}>
                   <Link to={`/resources/${p.slug}`} className="rs-card">
@@ -103,7 +105,7 @@ export function Resources() {
 
       <section className="section rs-ask-section">
         <div className="wrap rs-ask-band">
-          <div className="rs-ask-copy">
+          <div className="rs-ask-copy" data-reveal="left">
             <h2>Have a question a guide does not answer?</h2>
             <p className="lede">Ask on WhatsApp. A nurse from our team replies, usually within minutes during the day.</p>
             <div className="btn-row">
@@ -116,7 +118,7 @@ export function Resources() {
               </Link>
             </div>
           </div>
-          <div className="rs-chat" aria-hidden="true">
+          <div className="rs-chat" aria-hidden="true" data-reveal-stagger="right">
             <p className="rs-chat-out">
               My father gets dizzy when he stands up after his nap. Is that something to worry about?
               <small>4:12 pm</small>
@@ -132,25 +134,136 @@ export function Resources() {
   )
 }
 
+const slugify = (t) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+
+/* Follows the reader: fills the thin bar at the top of the window and
+   reports which section of the guide is being read */
+function useReading(bar, body, ids) {
+  const [active, setActive] = useState(ids[0])
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const el = body.current
+      if (!el) return
+      const line = window.innerHeight * 0.35
+      const r = el.getBoundingClientRect()
+      const done = Math.min(1, Math.max(0, (line - r.top) / Math.max(1, r.height)))
+      if (bar.current) bar.current.style.transform = `scaleX(${done})`
+      let current = ids[0]
+      for (const id of ids) {
+        const h = document.getElementById(id)
+        if (h && h.getBoundingClientRect().top <= line) current = id
+      }
+      setActive((prev) => (prev === current ? prev : current))
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [bar, body, ids])
+  return active
+}
+
 export function Article() {
+  useReveal()
   const { slug } = useParams()
   const post = getPost(slug)
+  const bar = useRef(null)
+  const body = useRef(null)
+  const headings = useMemo(() => (post ? post.body.filter((b) => b.h).map((b) => ({ id: slugify(b.h), label: b.h })) : []), [post])
+  const ids = useMemo(() => headings.map((h) => h.id), [headings])
+  const active = useReading(bar, body, ids)
   if (!post) return <Navigate to="/resources" replace />
-  const more = posts.filter((p) => p.slug !== slug).slice(0, 2)
+  const idx = posts.findIndex((p) => p.slug === slug)
+  const more = [1, 2, 3].map((n) => posts[(idx + n) % posts.length]).filter((p) => p.slug !== slug)
+  const ask = `Hello Carenest, I read your guide "${post.title}" and have a question.`
 
   return (
     <>
       <Seo title={post.title} description={post.excerpt} />
-      <PageHero crumbs={[{ label: 'Resources', to: '/resources' }, { label: post.category }]} title={post.title} lede={post.excerpt}>
-        <span className="post-meta">
-          {fmt(post.date)}, {post.minutes} minute read, reviewed by the Carenest nursing team
-        </span>
-      </PageHero>
-      <article className="section">
-        <div className="wrap-narrow prose">
-          <img className="prose-photo" src={photo(post.photo, 1200, 640)} alt="" />
+      <div className="ar-progress" aria-hidden="true">
+        <span ref={bar} />
+      </div>
+
+      <header className="ar-top">
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <Link to="/resources">Resources</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">{post.category}</span>
+          </nav>
+          <div className="ar-head">
+            <span className="rs-cat">{post.category}</span>
+            <h1>{post.title}</h1>
+            <p className="ar-excerpt">{post.excerpt}</p>
+            <ul className="ar-meta">
+              <li>
+                <Clock size={18} aria-hidden="true" />
+                {post.minutes} minute read
+              </li>
+              <li>
+                <CalendarDays size={18} aria-hidden="true" />
+                {fmt(post.date)}
+              </li>
+              <li>
+                <BadgeCheck size={18} aria-hidden="true" />
+                Reviewed by the Carenest nursing team
+              </li>
+            </ul>
+          </div>
+          <div className="ar-photo">
+            <img src={photo(post.photo, 1800, 820)} alt="" />
+          </div>
+        </div>
+      </header>
+
+      <div className="wrap ar-layout">
+        {headings.length > 1 && (
+          <aside className="ar-side">
+            <nav className="ar-toc" aria-label="In this guide">
+              <p>In this guide</p>
+              <ol>
+                {headings.map((h) => (
+                  <li key={h.id}>
+                    <a href={`#${h.id}`} className={active === h.id ? 'is-active' : undefined}>
+                      {h.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <a className="ar-ask" href={waLink(ask)} target="_blank" rel="noreferrer">
+              <WhatsAppIcon size={22} />
+              <span>
+                <b>Ask a nurse</b>
+                Free advice on WhatsApp
+              </span>
+            </a>
+          </aside>
+        )}
+
+        <article className="ar-body" ref={body}>
           {post.body.map((block, i) => {
-            if (block.h) return <h2 key={i}>{block.h}</h2>
+            if (block.h)
+              return (
+                <h2 key={i} id={slugify(block.h)}>
+                  {block.h}
+                </h2>
+              )
             if (block.ul)
               return (
                 <ul key={i}>
@@ -161,36 +274,63 @@ export function Article() {
               )
             return <p key={i}>{block.p}</p>
           })}
-          <p className="prose-note">
-            This guide is general information and is not a substitute for advice from your own doctor.
+          <p className="ar-note">
+            <Info size={20} aria-hidden="true" />
+            This guide is general information and is not a substitute for advice from your own doctor. In an
+            emergency, call 998.
           </p>
-        </div>
-      </article>
-      <section className="section section-tint">
-        <div className="wrap-narrow">
-          <div className="section-head">
-            <h2>Keep reading</h2>
+        </article>
+      </div>
+
+      <section className="section ar-help-section">
+        <div className="wrap ar-help" data-reveal>
+          <div>
+            <h2>Want a nurse to look at your situation?</h2>
+            <p>
+              Every family is different. A Carenest nurse can visit, assess at home for free and tell you what help
+              makes sense.
+            </p>
           </div>
-          <ul className="post-list" style={{ marginTop: 0 }}>
+          <div className="ar-help-actions">
+            <Link className="btn btn-primary" to="/contact">
+              Request a callback
+            </Link>
+            <a className="btn btn-wa" href={waLink(ask)} target="_blank" rel="noreferrer">
+              <WhatsAppIcon size={20} />
+              Ask on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section ar-more-section">
+        <div className="wrap">
+          <div className="sd-more-head">
+            <h2>Keep reading</h2>
+            <Link className="sd-all" to="/resources">
+              All guides
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="rs-grid ar-more" data-reveal-stagger>
             {more.map((p) => (
               <li key={p.slug}>
-                <Link to={`/resources/${p.slug}`}>
-                  <div className="post-thumb">
-                    <img src={photo(p.photo, 400, 400)} alt="" loading="lazy" />
+                <Link to={`/resources/${p.slug}`} className="rs-card">
+                  <div className="rs-card-photo">
+                    <img src={photo(p.photo, 720, 540)} alt="" loading="lazy" />
                   </div>
-                  <div>
-                    <h3>{p.title}</h3>
-                    <span className="post-meta">{p.minutes} minute read</span>
-                  </div>
-                  <ChevronRight className="svc-chev" size={22} aria-hidden="true" />
+                  <span className="rs-cat">{p.category}</span>
+                  <h3>{p.title}</h3>
+                  <span className="rs-meta">
+                    <Clock size={16} aria-hidden="true" />
+                    {readTime(p)}
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <div style={{ height: 'var(--section)' }} />
-      <CtaBand />
     </>
   )
 }

@@ -16,6 +16,7 @@ import { faqs } from '../data/content'
 import { WhatsAppIcon } from '../components/Icon'
 import { Faq, Seo } from '../components/Shared'
 import WhatsAppDemo from '../components/WhatsAppDemo'
+import useReveal from '../lib/useReveal'
 
 const STEPS = [
   {
@@ -51,6 +52,7 @@ const PROMISES = [
 ]
 
 export default function HowItWorks() {
+  useReveal()
   return (
     <>
       <Seo
@@ -109,7 +111,7 @@ export default function HowItWorks() {
             </ol>
           </div>
 
-          <ul className="hw-promises">
+          <ul className="hw-promises" data-reveal-stagger>
             {PROMISES.map((p) => (
               <li key={p.text}>
                 <p.icon size={22} aria-hidden="true" />
@@ -121,7 +123,7 @@ export default function HowItWorks() {
       </section>
 
       <section className="section hw-wa">
-        <div className="wrap hw-wa-grid">
+        <div className="wrap hw-wa-grid" data-reveal-stagger>
           <div className="hw-wa-copy">
             <h2>You can also do it all on WhatsApp</h2>
             <p className="lede">
@@ -141,14 +143,16 @@ export default function HowItWorks() {
 
       <section className="section">
         <div className="wrap-narrow">
-          <h2 className="hw-faq-title">Common questions</h2>
-          <Faq items={faqs} />
+          <h2 className="hw-faq-title" data-reveal>Common questions</h2>
+          <div data-reveal>
+            <Faq items={faqs} />
+          </div>
         </div>
       </section>
 
       <section className="hw-end-section">
         <div className="wrap">
-          <div className="hw-end">
+          <div className="hw-end" data-reveal="zoom">
             <h2>Ready to start?</h2>
             <p className="lede">Step 1 takes about 2 minutes.</p>
             <div className="btn-row">

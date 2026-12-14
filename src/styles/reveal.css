@@ -1,0 +1,75 @@
+/* Scroll reveal (see src/lib/useReveal.js).
+   Uses opacity and the `translate` / `scale` properties, not `transform`,
+   so existing hover transforms and transitions keep working. */
+
+[data-reveal]:not([data-in]),
+[data-reveal-stagger]:not([data-in]) > * {
+  opacity: 0;
+}
+
+[data-reveal][data-in],
+[data-reveal-stagger][data-in] > * {
+  animation: reveal-up 0.9s var(--rd, 0s) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-reveal='left'][data-in],
+[data-reveal-stagger='left'][data-in] > * {
+  animation-name: reveal-left;
+}
+[data-reveal='right'][data-in],
+[data-reveal-stagger='right'][data-in] > * {
+  animation-name: reveal-right;
+}
+[data-reveal='zoom'][data-in],
+[data-reveal-stagger='zoom'][data-in] > * {
+  animation-name: reveal-zoom;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    translate: -48px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    translate: 48px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes reveal-zoom {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal]:not([data-in]),
+  [data-reveal-stagger]:not([data-in]) > * {
+    opacity: 1;
+  }
+}

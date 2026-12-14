@@ -6,6 +6,7 @@ import { services } from '../data/services'
 import { commitments, faqs, plans, steps, testimonials } from '../data/content'
 import Icon, { WhatsAppIcon } from '../components/Icon'
 import { CtaBand, Faq } from '../components/Shared'
+import useReveal from '../lib/useReveal'
 
 const HEADLINE = 'Skilled healthcare that comes home to your family.'
 
@@ -145,7 +146,7 @@ function ServiceIndex() {
   return (
     <section className="section">
       <div className="wrap">
-        <div className="section-head section-head-split">
+        <div className="section-head section-head-split" data-reveal-stagger>
           <h2>Hospital-standard care, in the comfort of home</h2>
           <p className="muted">
             Eight services, one team. Use one on its own or let us combine them into a single plan with one
@@ -153,7 +154,7 @@ function ServiceIndex() {
           </p>
         </div>
         <div className="svc-index">
-          <ul className="svc-list">
+          <ul className="svc-list" data-reveal-stagger="left">
             {services.map((s, i) => (
               <li key={s.slug}>
                 <Link
@@ -174,7 +175,7 @@ function ServiceIndex() {
               </li>
             ))}
           </ul>
-          <div className="svc-preview" aria-hidden="true">
+          <div className="svc-preview" aria-hidden="true" data-reveal="right">
             <div className="cradle svc-preview-photo">
               {services.map((s, i) => (
                 <img
@@ -198,14 +199,14 @@ function Steps() {
   return (
     <section className="section section-tint">
       <div className="wrap">
-        <div className="section-head section-head-split">
+        <div className="section-head section-head-split" data-reveal-stagger>
           <h2>From your first message to care at home</h2>
           <p className="muted">
             Most families have a nurse or caregiver in place within a day of contacting us. Here is what happens,
             in order.
           </p>
         </div>
-        <ol className="steps">
+        <ol className="steps" data-reveal-stagger>
           {steps.map((s, i) => (
             <li key={s.title}>
               <span className="steps-num">{i + 1}</span>
@@ -215,7 +216,7 @@ function Steps() {
             </li>
           ))}
         </ol>
-        <p style={{ marginTop: '2.5rem' }}>
+        <p style={{ marginTop: '2.5rem' }} data-reveal>
           <Link className="text-link" to="/how-it-works">
             See the full care journey
           </Link>
@@ -229,7 +230,7 @@ function Trust() {
   return (
     <section className="section">
       <div className="wrap trust">
-        <div className="trust-photo">
+        <div className="trust-photo" data-reveal="left">
           <div className="cradle">
             <img
               src={photo('photo-1584515933487-779824d29309', 800, 960)}
@@ -239,8 +240,8 @@ function Trust() {
           </div>
         </div>
         <div className="trust-copy">
-          <h2>You are letting someone into your home. We take that seriously.</h2>
-          <ul className="commit">
+          <h2 data-reveal>You are letting someone into your home. We take that seriously.</h2>
+          <ul className="commit" data-reveal-stagger>
             {commitments.map((c) => (
               <li key={c.title}>
                 <span className="commit-icon">
@@ -253,7 +254,7 @@ function Trust() {
               </li>
             ))}
           </ul>
-          <Link className="text-link" to="/about">
+          <Link className="text-link" to="/about" data-reveal>
             More about how we work
           </Link>
         </div>
@@ -268,7 +269,7 @@ function Voices() {
   return (
     <section className="section section-deep voices">
       <div className="wrap voices-grid">
-        <div>
+        <div data-reveal="left">
           <Quote className="voices-mark" size={44} aria-hidden="true" />
           <h2 className="sr-only">What families say</h2>
           <figure key={i} className="voices-quote">
@@ -281,7 +282,7 @@ function Voices() {
             </figcaption>
           </figure>
         </div>
-        <div className="voices-pick" role="tablist" aria-label="Choose a family story">
+        <div className="voices-pick" data-reveal-stagger="right" role="tablist" aria-label="Choose a family story">
           {testimonials.map((item, n) => (
             <button
               key={item.name}
@@ -304,14 +305,14 @@ function PlansTeaser() {
   return (
     <section className="section">
       <div className="wrap">
-        <div className="section-head section-head-split">
+        <div className="section-head section-head-split" data-reveal-stagger>
           <h2>Care by the visit, by the shift or around the clock</h2>
           <p className="muted">
             Every plan starts with a free nurse assessment and a written quote. You can change or stop a plan with
             a day’s notice.
           </p>
         </div>
-        <div className="plan-row">
+        <div className="plan-row" data-reveal-stagger="zoom">
           {plans.map((p) => (
             <Link key={p.slug} to="/care-plans" className={`plan-mini${p.featured ? ' is-featured' : ''}`}>
               <span className="plan-hours">{p.hours}</span>
@@ -329,6 +330,7 @@ function PlansTeaser() {
 }
 
 export default function Home() {
+  useReveal()
   return (
     <>
       <title>Carenest Home Healthcare | Nursing, doctors and elder care at home in Dubai</title>
@@ -340,7 +342,7 @@ export default function Home() {
       <PlansTeaser />
       <section className="section section-tint">
         <div className="wrap faq-split">
-          <div className="section-head" style={{ marginBottom: 0 }}>
+          <div className="section-head" style={{ marginBottom: 0 }} data-reveal-stagger>
             <h2>Questions families ask us first</h2>
             <p className="muted">
               Something else on your mind? Message us on WhatsApp and a person will answer.
@@ -352,11 +354,15 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <Faq items={faqs} />
+          <div data-reveal="right">
+            <Faq items={faqs} />
+          </div>
         </div>
       </section>
       <div style={{ height: 'var(--section)' }} />
-      <CtaBand />
+      <div data-reveal="zoom">
+        <CtaBand />
+      </div>
     </>
   )
 }

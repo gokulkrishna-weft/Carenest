@@ -17,6 +17,7 @@ import { photo, site, waLink } from '../data/site'
 import { commitments } from '../data/content'
 import Icon, { WhatsAppIcon } from '../components/Icon'
 import { Seo } from '../components/Shared'
+import useReveal from '../lib/useReveal'
 
 const CHECKS = [
   { icon: FileCheck2, title: 'Qualifications', body: 'Certificates and DHA licence checked at the source.' },
@@ -27,6 +28,7 @@ const CHECKS = [
 ]
 
 export default function About() {
+  useReveal()
   return (
     <>
       <Seo
@@ -90,10 +92,10 @@ export default function About() {
       {/* Why: one large statement, then the story */}
       <section className="section ab-why">
         <div className="wrap">
-          <p className="ab-statement">
+          <p className="ab-statement" data-reveal>
             People recover better, and age better, in the place they know. Our job is to make that safe.
           </p>
-          <div className="ab-story">
+          <div className="ab-story" data-reveal-stagger>
             <h2>Why we started Carenest</h2>
             <div className="ab-story-cols">
               <p>
@@ -113,12 +115,12 @@ export default function About() {
       {/* The promise, written like a letter */}
       <section className="ab-letter-section">
         <div className="wrap">
-          <div className="ab-letter">
+          <div className="ab-letter" data-reveal="zoom">
             <div className="ab-letter-head">
               <img src="/brand/logo-mark.png" alt="" width="56" height="56" />
               <h2>Our promise to every family</h2>
             </div>
-            <ul className="ab-promises">
+            <ul className="ab-promises" data-reveal-stagger>
               {commitments.map((c) => (
                 <li key={c.title}>
                   <span className="ab-promise-ico">
@@ -129,7 +131,7 @@ export default function About() {
                 </li>
               ))}
             </ul>
-            <p className="ab-sign">The Carenest care team</p>
+            <p className="ab-sign" data-reveal>The Carenest care team</p>
           </div>
         </div>
       </section>
@@ -137,11 +139,11 @@ export default function About() {
       {/* Vetting: five checks, ending in a clearance */}
       <section className="section">
         <div className="wrap">
-          <div className="ab-head">
+          <div className="ab-head" data-reveal-stagger>
             <h2>Five checks before anyone enters your home</h2>
             <p className="lede">Every nurse and caregiver passes all five, however experienced they are.</p>
           </div>
-          <ol className="ab-checks">
+          <ol className="ab-checks" data-reveal-stagger>
             {CHECKS.map((c, i) => (
               <li key={c.title}>
                 <span className="ab-check-ico">
@@ -153,7 +155,7 @@ export default function About() {
               </li>
             ))}
           </ol>
-          <p className="ab-cleared">
+          <p className="ab-cleared" data-reveal="zoom">
             <ShieldCheck size={22} aria-hidden="true" />
             Cleared for a first visit
           </p>
@@ -163,7 +165,7 @@ export default function About() {
       {/* Where we work */}
       <section className="section ab-areas-section">
         <div className="wrap ab-areas">
-          <div>
+          <div data-reveal="left">
             <h2>We come to you, across {site.city}</h2>
             <p className="lede">Homes, apartments and villas in these communities, and nearby. Just outside them? Ask and we will check.</p>
             <p className="ab-hours">
@@ -171,7 +173,7 @@ export default function About() {
               {site.hours}
             </p>
           </div>
-          <ul>
+          <ul data-reveal-stagger>
             {site.areas.map((a) => (
               <li key={a}>
                 <MapPin size={16} aria-hidden="true" />
@@ -185,14 +187,14 @@ export default function About() {
       {/* Closing */}
       <section className="section ab-end-section">
         <div className="wrap ab-end">
-          <div className="ab-end-photo">
+          <div className="ab-end-photo" data-reveal="left">
             <img
               src={photo('photo-1609220136736-443140cffec6', 900, 700)}
               alt="A smiling father carrying his two young children"
               loading="lazy"
             />
           </div>
-          <div className="ab-end-copy">
+          <div className="ab-end-copy" data-reveal-stagger>
             <BadgeCheck size={28} aria-hidden="true" />
             <h2>Tell us about your family</h2>
             <p className="lede">

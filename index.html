@@ -10,14 +10,617 @@
       name="description"
       content="Carenest brings registered nurses, visiting doctors, physiotherapists and trained caregivers to your home in Dubai. Request a callback or chat with us on WhatsApp."
     />
+    <link rel="preload" as="image" href="/brand/logo-mark.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lexend:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Preloader. Inline so it paints before the app's code arrives.
+         A heartbeat line crosses the screen; its peak becomes the roof of the
+         Carenest house, the hands rise to cradle it and the cross settles in.
+         When the page is ready the logo travels to its place in the header. -->
+    <script>
+      ;(function () {
+        document.documentElement.classList.add('pre-on', 'pre-fly')
+        window.__pre = { t0: performance.now() }
+      })()
+    </script>
+    <style>
+      .pre {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        padding-bottom: 6vh;
+        font-family: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+        /* If scripts never run, do not trap the visitor behind the veil */
+        animation: pre-failsafe 0.5s linear 12s forwards;
+      }
+      @keyframes pre-failsafe {
+        to {
+          opacity: 0;
+          visibility: hidden;
+        }
+      }
+
+      /* The veil: soft morning light with two slow drifts of brand colour */
+      .pre-veil {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(60vmax 60vmax at 50% 46%, #fff 0%, rgba(255, 255, 255, 0) 70%),
+          #f6f2fd;
+        overflow: hidden;
+      }
+      .pre-veil::before,
+      .pre-veil::after {
+        content: '';
+        position: absolute;
+        width: 95vmax;
+        height: 95vmax;
+        border-radius: 50%;
+        animation: pre-drift 7s ease-in-out infinite alternate;
+      }
+      .pre-veil::before {
+        left: -38vmax;
+        top: -48vmax;
+        background: radial-gradient(closest-side, rgba(101, 52, 194, 0.22), rgba(101, 52, 194, 0));
+      }
+      .pre-veil::after {
+        right: -38vmax;
+        bottom: -52vmax;
+        background: radial-gradient(closest-side, rgba(40, 99, 216, 0.2), rgba(40, 99, 216, 0));
+        animation-delay: -3.5s;
+      }
+      @keyframes pre-drift {
+        to {
+          transform: translate3d(5vmax, 4vmax, 0) scale(1.1);
+        }
+      }
+
+      /* Fixed width and one fixed column: the tagline's spacing animates, and
+         without this it would re-centre the logo above it on every frame */
+      .pre-lockup {
+        --m: clamp(128px, 34vw, 184px);
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        width: calc(var(--m) * 1.5);
+      }
+      .pre-mark {
+        position: relative;
+        width: var(--m);
+        aspect-ratio: 430 / 370;
+      }
+
+      /* Heartbeat line and its leading light. It sits above the logo pieces so
+         the swap from drawn line to real roof cannot be seen. */
+      .pre-pulse {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .pre-pulse path {
+        fill: none;
+        stroke: url(#pre-g);
+        stroke-linecap: round;
+        stroke-dasharray: 0 2000;
+      }
+      .pre-line {
+        stroke-width: 8;
+        stroke-linejoin: miter;
+        animation:
+          pre-draw 1.05s cubic-bezier(0.6, 0, 0.3, 1) 0.1s both,
+          pre-roof 0.72s linear 1.12s forwards,
+          pre-out 0.28s linear calc(1880ms + var(--pre-gi, 0ms)) forwards;
+        animation-play-state: running, running, paused;
+      }
+      html.pre-img .pre-line {
+        animation-play-state: running;
+      }
+      /* A dash of zero length with round caps is a dot that rides the line */
+      .pre-dot {
+        stroke-width: 17;
+        animation: pre-dot 1.05s cubic-bezier(0.6, 0, 0.3, 1) 0.1s both;
+      }
+      .pre-dot.is-halo-1 {
+        stroke-width: 34;
+        opacity: 0.22;
+      }
+      .pre-dot.is-halo-2 {
+        stroke-width: 56;
+        opacity: 0.1;
+      }
+      @keyframes pre-draw {
+        to {
+          stroke-dasharray: 1000 2000;
+        }
+      }
+      /* The line pulls in from both ends until only its peak is left,
+         then the peak swells to the weight of the roof */
+      @keyframes pre-roof {
+        0% {
+          stroke-dasharray: 1000 2000;
+          stroke-dashoffset: 0;
+          stroke-width: 8;
+          animation-timing-function: cubic-bezier(0.55, 0, 0.25, 1);
+        }
+        58% {
+          stroke-dasharray: 182.7 2000;
+          stroke-dashoffset: -406.96;
+          stroke-width: 8;
+          animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        100% {
+          stroke-dasharray: 182.7 2000;
+          stroke-dashoffset: -406.96;
+          stroke-width: 25;
+        }
+      }
+      @keyframes pre-dot {
+        to {
+          stroke-dashoffset: -1000;
+        }
+      }
+      @keyframes pre-out {
+        to {
+          opacity: 0;
+        }
+      }
+
+      /* The real logo, in four pieces cut from one image */
+      .pre-part {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        animation-fill-mode: both;
+        animation-play-state: paused;
+      }
+      html.pre-img .pre-part,
+      html.pre-img .pre-glow {
+        animation-play-state: running;
+      }
+      .pre-roof {
+        clip-path: polygon(
+          0 0,
+          100% 0,
+          100% 48.65%,
+          72.09% 48.65%,
+          72.09% 39.46%,
+          60% 39.46%,
+          60% 25.68%,
+          39.53% 25.68%,
+          39.53% 39.46%,
+          29.07% 39.46%,
+          29.07% 48.65%,
+          0 48.65%
+        );
+        animation-name: pre-fade;
+        animation-duration: 0.3s;
+        animation-timing-function: ease-out;
+        animation-delay: calc(1580ms + var(--pre-gi, 0ms));
+      }
+      .pre-hand-l,
+      .pre-hand-r {
+        transform-origin: 49.9% 96%;
+        animation-duration: 1s;
+        animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .pre-hand-l {
+        clip-path: polygon(9.3% 51.35%, 29.3% 51.35%, 29.3% 61.35%, 40.47% 61.35%, 40.47% 74.6%, 49.88% 74.6%, 49.88% 100%, 9.3% 100%);
+        animation-name: pre-hand-l;
+        animation-delay: calc(1640ms + var(--pre-gi, 0ms));
+      }
+      .pre-hand-r {
+        clip-path: polygon(90.47% 51.35%, 70.47% 51.35%, 70.47% 61.35%, 59.3% 61.35%, 59.3% 74.6%, 49.88% 74.6%, 49.88% 100%, 90.47% 100%);
+        animation-name: pre-hand-r;
+        animation-delay: calc(1720ms + var(--pre-gi, 0ms));
+      }
+      .pre-cross {
+        clip-path: polygon(
+          40.93% 26.22%,
+          58.6% 26.22%,
+          58.6% 40.54%,
+          70.7% 40.54%,
+          70.7% 60.27%,
+          58.6% 60.27%,
+          58.6% 73.78%,
+          40.93% 73.78%,
+          40.93% 60.27%,
+          30% 60.27%,
+          30% 40.54%,
+          40.93% 40.54%
+        );
+        transform-origin: 50.35% 50.3%;
+        animation-name: pre-settle;
+        animation-duration: 0.9s;
+        animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+        animation-delay: calc(1900ms + var(--pre-gi, 0ms));
+      }
+      @keyframes pre-fade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes pre-hand-l {
+        from {
+          opacity: 0;
+          transform: translate3d(-4%, 14%, 0) rotate(12deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes pre-hand-r {
+        from {
+          opacity: 0;
+          transform: translate3d(4%, 14%, 0) rotate(-12deg);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      /* The cross arrives last and comes to rest. No pulsing afterwards. */
+      @keyframes pre-settle {
+        from {
+          opacity: 0;
+          transform: scale(0.78);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* A soft light behind the mark. It fades in once and then holds:
+         once the logo has formed, nothing on it moves. */
+      .pre-glow {
+        position: absolute;
+        left: 50.35%;
+        top: 50.3%;
+        width: 240%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(closest-side, rgba(101, 52, 194, 0.17), rgba(40, 99, 216, 0.07) 55%, rgba(40, 99, 216, 0));
+        opacity: 0;
+        animation: pre-fade 1.3s ease-out calc(1600ms + var(--pre-gi, 0ms)) both paused;
+      }
+
+      /* Wordmark: the same type as the header, so the hand-off is exact */
+      .pre-name,
+      .pre-desc {
+        margin: 0;
+        width: fit-content;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .pre-name {
+        margin-top: calc(var(--m) * 0.1);
+        font-weight: 600;
+        font-size: calc(var(--m) * 0.235);
+        letter-spacing: -0.03em;
+        color: #5222a8;
+      }
+      .pre-name span {
+        display: inline-block;
+        opacity: 0;
+        animation: pre-letter 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) calc(1660ms + var(--pre-gf, 0ms) + var(--i) * 45ms) both
+          paused;
+      }
+      .pre-desc {
+        position: relative;
+        left: 0.07em;
+        margin-top: calc(var(--m) * 0.05);
+        font-weight: 400;
+        font-size: calc(var(--m) * 0.1167);
+        letter-spacing: 0.14em;
+        color: #554e6c;
+      }
+      .pre-desc span {
+        display: block;
+        opacity: 0;
+        animation: pre-desc 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) calc(2020ms + var(--pre-gf, 0ms)) both paused;
+      }
+      html.pre-font .pre-name span,
+      html.pre-font .pre-desc span {
+        animation-play-state: running;
+      }
+      @keyframes pre-letter {
+        from {
+          opacity: 0;
+          transform: translateY(0.5em);
+          filter: blur(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: blur(0);
+        }
+      }
+      @keyframes pre-desc {
+        from {
+          opacity: 0;
+          letter-spacing: 0.4em;
+        }
+        to {
+          opacity: 1;
+          letter-spacing: 0.14em;
+        }
+      }
+
+      /* Leaving: the logo travels to the header first, and the veil lifts
+         behind it, so the logo never crosses the page's own content */
+      .pre.is-leaving {
+        pointer-events: none;
+        animation: none;
+      }
+      .pre.is-leaving .pre-veil {
+        opacity: 0;
+        transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.32s;
+      }
+      .pre.is-leaving .pre-glow {
+        opacity: 0;
+        animation: none;
+        transition: opacity 0.35s linear;
+      }
+      .pre.is-leaving .pre-mark,
+      .pre.is-leaving .pre-name,
+      .pre.is-leaving .pre-desc {
+        transform-origin: 0 0;
+        transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+        will-change: transform;
+      }
+      /* The words follow a beat behind the mark, so they slip round it
+         instead of crossing it on the way up */
+      .pre.is-leaving .pre-name {
+        transition-delay: 0.09s;
+      }
+      .pre.is-leaving .pre-desc {
+        transition-delay: 0.12s;
+      }
+      .pre.is-landed .pre-lockup {
+        opacity: 0;
+        transition: opacity 0.18s linear;
+      }
+      .pre.is-fading {
+        opacity: 0;
+        transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* While the preloader is up: hold the page's own entrance animations,
+         and keep the header logo back until the flying one lands on it */
+      html.pre-on #root *,
+      html.pre-on #root *::before,
+      html.pre-on #root *::after {
+        animation-play-state: paused !important;
+      }
+      html.pre-fly .header-bar .brand {
+        visibility: hidden;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pre *,
+        .pre *::before,
+        .pre *::after {
+          animation: none !important;
+        }
+        .pre-pulse {
+          display: none;
+        }
+        .pre-part,
+        .pre-glow,
+        .pre-name span,
+        .pre-desc span {
+          opacity: 1;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        .pre {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
+    <div id="preloader" class="pre" role="status" aria-label="Loading Carenest Home Healthcare">
+      <div class="pre-veil" aria-hidden="true"></div>
+      <div class="pre-lockup" aria-hidden="true">
+        <div class="pre-mark">
+          <span class="pre-glow"></span>
+          <svg class="pre-pulse" viewBox="0 0 430 370" focusable="false">
+            <defs>
+              <linearGradient id="pre-g" gradientUnits="userSpaceOnUse" x1="-900" y1="0" x2="1330" y2="0">
+                <stop offset="0" stop-color="#5924a6" stop-opacity="0" />
+                <stop offset="0.2" stop-color="#5924a6" />
+                <stop offset="0.62" stop-color="#5924a6" />
+                <stop offset="0.74" stop-color="#2864d6" />
+                <stop offset="0.86" stop-color="#2864d6" />
+                <stop offset="1" stop-color="#2864d6" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              class="pre-line"
+              pathLength="1000"
+              d="M-900 171H-140C-126 171-124 152-112 152C-100 152-98 171-84 171H-16L4.9 189L214.5 22.3L424.1 189L445 171H500C518 171 522 143 540 143C558 143 562 171 580 171H1330"
+            />
+            <path
+              class="pre-dot is-halo-2"
+              pathLength="1000"
+              d="M-900 171H-140C-126 171-124 152-112 152C-100 152-98 171-84 171H-16L4.9 189L214.5 22.3L424.1 189L445 171H500C518 171 522 143 540 143C558 143 562 171 580 171H1330"
+            />
+            <path
+              class="pre-dot is-halo-1"
+              pathLength="1000"
+              d="M-900 171H-140C-126 171-124 152-112 152C-100 152-98 171-84 171H-16L4.9 189L214.5 22.3L424.1 189L445 171H500C518 171 522 143 540 143C558 143 562 171 580 171H1330"
+            />
+            <path
+              class="pre-dot"
+              pathLength="1000"
+              d="M-900 171H-140C-126 171-124 152-112 152C-100 152-98 171-84 171H-16L4.9 189L214.5 22.3L424.1 189L445 171H500C518 171 522 143 540 143C558 143 562 171 580 171H1330"
+            />
+          </svg>
+          <img class="pre-part pre-roof" src="/brand/logo-mark.png" alt="" />
+          <img class="pre-part pre-hand-l" src="/brand/logo-mark.png" alt="" />
+          <img class="pre-part pre-hand-r" src="/brand/logo-mark.png" alt="" />
+          <img class="pre-part pre-cross" src="/brand/logo-mark.png" alt="" />
+        </div>
+        <p class="pre-name">
+          <span style="--i: 0">C</span><span style="--i: 1">a</span><span style="--i: 2">r</span
+          ><span style="--i: 3">e</span><span style="--i: 4">n</span><span style="--i: 5">e</span
+          ><span style="--i: 6">s</span><span style="--i: 7">t</span>
+        </p>
+        <p class="pre-desc"><span>Home Healthcare</span></p>
+      </div>
+    </div>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var pre = document.getElementById('preloader')
+        var t0 = window.__pre.t0
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        var now = function () {
+          return performance.now() - t0
+        }
+        var wait = function (ms) {
+          return new Promise(function (res) {
+            setTimeout(res, ms)
+          })
+        }
+        var late = 0
+
+        // A group of animations waits for what it needs (the logo image, the
+        // typeface). If that arrives in time the group plays on schedule; if it
+        // arrives late the group starts then, with its own rhythm intact.
+        function open(cls, prop, start) {
+          var t = now()
+          root.style.setProperty(prop, -Math.min(t, start) + 'ms')
+          root.classList.add(cls)
+          late = Math.max(late, t - start)
+        }
+
+        var img = pre.querySelector('.pre-roof')
+        var imageReady = new Promise(function (res) {
+          if (img.complete) return res()
+          img.addEventListener('load', res)
+          img.addEventListener('error', res)
+          setTimeout(res, 3500)
+        }).then(function () {
+          open('pre-img', '--pre-gi', 1580)
+        })
+
+        var fontReady = (
+          document.fonts && document.fonts.load
+            ? Promise.race([
+                Promise.all([document.fonts.load('600 40px Lexend'), document.fonts.load('400 16px Lexend')]),
+                wait(3000),
+              ])
+            : Promise.resolve()
+        )
+          .catch(function () {})
+          .then(function () {
+            open('pre-font', '--pre-gf', 1660)
+          })
+
+        var appReady = new Promise(function (res) {
+          window.addEventListener('carenest:ready', res, { once: true })
+          setTimeout(res, 8000)
+        })
+        var pageLoaded = new Promise(function (res) {
+          if (document.readyState === 'complete') return res()
+          window.addEventListener('load', res, { once: true })
+          setTimeout(res, Math.max(0, 4200 - now())) // slow photos do not hold the veil
+        })
+
+        Promise.all([imageReady, fontReady, appReady, pageLoaded]).then(function () {
+          var end = (reduce ? 900 : 2950) + late
+          setTimeout(leave, Math.max(0, end - now()))
+        })
+
+        function remove() {
+          root.classList.remove('pre-on', 'pre-fly', 'pre-img', 'pre-font')
+          root.style.removeProperty('--pre-gi')
+          root.style.removeProperty('--pre-gf')
+          if (pre.parentNode) pre.parentNode.removeChild(pre)
+        }
+
+        // Lets the page's own entrance animations begin
+        function release() {
+          root.classList.remove('pre-on')
+        }
+
+        function leave() {
+          pre.setAttribute('aria-hidden', 'true')
+          var brand = document.querySelector('.header-bar .brand')
+          var box = brand && brand.getBoundingClientRect()
+          var canFly = !reduce && box && box.width > 0 && box.bottom > 0 && box.top < window.innerHeight
+
+          if (!canFly) {
+            release()
+            root.classList.remove('pre-fly')
+            pre.classList.add('is-leaving', 'is-fading')
+            setTimeout(remove, 650)
+            return
+          }
+
+          // Measure first, then move: each piece of the lockup travels to its
+          // twin in the header and shrinks to the same size.
+          var moves = [
+            ['.pre-mark', 'img'],
+            ['.pre-name', '.brand-name'],
+            ['.pre-desc', '.brand-desc'],
+          ].map(function (pair) {
+            var from = pre.querySelector(pair[0])
+            var to = brand.querySelector(pair[1])
+            var a = from.getBoundingClientRect()
+            var b = to ? to.getBoundingClientRect() : null
+            if (!b || !b.width) return { el: from, gone: true }
+            var scale =
+              pair[1] === 'img'
+                ? b.width / a.width
+                : parseFloat(getComputedStyle(to).fontSize) / parseFloat(getComputedStyle(from).fontSize)
+            return { el: from, x: b.left - a.left, y: b.top - a.top, s: scale }
+          })
+
+          pre.classList.add('is-leaving')
+          void pre.offsetWidth
+          moves.forEach(function (m) {
+            if (m.gone) {
+              m.el.style.transition = 'opacity .3s linear'
+              m.el.style.opacity = '0'
+            } else {
+              m.el.style.transform = 'translate(' + m.x + 'px,' + m.y + 'px) scale(' + m.s + ')'
+            }
+          })
+
+          setTimeout(release, 320) // as the veil starts to lift
+          setTimeout(function () {
+            root.classList.remove('pre-fly') // the real logo is now underneath
+            pre.classList.add('is-landed')
+            setTimeout(remove, 220)
+          }, 1140)
+        }
+      })()
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
