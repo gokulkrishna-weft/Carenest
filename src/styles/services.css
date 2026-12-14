@@ -1,0 +1,202 @@
+/* ================= Services page: the catalogue =================
+   Used by src/components/ServiceCatalogue.jsx.
+   A short heading, then an even grid of identical cards:
+   three across on desktop, two on tablet, one on a phone. */
+
+.sv {
+  padding-bottom: var(--section);
+}
+
+/* ---------- Heading: breadcrumb, title, one sentence ---------- */
+.sv-intro {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+.sv-intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2.5rem;
+}
+.sv-intro h1 {
+  font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3rem);
+}
+.sv-intro p {
+  font-size: var(--step-1);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+/* ---------- The grid ---------- */
+.sv-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+/* ---------- A card: the photograph framed inside a white surface ---------- */
+.sv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s;
+}
+.sv-photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: var(--violet-100);
+}
+.sv-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sv-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.15rem 0.65rem 0.45rem;
+}
+.sv-body h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+/* The whole card is the link's target */
+.sv-body h2 a::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: 22px;
+}
+.sv-body h2 a:focus-visible {
+  outline: none;
+}
+.sv-card:has(a:focus-visible) {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+}
+/* Two lines at most, and room for two so every card's link sits level */
+.sv-body p {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 3em;
+  margin-top: 0.45rem;
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--ink-2);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.sv-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--violet-700);
+}
+.sv-body p + .sv-cta {
+  margin-top: 1rem;
+}
+.sv-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--violet-50);
+  color: var(--violet-700);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.sv-arrow svg {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .sv-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--violet-200);
+    box-shadow:
+      0 30px 50px -30px rgba(44, 19, 98, 0.45),
+      0 8px 18px -12px rgba(44, 19, 98, 0.18);
+  }
+  .sv-card:hover .sv-photo img {
+    transform: scale(1.05);
+  }
+  .sv-card:hover .sv-arrow {
+    background: var(--violet-700);
+    color: #fff;
+  }
+  .sv-card:hover .sv-arrow svg {
+    transform: translate(1px, -1px);
+  }
+}
+
+/* Tablet: two across. A lone last card sits in the middle. */
+@media (min-width: 560px) and (max-width: 999px) {
+  .sv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .sv-card {
+    grid-column: span 2;
+  }
+  .sv-card:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+
+/* Desktop: three across. A short last row is centred under the others. */
+@media (min-width: 1000px) {
+  .sv-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+  .sv-card {
+    grid-column: span 2;
+  }
+  .sv-card:nth-last-child(2):nth-child(3n + 1) {
+    grid-column: 2 / span 2;
+  }
+  .sv-card:last-child:nth-child(3n + 1) {
+    grid-column: 3 / span 2;
+  }
+  .sv-photo {
+    aspect-ratio: 1 / 1;
+  }
+}
+@media (min-width: 560px) and (max-width: 999px) {
+  .sv-photo {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-card:hover,
+  .sv-card:hover .sv-photo img {
+    transform: none;
+  }
+}

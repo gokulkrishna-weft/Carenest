@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
-import { BadgePercent, CalendarRange, Check, ChevronRight, Gift, Minus, Phone } from 'lucide-react'
-import { site, waLink } from '../data/site'
+import { BadgePercent, CalendarRange, Check, ChevronRight, Gift, Minus } from 'lucide-react'
 import { faqs, offers, plans } from '../data/content'
-import { WhatsAppIcon } from '../components/Icon'
 import { CheckList, Faq, Seo } from '../components/Shared'
 import useReveal from '../lib/useReveal'
 
@@ -233,30 +231,6 @@ export default function Plans() {
               faqs[4],
             ]}
           />
-        </div>
-      </section>
-
-      <section className="pl-end-section">
-        <div className="wrap">
-          <div className="pl-end" data-reveal="zoom">
-            <div>
-              <h2>Get a written quote</h2>
-              <p>Tell us what you need. A coordinator calls, usually {site.callbackPromise}, and books the free nurse visit.</p>
-            </div>
-            <div className="btn-row">
-              <Link className="btn btn-light" to="/contact">
-                Request a quote
-              </Link>
-              <a className="btn btn-wa" href={waLink()} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={20} />
-                WhatsApp
-              </a>
-              <a className="btn btn-outline-light" href={site.phoneHref}>
-                <Phone size={18} aria-hidden="true" />
-                {site.phone}
-              </a>
-            </div>
-          </div>
         </div>
       </section>
     </>

@@ -1,0 +1,446 @@
+/* ================= Home page, below the hero =================
+   Each section has its own shape:
+   a rail of services that runs off the page /
+   one dark band for the promise / offers (sales.css) / the city as a photo
+   stage / the form (sales.css).        */
+
+/* ---------- 2. Service rail ---------- */
+.hm-svc {
+  padding-top: clamp(4.5rem, 9vw, 7.5rem); /* first section under the hero's offer banner */
+  padding-bottom: clamp(9.5rem, 17vw, 14rem); /* room for the portrait that rises from the next band */
+  overflow: hidden;
+}
+.hm-svc-head {
+  display: grid;
+  gap: 0.75rem 3rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.hm-svc-head h2 {
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.9rem);
+}
+.hm-svc-head p {
+  color: var(--ink-2);
+  max-width: 30rem;
+}
+@media (min-width: 860px) {
+  .hm-svc-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+}
+
+/* Arrows that sit on the photographs. Each one appears when the mouse is on
+   its side of the rail (or when it has keyboard focus). Touch screens swipe. */
+.hm-rail-wrap {
+  position: relative;
+}
+.hm-rail-btn {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: -32px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--violet-700);
+  box-shadow:
+    0 18px 40px -14px rgba(29, 13, 64, 0.55),
+    0 2px 6px rgba(29, 13, 64, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+  transition:
+    opacity 0.25s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s,
+    color 0.2s;
+}
+.hm-rail-btn.is-prev {
+  left: clamp(1rem, 3vw, 3rem);
+}
+.hm-rail-btn.is-next {
+  right: clamp(1rem, 3vw, 3rem);
+}
+.hm-rail-btn.is-on:not(:disabled),
+.hm-rail-btn:focus-visible:not(:disabled) {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.hm-rail-btn:hover {
+  background: var(--violet-700);
+  color: #fff;
+}
+.hm-rail-btn:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+}
+@media (min-width: 760px) and (hover: hover) {
+  .hm-rail-btn {
+    display: grid;
+  }
+}
+
+.hm-rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* same left edge as the rest of the page; runs off the right */
+  --edge: max(var(--gutter), calc((100% - 1180px) / 2));
+  scroll-padding-inline: var(--edge);
+}
+.hm-rail::-webkit-scrollbar {
+  display: none;
+}
+.hm-rail ul {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 1.5vw, 1.25rem);
+  width: max-content;
+  padding: 0.5rem var(--edge) 1rem;
+}
+.hm-rail li {
+  scroll-snap-align: start;
+}
+.hm-panel {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: clamp(15rem, 68vw, 18.75rem);
+  aspect-ratio: 3 / 4.6;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--violet-900);
+  color: #fff;
+}
+.hm-panel img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hm-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(29, 13, 64, 0) 38%, rgba(29, 13, 64, 0.62) 68%, rgba(29, 13, 64, 0.94) 100%);
+}
+.hm-panel-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.25rem 1.3rem 1.4rem;
+}
+.hm-panel-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.42rem;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+.hm-panel-short {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.86);
+}
+.hm-panel-go {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--violet-700);
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.hm-panel:hover img,
+.hm-panel:focus-visible img {
+  transform: scale(1.05);
+}
+.hm-panel:hover .hm-panel-go,
+.hm-panel:focus-visible .hm-panel-go {
+  opacity: 1;
+  transform: none;
+}
+.hm-panel:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+}
+/* The last panel is plain: a way on to the full list */
+.hm-panel-all {
+  background: var(--violet-50);
+  color: var(--violet-950);
+  border: 1.5px solid var(--violet-100);
+}
+.hm-panel-all::after {
+  display: none;
+}
+.hm-panel-all .hm-panel-short {
+  color: var(--ink-2);
+}
+.hm-panel-all .hm-panel-go {
+  opacity: 1;
+  transform: none;
+  top: 1.25rem;
+  right: auto;
+  left: 1.3rem;
+  background: var(--violet-700);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  .hm-panel {
+    width: clamp(16rem, 21.5vw, 19rem);
+  }
+  /* Every second panel hangs lower, so the rail reads as a rhythm, not a grid */
+  .hm-rail li:nth-child(even) {
+    margin-top: 3rem;
+  }
+}
+
+/* ---------- 3. The promise (dark band) ---------- */
+.hm-promise {
+  position: relative;
+  isolation: isolate;
+  background: var(--violet-950);
+  color: #cfc4ea;
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+/* Rings behind the portrait, the same ripple that sits behind the hero house */
+.hm-promise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: repeating-radial-gradient(
+    circle at 22% 46%,
+    transparent 0 5.4rem,
+    rgba(255, 255, 255, 0.045) 5.4rem calc(5.4rem + 1.5px)
+  );
+  -webkit-mask-image: radial-gradient(circle at 22% 46%, #000 0, transparent 46rem);
+  mask-image: radial-gradient(circle at 22% 46%, #000 0, transparent 46rem);
+}
+.hm-promise-grid {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+}
+.hm-promise-photo {
+  width: min(72%, 20rem);
+  aspect-ratio: 4 / 5;
+  margin-top: clamp(-6rem, -9vw, -4rem);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--violet-900);
+  box-shadow: 0 40px 70px -34px rgba(0, 0, 0, 0.7);
+}
+.hm-promise-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+.hm-promise-copy h2 {
+  color: #fff;
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem);
+  line-height: 1.1;
+  max-width: 15em;
+}
+.hm-commit {
+  display: grid;
+  gap: 0 clamp(1.75rem, 4vw, 3.5rem);
+  margin: clamp(2rem, 4vw, 3.25rem) 0 0;
+}
+.hm-commit > div {
+  padding: 1.35rem 0 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.hm-commit dt {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.14rem;
+  letter-spacing: -0.012em;
+  color: #fff;
+}
+.hm-commit dd {
+  margin: 0.45rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 26rem;
+}
+.hm-promise-link {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.15s;
+}
+.hm-promise-link:hover {
+  text-decoration-color: #fff;
+}
+.hm-promise :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@media (min-width: 640px) {
+  .hm-commit {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* Tablets: portrait and headline side by side, the four promises beneath */
+@media (min-width: 640px) and (max-width: 959px) {
+  .hm-promise-grid {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    align-items: end;
+    gap: 0 clamp(1.75rem, 5vw, 3rem);
+  }
+  .hm-promise-photo {
+    width: 100%;
+  }
+  .hm-promise-copy {
+    display: contents;
+  }
+  .hm-commit,
+  .hm-promise-link {
+    grid-column: 1 / -1;
+  }
+  .hm-promise-link {
+    justify-self: start;
+  }
+}
+@media (min-width: 960px) {
+  .hm-promise-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(3rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+  .hm-promise-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4.3;
+  }
+  .hm-promise-copy {
+    padding-top: clamp(4rem, 7vw, 6.5rem);
+  }
+}
+
+/* ---------- 5. Areas: the city as a photo stage ---------- */
+.hm-areas {
+  padding-bottom: clamp(1rem, 3vw, 2.5rem);
+}
+.hm-areas-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* same inset and corners as the hero stage */
+  margin-inline: clamp(8px, 1.2vw, 20px);
+  border-radius: clamp(26px, 3.2vw, 44px);
+  background: var(--violet-950);
+  color: #fff;
+  padding-block: 14rem clamp(2.25rem, 6vw, 4.5rem);
+}
+/* Small screens: the photo is a band across the top that fades into the
+   colour the text sits on. */
+.hm-areas-photo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -2;
+  width: 100%;
+  height: 17rem;
+  object-fit: cover;
+  object-position: 58% 30%;
+}
+.hm-areas-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(29, 13, 64, 0.05) 0, rgba(29, 13, 64, 0.2) 7rem, var(--violet-950) 16.5rem);
+}
+.hm-areas h2 {
+  color: #fff;
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem);
+  max-width: 10em;
+}
+.hm-areas-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 30rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+.hm-areas-list li {
+  padding: 0.7rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+.hm-areas-ask {
+  margin-top: 1.5rem;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.hm-areas-ask a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.hm-areas-ask a:hover {
+  text-decoration-color: #fff;
+}
+.hm-areas :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@media (min-width: 900px) {
+  .hm-areas-stage {
+    padding-block: clamp(4rem, 7vw, 6rem);
+    min-height: 37rem;
+    display: grid;
+    align-items: end;
+  }
+  .hm-areas-photo {
+    inset: 0;
+    height: 100%;
+    object-position: 50% 45%;
+  }
+  .hm-areas-stage::after {
+    background: linear-gradient(
+      90deg,
+      rgba(29, 13, 64, 0.95) 0%,
+      rgba(29, 13, 64, 0.82) 30%,
+      rgba(29, 13, 64, 0.25) 62%,
+      rgba(29, 13, 64, 0) 80%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-panel img,
+  .hm-panel-go,
+  .hm-rail-btn {
+    transition: none;
+  }
+}

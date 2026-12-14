@@ -1,22 +1,28 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  ArrowRight,
   BadgeCheck,
+  CalendarCheck,
+  CheckCheck,
   ChevronRight,
   ClipboardCheck,
   Clock,
+  FileText,
   HeartHandshake,
   MessageCircle,
   Phone,
   PhoneCall,
+  PhoneOff,
   ReceiptText,
   UserRound,
 } from 'lucide-react'
-import { site, waLink } from '../data/site'
+import { photo, site, waLink } from '../data/site'
 import { faqs } from '../data/content'
 import { WhatsAppIcon } from '../components/Icon'
 import { Faq, Seo } from '../components/Shared'
-import WhatsAppDemo from '../components/WhatsAppDemo'
 import useReveal from '../lib/useReveal'
+import '../styles/how.css'
 
 const STEPS = [
   {
@@ -50,6 +56,226 @@ const PROMISES = [
   { icon: ReceiptText, text: 'You agree the cost before care starts' },
   { icon: UserRound, text: 'One coordinator you can always call' },
 ]
+
+const KEEPS = [
+  {
+    title: 'The first nurse visit is free',
+    text: 'A senior nurse assesses what is needed and writes the care plan before you commit to anything.',
+  },
+  {
+    title: 'You agree the cost before care starts',
+    text: 'Prices and terms are given to you in writing first. Nothing is added without asking you.',
+  },
+  {
+    title: 'One coordinator you can always call',
+    text: 'A single named person handles your questions, schedule changes and updates.',
+  },
+]
+
+/* What the family sees on their phone at each step. Sample messages only. */
+function Screen({ n }) {
+  if (n === 1) {
+    return (
+      <div className="hw-call">
+        <span className="hw-call-ring">
+          <img src="/brand/favicon.png" alt="" width="52" height="52" />
+        </span>
+        <strong>Carenest care coordinator</strong>
+        <span>Calling about CN-2481</span>
+        <span className="hw-call-btns">
+          <span className="is-no">
+            <PhoneOff size={22} />
+          </span>
+          <span className="is-yes">
+            <Phone size={22} />
+          </span>
+        </span>
+      </div>
+    )
+  }
+  if (n === 2) {
+    return (
+      <div className="hw-chat">
+        <span className="hw-day">Today</span>
+        <div className="hw-msg">
+          Your free nurse visit is booked.
+          <span className="hw-attach">
+            <CalendarCheck size={20} />
+            <span>
+              <b>Nurse visit at home</b>
+              Today at 4:30 pm. No charge.
+            </span>
+          </span>
+          <time>10:41</time>
+        </div>
+        <div className="hw-msg">
+          Here is the care plan your nurse wrote, with the full cost.
+          <span className="hw-attach is-file">
+            <FileText size={20} />
+            <span>
+              <b>Care plan CN-2481.pdf</b>
+              Written after today&rsquo;s visit
+            </span>
+          </span>
+          <time>17:20</time>
+        </div>
+      </div>
+    )
+  }
+  if (n === 3) {
+    return (
+      <div className="hw-chat">
+        <span className="hw-day">Today</span>
+        <div className="hw-msg">
+          <b className="hw-msg-title">Visit update</b>
+          Your nurse visited at 9:40 am. The dressing was changed and the wound is healing well. Next visit at 6 pm.
+          <time>10:05</time>
+        </div>
+        <div className="hw-msg is-out">
+          Thank you, that is good to hear.
+          <time>
+            10:07 <CheckCheck size={14} />
+          </time>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="hw-chat">
+      <span className="hw-day">Today</span>
+      <div className="hw-msg is-out">
+        Hello, my father comes home from hospital on Thursday. Can a nurse visit him at home?
+        <time>
+          10:02 <CheckCheck size={14} />
+        </time>
+      </div>
+      <div className="hw-msg">
+        Thank you. Your reference is <b>CN-2481</b>. A care coordinator will call you {site.callbackPromise}.
+        <time>10:02</time>
+      </div>
+    </div>
+  )
+}
+
+function StoryPhone({ active }) {
+  return (
+    <div className="hw-phone" aria-hidden="true">
+      <div className="hw-phone-head">
+        <img src="/brand/favicon.png" alt="" width="36" height="36" />
+        <span>
+          <strong>Carenest Home Healthcare</strong>
+          <small>Verified business account</small>
+        </span>
+      </div>
+      <div className="hw-phone-body">
+        {[0, 2, 3].map((n) => (
+          <div key={n} className={`hw-screen${active === n ? ' is-on' : ''}`}>
+            <Screen n={n} />
+          </div>
+        ))}
+      </div>
+      {/* the call takes over the whole phone */}
+      <div className={`hw-screen hw-screen-call${active === 1 ? ' is-on' : ''}`}>
+        <Screen n={1} />
+      </div>
+    </div>
+  )
+}
+
+/* The phone on its own. On screens tall and wide enough, the section pins
+   in place and scrolling moves it through the four steps: the line on the
+   left fills, the current step opens, and the phone shows what the family
+   receives at that point. Phones pin too, with the steps as a row of
+   numbers over the phone. Only very short screens (a phone on its side)
+   fall back to tapping the steps. */
+const PIN = '(min-width: 900px) and (min-height: 640px), (max-width: 899px) and (min-height: 560px)'
+
+function PhonePreview() {
+  const ref = useRef(null)
+  const [on, setOn] = useState(0)
+  const [prog, setProg] = useState(0)
+
+  useEffect(() => {
+    const mq = window.matchMedia(PIN)
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const el = ref.current
+      if (!el || !mq.matches) return
+      const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76
+      const r = el.getBoundingClientRect()
+      const run = r.height - (window.innerHeight - head)
+      const p = Math.min(1, Math.max(0, (head - r.top) / run))
+      setProg(p)
+      setOn(Math.min(STEPS.length - 1, Math.floor(p * STEPS.length)))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  // Pinned: scroll to the middle of that step's stretch. Otherwise just show it.
+  const pick = (i) => {
+    const el = ref.current
+    if (!el || !window.matchMedia(PIN).matches) {
+      setOn(i)
+      return
+    }
+    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 76
+    const top = el.getBoundingClientRect().top + window.scrollY
+    const run = el.offsetHeight - (window.innerHeight - head)
+    window.scrollTo({ top: top - head + run * ((i + 0.5) / STEPS.length), behavior: 'smooth' })
+  }
+
+  const fill = window.matchMedia(PIN).matches ? prog : on / (STEPS.length - 1)
+
+  return (
+    <section className="hw-preview" aria-labelledby="hw-preview-title" ref={ref}>
+      <div className="hw-preview-pin">
+        <div className="wrap hw-preview-grid">
+          <div className="hw-preview-copy">
+            <h2 id="hw-preview-title">What it looks like on your phone</h2>
+            <p className="lede">Most of it happens on WhatsApp. Here is what you receive at each step.</p>
+            <ol className="hw-flow" style={{ '--p': fill }}>
+              {STEPS.map((s, i) => (
+                <li key={s.title} className={i === on ? 'is-on' : i < on ? 'is-past' : ''}>
+                  <button type="button" aria-current={i === on ? 'step' : undefined} onClick={() => pick(i)}>
+                    <span className="hw-flow-num" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <span className="hw-flow-title">{s.title}</span>
+                  </button>
+                  <div className="hw-flow-body">
+                    <div>
+                      <strong className="hw-flow-name">{s.title}</strong>
+                      <p>{s.body}</p>
+                      <span className="hw-flow-time">
+                        <Clock size={15} aria-hidden="true" />
+                        {s.time}
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="hw-phone-note">Sample messages. The phone is a preview and sends nothing.</p>
+          </div>
+          <div className="hw-preview-phone">
+            <StoryPhone active={on} />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 export default function HowItWorks() {
   useReveal()
@@ -122,52 +348,96 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      <section className="section hw-wa">
-        <div className="wrap hw-wa-grid" data-reveal-stagger>
-          <div className="hw-wa-copy">
-            <h2>You can also do it all on WhatsApp</h2>
-            <p className="lede">
-              Tap a few buttons in the chat and you get a reference number straight away. Try it on the phone.
-            </p>
-            <div>
-              <a className="btn btn-wa" href={waLink()} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={20} />
-                Open WhatsApp
-              </a>
-            </div>
-            <p className="small hw-wa-note">The phone is a preview. It sends nothing.</p>
-          </div>
-          <WhatsAppDemo />
+      <PhonePreview />
+
+      <section className="hw-keep" aria-labelledby="hw-keep-title">
+        <div className="wrap">
+          <h2 id="hw-keep-title" data-reveal>
+            Whatever care you choose, three things stay the same
+          </h2>
+          <ul data-reveal-stagger>
+            {KEEPS.map((k) => (
+              <li key={k.title}>
+                <strong>{k.title}</strong>
+                <p>{k.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap-narrow">
-          <h2 className="hw-faq-title" data-reveal>Common questions</h2>
+      <section className="section hw-faq">
+        <div className="wrap hw-faq-grid">
+          <div className="hw-faq-side" data-reveal>
+            <h2>Common questions</h2>
+            <p>
+              Not answered here? Call us on <a href={site.phoneHref}>{site.phone}</a> or{' '}
+              <a href={waLink()} target="_blank" rel="noreferrer">
+                message us on WhatsApp
+              </a>
+              .
+            </p>
+          </div>
           <div data-reveal>
             <Faq items={faqs} />
           </div>
         </div>
       </section>
 
-      <section className="hw-end-section">
-        <div className="wrap">
-          <div className="hw-end" data-reveal="zoom">
-            <h2>Ready to start?</h2>
-            <p className="lede">Step 1 takes about 2 minutes.</p>
-            <div className="btn-row">
-              <Link className="btn btn-primary" to="/contact">
-                Request a callback
-              </Link>
-              <a className="btn btn-wa" href={waLink()} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={20} />
-                Chat on WhatsApp
-              </a>
-              <a className="btn btn-ghost" href={site.phoneHref}>
-                <Phone size={18} aria-hidden="true" />
-                {site.phone}
-              </a>
-            </div>
+      <section className="hw-go" aria-labelledby="hw-go-title">
+        <div className="wrap hw-go-grid">
+          <figure className="hw-go-photo" data-reveal="wipe">
+            <img src={photo('family-call')} alt="A woman on the phone at home, arranging care" loading="lazy" />
+            <figcaption>
+              <span className="hw-go-live" aria-hidden="true" />
+              {site.hours}
+            </figcaption>
+          </figure>
+          <div className="hw-go-copy">
+            <h2 id="hw-go-title" data-reveal>
+              Ready to start?
+            </h2>
+            <p className="lede" data-reveal>
+              Step 1 takes about 2 minutes. Choose the way that suits you.
+            </p>
+            <ul className="hw-go-list" data-reveal-stagger>
+              <li>
+                <Link className="hw-go-row" to="/contact">
+                  <span className="hw-go-icon">
+                    <PhoneCall size={20} aria-hidden="true" />
+                  </span>
+                  <span className="hw-go-text">
+                    <strong>Request a callback</strong>
+                    <small>A coordinator calls you back {site.callbackPromise}.</small>
+                  </span>
+                  <ArrowRight className="hw-go-arrow" size={22} aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <a className="hw-go-row" href={waLink()} target="_blank" rel="noreferrer">
+                  <span className="hw-go-icon is-wa">
+                    <WhatsAppIcon size={21} />
+                  </span>
+                  <span className="hw-go-text">
+                    <strong>Chat on WhatsApp</strong>
+                    <small>You get a reference number straight away.</small>
+                  </span>
+                  <ArrowRight className="hw-go-arrow" size={22} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a className="hw-go-row" href={site.phoneHref}>
+                  <span className="hw-go-icon is-call">
+                    <Phone size={19} aria-hidden="true" />
+                  </span>
+                  <span className="hw-go-text">
+                    <strong>Call {site.phone}</strong>
+                    <small>Answered by the care team, day or night.</small>
+                  </span>
+                  <ArrowRight className="hw-go-arrow" size={22} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </section>

@@ -1,19 +1,51 @@
-import { useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BadgeCheck, ChevronRight, ClipboardCheck, Clock, Phone, Quote } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, PhoneCall } from 'lucide-react'
 import { photo, site, waLink } from '../data/site'
 import { services } from '../data/services'
-import { commitments, faqs, plans, steps, testimonials } from '../data/content'
+import { commitments } from '../data/content'
 import Icon, { WhatsAppIcon } from '../components/Icon'
-import { CtaBand, Faq } from '../components/Shared'
+import { EnquirySection } from '../components/Enquiry'
+import { HeroOffer, OfferShowcase } from '../components/Offers'
+import { useLiveOffers } from '../lib/offers'
 import useReveal from '../lib/useReveal'
 
 const HEADLINE = 'Skilled healthcare that comes home to your family.'
 
 function Hero() {
+  // The strip under the hero shows the leading offer; with no offer running it
+  // falls back to the list of services.
+  const live = useLiveOffers()
+  const lead = live.find((o) => o.inBar) || live[0]
+  // The round window is a clear spot on the stage's own washed skyline, so the
+  // city inside and outside line up. Its centre and radius are measured from
+  // the round that holds the pair and handed to the stage as CSS variables.
+  const stageRef = useRef(null)
+  const roundRef = useRef(null)
+  useLayoutEffect(() => {
+    const stage = stageRef.current
+    const round = roundRef.current
+    if (!stage || !round) return undefined
+    const place = () => {
+      const s = stage.getBoundingClientRect()
+      const r = round.getBoundingClientRect()
+      stage.style.setProperty('--wx', `${r.left - s.left + r.width / 2}px`)
+      stage.style.setProperty('--wy', `${r.top - s.top + r.height / 2}px`)
+      stage.style.setProperty('--wr', `${r.width / 2}px`)
+    }
+    place()
+    const ro = new ResizeObserver(place)
+    ro.observe(stage)
+    ro.observe(round)
+    return () => ro.disconnect()
+  }, [])
   return (
     <section className="hero">
-      <div className="hero-stage">
+      <div className="hero-stage" ref={stageRef}>
+        <img className="hero-sky" src={photo('hero-skyline', 1672, 941)} alt="" fetchPriority="high" />
+        <div className="hero-window" aria-hidden="true">
+          <img src={photo('hero-skyline', 1672, 941)} alt="" />
+        </div>
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="hero-live hero-rise" style={{ '--d': '0.05s' }}>
@@ -31,230 +63,244 @@ function Hero() {
               ))}
             </h1>
             <p className="hero-lede hero-rise" style={{ '--d': '0.8s' }}>
-              Registered nurses, visiting doctors, physiotherapists and trained caregivers, at your door. Tell us
-              what you need and a care coordinator calls you back, usually {site.callbackPromise}.
+              Registered nurses, doctors, physiotherapists and caregivers at your door.
             </p>
-            <div className="btn-row hero-rise" style={{ '--d': '0.95s' }}>
-              <Link className="btn btn-light" to="/contact">
-                Request a callback
-              </Link>
-              <a className="btn btn-wa" href={waLink()} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={20} />
-                Chat on WhatsApp
-              </a>
+            {/* The callback promise sits with the buttons, where it answers "what happens if I press this?" */}
+            <div className="hero-act hero-rise" style={{ '--d': '0.95s' }}>
+              <div className="btn-row">
+                <a className="btn btn-primary" href="#enquire">
+                  Request a callback
+                  <ArrowRight size={18} aria-hidden="true" />
+                </a>
+                <a className="btn btn-wa-outline" href={waLink()} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon size={20} />
+                  Chat on WhatsApp
+                </a>
+              </div>
+              <p className="hero-promise">
+                <PhoneCall size={18} aria-hidden="true" />
+                A coordinator calls you back {site.callbackPromise}.
+              </p>
             </div>
-            <a className="hero-call hero-rise" style={{ '--d': '1.05s' }} href={site.phoneHref}>
-              <Phone size={18} aria-hidden="true" />
-              <span>
-                Or call <b>{site.phone}</b>
-              </span>
-            </a>
-            <ul className="hero-assure hero-rise" style={{ '--d': '1.2s' }}>
-              <li>
-                <BadgeCheck size={22} aria-hidden="true" />
-                Registered, verified nurses
-              </li>
-              <li>
-                <ClipboardCheck size={22} aria-hidden="true" />
-                Free home assessment
-              </li>
-              <li>
-                <Clock size={22} aria-hidden="true" />
-                Open 24 hours, every day
-              </li>
-            </ul>
           </div>
 
           <div className="hero-visual">
-            {/* The Carenest mark, rebuilt around a photograph: roof above, hands beneath */}
-            <svg
-              className="hero-house"
-              viewBox="0 0 560 670"
-              role="img"
-              aria-label="A Carenest nurse caring for an older woman at home"
-            >
-              <defs>
-                <clipPath id="hero-photo-clip">
-                  <circle cx="280" cy="404" r="200" />
-                </clipPath>
-              </defs>
-              <path
-                className="hero-plate"
-                d="M62 404V272Q62 257 78 245.5L266 110.1Q280 100 294 110.1L482 245.5Q498 257 498 272V404A218 218 0 0 1 62 404Z"
+            {/* The pair, held inside the round */}
+            <div className="hero-round" ref={roundRef}>
+              <img
+                className="hero-pair"
+                src={photo('hero-pair', 1376, 1143).replace('.jpg', '.webp')}
+                width="1376"
+                height="1143"
+                alt="A Carenest nurse in a white hijab and blue uniform smiling with an elderly man in a white kandura and ghutra"
+                fetchPriority="high"
               />
-              <g className="hero-house-photo">
-                <circle cx="280" cy="404" r="200" fill="#3f1a85" />
-                <image
-                  href={photo('photo-1576765608535-5f04d1e3f289', 900, 900)}
-                  x="80"
-                  y="204"
-                  width="400"
-                  height="400"
-                  preserveAspectRatio="xMidYMid slice"
-                  clipPath="url(#hero-photo-clip)"
-                />
-                <circle cx="280" cy="404" r="200" fill="none" stroke="#fff" strokeWidth="5" />
+            </div>
+            {/* The ring hugs the round: deep violet beneath, dissolving as it rises.
+                A thin second ring keeps it company on the outside. */}
+            <svg className="hero-ring" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="hero-ring-grad" gradientUnits="userSpaceOnUse" x1="7" y1="46" x2="93" y2="46">
+                  <stop offset="0" stopColor="#4b1fa5" />
+                  <stop offset="0.45" stopColor="#6a48d6" />
+                  <stop offset="1" stopColor="#b6bff5" />
+                </linearGradient>
+                <linearGradient id="hero-ring-fade" gradientUnits="userSpaceOnUse" x1="0" y1="38" x2="0" y2="64">
+                  <stop offset="0" stopColor="#fff" stopOpacity="0" />
+                  <stop offset="1" stopColor="#fff" stopOpacity="1" />
+                </linearGradient>
+                <linearGradient id="hero-thin-grad" gradientUnits="userSpaceOnUse" x1="4" y1="46" x2="96" y2="46">
+                  <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
+                  <stop offset="1" stopColor="#bfc6f6" />
+                </linearGradient>
+                <linearGradient id="hero-thin-fade" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="88">
+                  <stop offset="0" stopColor="#fff" stopOpacity="0" />
+                  <stop offset="0.32" stopColor="#fff" stopOpacity="1" />
+                  <stop offset="0.6" stopColor="#fff" stopOpacity="1" />
+                  <stop offset="1" stopColor="#fff" stopOpacity="0" />
+                </linearGradient>
+                <mask id="hero-ring-mask">
+                  <rect x="-10" y="-10" width="120" height="120" fill="url(#hero-ring-fade)" />
+                </mask>
+                <mask id="hero-thin-mask">
+                  <rect x="-10" y="-10" width="120" height="120" fill="url(#hero-thin-fade)" />
+                </mask>
+              </defs>
+              <g mask="url(#hero-thin-mask)">
+                <path className="hero-ring-thin" pathLength="1" d="M 50 -0.5 A 46.5 46.5 0 1 0 50 92.5 A 46.5 46.5 0 1 0 50 -0.5" />
               </g>
-              <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <path className="hero-draw hero-roof" pathLength="1" d="M10 238.4L280 44L550 238.4" stroke="#fff" strokeWidth="18" />
-                <path className="hero-draw hero-roof" pathLength="1" d="M412 139V84H448V165" stroke="#fff" strokeWidth="18" />
-                <path className="hero-draw hero-hand" pathLength="1" d="M30 404A250 250 0 0 0 266 653.6" stroke="#9b7bf0" strokeWidth="16" />
-                <path className="hero-draw hero-hand" pathLength="1" d="M530 404A250 250 0 0 1 294 653.6" stroke="#4d8bff" strokeWidth="16" />
+              <g mask="url(#hero-ring-mask)">
+                <path className="hero-ring-main" pathLength="1" d="M 50 3 A 43 43 0 1 0 50 89 A 43 43 0 1 0 50 3" />
               </g>
             </svg>
-
-            <div className="hero-toast" role="img" aria-label="Example of the WhatsApp confirmation you receive, with a reference number">
-              <span className="hero-toast-icon">
-                <WhatsAppIcon size={22} />
-              </span>
-              <div>
-                <p className="hero-toast-top">
-                  <b>Carenest</b>
-                  <span>now</span>
-                </p>
-                <p>
-                  Enquiry received. Reference <b>CN-1211-4821</b>
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
 
       <div className="wrap">
-        <div className="need">
-          <h2 className="need-title">What do you need help with?</h2>
-          <ul className="need-list">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link to={`/services/${s.slug}`}>
-                  <Icon name={s.icon} size={20} />
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {lead ? (
+          <HeroOffer offers={[lead, ...live.filter((o) => o !== lead)]} />
+        ) : (
+          <div className="need">
+            <h2 className="need-title">What do you need help with?</h2>
+            <ul className="need-list">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/services/${s.slug}`}>
+                    <Icon name={s.icon} size={20} />
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )
 }
 
-function ServiceIndex() {
-  const [active, setActive] = useState(0)
-  const current = services[active]
+/* ---------- Below the hero ---------- */
+
+/* 2. The eight services as a rail of tall photographs that runs off the edge
+      of the page. Home nursing borrows another photo here because the hero
+      already shows its usual one. */
+const RAIL_PHOTO = { 'home-nursing': 'nurse-hands' }
+const RAIL_FOCUS = {
+  'home-nursing': '44% 50%',
+  'doctor-home-visits': '46% 50%',
+  'physiotherapy-at-home': '70% 50%',
+  'post-hospital-care': '40% 50%',
+  'palliative-care': '50% 20%',
+  'mother-and-newborn-care': '50% 40%',
+}
+
+function ServiceRail() {
+  const rail = useRef(null)
+  const [edge, setEdge] = useState({ start: true, end: false })
+  const [side, setSide] = useState(null)
+
+  useEffect(() => {
+    const el = rail.current
+    if (!el) return
+    const update = () => {
+      const start = el.scrollLeft < 8
+      const end = el.scrollLeft + el.clientWidth > el.scrollWidth - 8
+      setEdge((prev) => (prev.start === start && prev.end === end ? prev : { start, end }))
+    }
+    const frame = requestAnimationFrame(update)
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  const move = (dir) => {
+    const el = rail.current
+    const item = el?.querySelector('li')
+    if (!item) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollBy({ left: dir * (item.getBoundingClientRect().width + 20) * 2, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  // The arrows sit on the photographs and appear on the side the mouse is on.
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    const next = e.clientX > r.left + r.width / 2 ? 'next' : 'prev'
+    setSide((prev) => (prev === next ? prev : next))
+  }
+
   return (
-    <section className="section">
-      <div className="wrap">
-        <div className="section-head section-head-split" data-reveal-stagger>
-          <h2>Hospital-standard care, in the comfort of home</h2>
-          <p className="muted">
-            Eight services, one team. Use one on its own or let us combine them into a single plan with one
-            coordinator.
-          </p>
-        </div>
-        <div className="svc-index">
-          <ul className="svc-list" data-reveal-stagger="left">
-            {services.map((s, i) => (
-              <li key={s.slug}>
-                <Link
-                  to={`/services/${s.slug}`}
-                  className={i === active ? 'is-active' : ''}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                >
-                  <span className="svc-icon">
-                    <Icon name={s.icon} size={22} />
-                  </span>
-                  <span className="svc-text">
-                    <span className="svc-name">{s.name}</span>
-                    <span className="svc-short">{s.short}</span>
-                  </span>
-                  <ChevronRight className="svc-chev" size={20} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="svc-preview" aria-hidden="true" data-reveal="right">
-            <div className="cradle svc-preview-photo">
-              {services.map((s, i) => (
+    <section className="hm-svc" aria-labelledby="hm-svc-title">
+      <div className="wrap hm-svc-head" data-reveal>
+        <h2 id="hm-svc-title">Eight kinds of care, one team</h2>
+        <p>Use one on its own, or let us combine them into a single plan with one coordinator.</p>
+      </div>
+      <div className="hm-rail-wrap" onMouseMove={onMove} onMouseLeave={() => setSide(null)}>
+        <button
+          type="button"
+          className={`hm-rail-btn is-prev${side === 'prev' ? ' is-on' : ''}`}
+          onClick={() => move(-1)}
+          disabled={edge.start}
+          aria-label="Show earlier services"
+        >
+          <ArrowLeft size={22} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className={`hm-rail-btn is-next${side === 'next' ? ' is-on' : ''}`}
+          onClick={() => move(1)}
+          disabled={edge.end}
+          aria-label="Show more services"
+        >
+          <ArrowRight size={22} aria-hidden="true" />
+        </button>
+        <div className="hm-rail" ref={rail}>
+        <ul>
+          {services.map((s) => (
+            <li key={s.slug}>
+              <Link className="hm-panel" to={`/services/${s.slug}`}>
                 <img
-                  key={s.slug}
-                  src={photo(s.photo, 800, 1000)}
+                  src={photo(RAIL_PHOTO[s.slug] || s.photo, 640, 880)}
                   alt=""
                   loading="lazy"
-                  className={i === active ? 'is-active' : ''}
+                  style={{ objectPosition: RAIL_FOCUS[s.slug] }}
                 />
-              ))}
-            </div>
-            <p className="svc-preview-lead">{current.lead}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Steps() {
-  return (
-    <section className="section section-tint">
-      <div className="wrap">
-        <div className="section-head section-head-split" data-reveal-stagger>
-          <h2>From your first message to care at home</h2>
-          <p className="muted">
-            Most families have a nurse or caregiver in place within a day of contacting us. Here is what happens,
-            in order.
-          </p>
-        </div>
-        <ol className="steps" data-reveal-stagger>
-          {steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="steps-num">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p className="muted">{s.body}</p>
-              <span className="chip chip-blue">{s.time}</span>
+                <span className="hm-panel-go" aria-hidden="true">
+                  <ArrowUpRight size={18} />
+                </span>
+                <span className="hm-panel-text">
+                  <span className="hm-panel-name">{s.name}</span>
+                  <span className="hm-panel-short">{s.short}</span>
+                </span>
+              </Link>
             </li>
           ))}
-        </ol>
-        <p style={{ marginTop: '2.5rem' }} data-reveal>
-          <Link className="text-link" to="/how-it-works">
-            See the full care journey
-          </Link>
-        </p>
+          <li>
+            <Link className="hm-panel hm-panel-all" to="/services">
+              <span className="hm-panel-text">
+                <span className="hm-panel-name">All services</span>
+                <span className="hm-panel-short">See every service, who it helps and how it is booked.</span>
+              </span>
+              <span className="hm-panel-go" aria-hidden="true">
+                <ArrowRight size={18} />
+              </span>
+            </Link>
+          </li>
+        </ul>
+        </div>
       </div>
     </section>
   )
 }
 
-function Trust() {
+/* 3. The promise: the one dark moment on the page. The portrait rises out of
+      the band into the section above. */
+function Pledge() {
   return (
-    <section className="section">
-      <div className="wrap trust">
-        <div className="trust-photo" data-reveal="left">
-          <div className="cradle">
-            <img
-              src={photo('photo-1584515933487-779824d29309', 800, 960)}
-              alt="A caregiver holding the hand of the person they care for"
-              loading="lazy"
-            />
-          </div>
+    <section className="hm-promise">
+      <div className="wrap hm-promise-grid">
+        <div className="hm-promise-photo" data-reveal>
+          <img
+            src={photo('doctor-portrait', 800, 1000)}
+            alt="A doctor in a white coat with a stethoscope around his neck"
+            loading="lazy"
+          />
         </div>
-        <div className="trust-copy">
+        <div className="hm-promise-copy">
           <h2 data-reveal>You are letting someone into your home. We take that seriously.</h2>
-          <ul className="commit" data-reveal-stagger>
+          <dl className="hm-commit" data-reveal-stagger>
             {commitments.map((c) => (
-              <li key={c.title}>
-                <span className="commit-icon">
-                  <Icon name={c.icon} size={24} />
-                </span>
-                <div>
-                  <h3>{c.title}</h3>
-                  <p className="muted">{c.body}</p>
-                </div>
-              </li>
+              <div key={c.title}>
+                <dt>{c.title}</dt>
+                <dd>{c.body}</dd>
+              </div>
             ))}
-          </ul>
-          <Link className="text-link" to="/about" data-reveal>
+          </dl>
+          <Link className="hm-promise-link" to="/about" data-reveal>
             More about how we work
           </Link>
         </div>
@@ -263,66 +309,31 @@ function Trust() {
   )
 }
 
-function Voices() {
-  const [i, setI] = useState(0)
-  const t = testimonials[i]
+/* 4 is the offers (components/Offers.jsx).
+   5. Where we work: one photograph of the city, shaped like the hero stage. */
+function Areas() {
   return (
-    <section className="section section-deep voices">
-      <div className="wrap voices-grid">
-        <div data-reveal="left">
-          <Quote className="voices-mark" size={44} aria-hidden="true" />
-          <h2 className="sr-only">What families say</h2>
-          <figure key={i} className="voices-quote">
-            <blockquote>{t.quote}</blockquote>
-            <figcaption>
-              <b>{t.name}</b>
-              <span>
-                {t.service}, {t.place}
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-        <div className="voices-pick" data-reveal-stagger="right" role="tablist" aria-label="Choose a family story">
-          {testimonials.map((item, n) => (
-            <button
-              key={item.name}
-              role="tab"
-              aria-selected={n === i}
-              className={n === i ? 'is-active' : ''}
-              onClick={() => setI(n)}
-            >
-              <b>{item.service}</b>
-              <span>{item.place}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function PlansTeaser() {
-  return (
-    <section className="section">
-      <div className="wrap">
-        <div className="section-head section-head-split" data-reveal-stagger>
-          <h2>Care by the visit, by the shift or around the clock</h2>
-          <p className="muted">
-            Every plan starts with a free nurse assessment and a written quote. You can change or stop a plan with
-            a day’s notice.
+    <section className="hm-areas" aria-labelledby="hm-areas-title">
+      <div className="hm-areas-stage">
+        <img
+          className="hm-areas-photo"
+          src={photo('dubai-palm', 1600, 1200)}
+          alt="Waterfront villas in Dubai seen from the air, with the Marina skyline behind"
+          loading="lazy"
+        />
+        <div className="wrap hm-areas-inner" data-reveal-stagger>
+          <h2 id="hm-areas-title">We come to you, across {site.city}</h2>
+          <ul className="hm-areas-list">
+            {site.areas.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+          <p className="hm-areas-ask">
+            Just outside these areas?{' '}
+            <a href={waLink('Hello Carenest, do you cover my area?')} target="_blank" rel="noreferrer">
+              Ask us and we will check
+            </a>
           </p>
-        </div>
-        <div className="plan-row" data-reveal-stagger="zoom">
-          {plans.map((p) => (
-            <Link key={p.slug} to="/care-plans" className={`plan-mini${p.featured ? ' is-featured' : ''}`}>
-              <span className="plan-hours">{p.hours}</span>
-              <h3>{p.name}</h3>
-              <p>{p.summary}</p>
-              <span className="plan-mini-link">
-                What is included <ChevronRight size={18} aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
         </div>
       </div>
     </section>
@@ -335,34 +346,14 @@ export default function Home() {
     <>
       <title>Carenest Home Healthcare | Nursing, doctors and elder care at home in Dubai</title>
       <Hero />
-      <ServiceIndex />
-      <Steps />
-      <Trust />
-      <Voices />
-      <PlansTeaser />
-      <section className="section section-tint">
-        <div className="wrap faq-split">
-          <div className="section-head" style={{ marginBottom: 0 }} data-reveal-stagger>
-            <h2>Questions families ask us first</h2>
-            <p className="muted">
-              Something else on your mind? Message us on WhatsApp and a person will answer.
-            </p>
-            <div>
-              <a className="btn btn-wa" href={waLink()} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={20} />
-                Ask on WhatsApp
-              </a>
-            </div>
-          </div>
-          <div data-reveal="right">
-            <Faq items={faqs} />
-          </div>
-        </div>
-      </section>
-      <div style={{ height: 'var(--section)' }} />
-      <div data-reveal="zoom">
-        <CtaBand />
-      </div>
+      <ServiceRail />
+      <Pledge />
+      <OfferShowcase />
+      <Areas />
+      <EnquirySection
+        title="Book a free nurse visit"
+        text={`Tell us who needs care and where. A care coordinator calls you back, usually ${site.callbackPromise}, and a nurse visits at no charge before anything is agreed.`}
+      />
     </>
   )
 }

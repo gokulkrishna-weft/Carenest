@@ -64,49 +64,81 @@
 }
 
 /* ================= Home: hero ================= */
-/* A deep violet stage. The visual rebuilds the Carenest mark around a
-   photograph: the roof above, the two hands cradling from beneath. */
+/* A pale lavender stage with the Dubai skyline far behind. The visual is a
+   nurse and an elderly man, held from beneath by a gradient arc: the hands
+   of the Carenest mark, drawn once at a large size. */
 .hero {
   padding-bottom: clamp(1rem, 3vw, 2.5rem);
 }
 .hero-stage {
+  --stage-pb: clamp(5.5rem, 9vw, 7.5rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin-inline: clamp(8px, 1.2vw, 20px);
   border-radius: clamp(26px, 3.2vw, 44px);
-  padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(5.5rem, 9vw, 7.5rem);
-  color: #ddd3f5;
-  background:
-    radial-gradient(46rem 34rem at 92% 0%, rgba(40, 99, 216, 0.6), transparent 62%),
-    radial-gradient(42rem 32rem at -6% 105%, rgba(101, 52, 194, 0.65), transparent 60%),
-    linear-gradient(155deg, #34177a 0%, var(--violet-950) 70%);
+  padding-block: clamp(2.5rem, 5vw, 4.25rem) var(--stage-pb);
+  color: var(--ink-2);
+  background: #ece8fb;
 }
-/* Faint rings behind the house, like ripples of the cradle arc */
+/* The skyline, settling into place as the page opens */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 50%;
+  animation: sky-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sky-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+/* Keeps the copy readable where the skyline runs behind it */
 .hero-stage::before {
   content: '';
   position: absolute;
+  inset: 0;
   z-index: -1;
-  right: -14rem;
-  top: 50%;
-  width: 78rem;
-  aspect-ratio: 1;
-  transform: translateY(-46%);
-  border-radius: 50%;
-  background: repeating-radial-gradient(
-    circle at center,
-    transparent 0 5.4rem,
-    rgba(255, 255, 255, 0.055) 5.4rem calc(5.4rem + 1.5px)
-  );
-  -webkit-mask-image: radial-gradient(circle at center, #000 30%, transparent 70%);
-  mask-image: radial-gradient(circle at center, #000 30%, transparent 70%);
+  background: linear-gradient(90deg, rgba(236, 232, 251, 0.94) 0%, rgba(236, 232, 251, 0.86) 45%, rgba(236, 232, 251, 0.76) 100%);
   pointer-events: none;
-  animation: rings-in 2.2s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-@keyframes rings-in {
+/* The clear window: the same skyline again, unwashed, shown only inside the
+   round that the Hero component measures (--wx, --wy, --wr) */
+.hero-window {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Clear within the round, feathered at the rim, and dissolving upward so the
+     top of the window has no edge at all */
+  -webkit-mask-image:
+    radial-gradient(circle var(--wr, 0px) at var(--wx, -1px) var(--wy, -1px), #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent calc(var(--wy, 0px) - var(--wr, 0px)), #000 calc(var(--wy, 0px) - var(--wr, 0px) * 0.3));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle var(--wr, 0px) at var(--wx, -1px) var(--wy, -1px), #000 88%, transparent 100%),
+    linear-gradient(180deg, transparent calc(var(--wy, 0px) - var(--wr, 0px)), #000 calc(var(--wy, 0px) - var(--wr, 0px) * 0.3));
+  mask-composite: intersect;
+  animation: win-in 1.2s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero-window img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 50%;
+  filter: saturate(1.5) contrast(1.18);
+  animation: sky-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes win-in {
   from {
     opacity: 0;
-    transform: translateY(-46%) scale(0.7);
   }
 }
 
@@ -135,7 +167,7 @@
   }
 }
 .hero-stage :focus-visible {
-  outline-color: #fff;
+  outline-color: var(--violet-700);
 }
 .hero-grid {
   display: grid;
@@ -148,29 +180,50 @@
   justify-items: start;
 }
 .hero-copy h1 {
-  color: #fff;
-  font-size: clamp(2.5rem, 1rem + 4vw, 4.4rem);
-  line-height: 1.03;
-  max-width: 11em;
+  color: var(--violet-950);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.7rem, 1rem + 3.9vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  max-width: 12em;
 }
 .hero-lede {
   font-size: var(--step-1);
   line-height: 1.5;
-  color: #d5caf0;
+  color: var(--ink-2);
   max-width: 29em;
 }
+/* A plain status line: the live dot does the work a badge used to */
 .hero-live {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.7rem;
   padding: 0.45rem 1rem 0.45rem 0.8rem;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.8);
   font-weight: 500;
   font-size: var(--step--1);
-  color: #fff;
+  color: var(--violet-950);
+}
+/* Buttons, then what pressing one sets in motion */
+.hero-act {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  margin-top: 0.4rem;
+}
+.hero-promise {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.hero-promise svg {
+  flex: none;
+  color: var(--violet-700);
 }
 .hero-dot {
   flex: none;
@@ -189,171 +242,117 @@
     box-shadow: 0 0 0 9px rgba(61, 220, 132, 0);
   }
 }
-.hero-call {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: #c9bdea;
-}
-.hero-call b {
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 500;
-}
-.hero-call:hover b {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.hero-assure {
-  display: grid;
-  gap: 0.9rem;
-  width: 100%;
-  max-width: 40rem;
-  margin-top: 0.5rem;
-  padding-top: 1.6rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-.hero-assure li {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-weight: 500;
-  font-size: var(--step--1);
-  line-height: 1.3;
-  color: #fff;
-}
-.hero-assure svg {
-  flex: none;
-  color: #a9c4ff;
-}
-@media (min-width: 620px) {
-  .hero-assure {
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-}
-
-/* --- The house --- */
+/* --- The window, the ring and the pair --- */
+/* Everything is drawn from one round: centre 50% / 46%, radius 43% of the square */
 .hero-visual {
   position: relative;
-  width: min(480px, 100%);
+  width: min(520px, 100%);
   margin-inline: auto;
+  aspect-ratio: 1;
+  /* the round sits whole, a little above the offer strip */
+  margin-bottom: calc(-0.6 * var(--stage-pb));
 }
-.hero-house {
-  display: block;
-  width: 100%;
+/* The pair lives inside the round and is cut by it, as a photo in a frame */
+.hero-round {
+  position: absolute;
+  left: 7%;
+  top: 3%;
+  width: 86%;
+  aspect-ratio: 1;
+  clip-path: circle(50% at 50% 50%);
+}
+.hero-pair {
+  position: absolute;
+  left: -6.5%;
+  top: 16%;
+  width: 110%;
   height: auto;
+  max-width: none;
+  filter: drop-shadow(0 20px 30px rgba(44, 19, 98, 0.28));
+  animation: pair-in 1.1s 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes pair-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+}
+.hero-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 36px 44px rgba(10, 3, 30, 0.4));
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
 }
-.hero-plate {
-  fill: rgba(255, 255, 255, 0.07);
-  stroke: rgba(255, 255, 255, 0.16);
-  stroke-width: 1.5;
-  animation: plate-in 0.9s 0.3s ease both;
-}
-@keyframes plate-in {
-  from {
-    opacity: 0;
-  }
-}
-.hero-house-photo {
-  animation: house-in 1s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transform-origin: 280px 404px;
-}
-@keyframes house-in {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-}
-.hero-draw {
+.hero-ring-main {
+  stroke: url(#hero-ring-grad);
+  stroke-width: 2.7;
   stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) both;
+  stroke-dashoffset: 1;
+  animation: draw 1.5s 0.55s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
-.hero-roof {
-  animation-delay: 0.6s;
-}
-.hero-hand {
-  animation-delay: 1.1s;
+.hero-ring-thin {
+  stroke: url(#hero-thin-grad);
+  stroke-width: 0.7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.7s 0.7s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
 @keyframes draw {
-  from {
-    stroke-dashoffset: 1;
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-width: 1099px) {
+  .hero-grid {
+    gap: 1.5rem;
+  }
+  .hero-visual {
+    width: min(26rem, 100%);
+    margin-top: 0.5rem;
+  }
+  /* On a tall narrow stage the skyline slides down so the Burj sits in the round,
+     and the copy above it rests on plain lavender */
+  .hero-sky,
+  .hero-window img {
+    top: 24%;
+    object-position: 92% 50%;
+  }
+  .hero-stage::before {
+    background: linear-gradient(180deg, #ece8fb 0%, #ece8fb 22%, rgba(236, 232, 251, 0.8) 42%, rgba(236, 232, 251, 0.8) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky,
+  .hero-window,
+  .hero-window img,
+  .hero-pair,
+  .hero-ring-main,
+  .hero-ring-thin {
+    animation: none;
+  }
+  .hero-ring-main,
+  .hero-ring-thin {
+    stroke-dashoffset: 0;
   }
 }
 
-/* --- WhatsApp confirmation: sits clear below the house, never over it --- */
-.hero-toast {
-  width: fit-content;
-  max-width: 100%;
-  margin: 1.1rem auto 0;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 1.1rem 0.65rem 0.65rem;
-  border-radius: 18px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 0.875rem;
-  line-height: 1.35;
-  box-shadow:
-    0 26px 50px -18px rgba(10, 3, 30, 0.65),
-    0 6px 16px -8px rgba(10, 3, 30, 0.4);
-  animation: toast-in 0.7s 2s cubic-bezier(0.3, 1.4, 0.4, 1) both;
-}
-.hero-toast-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #1faa5c;
-  color: #fff;
-}
-.hero-toast-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.hero-toast-top b {
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: var(--violet-950);
-}
-.hero-toast-top span {
-  font-size: 0.75rem;
-  color: var(--ink-3);
-}
-.hero-toast p + p b {
-  font-weight: 700;
-  color: var(--violet-900);
-  white-space: nowrap;
-}
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(-14px) scale(0.9);
-  }
-}
-@keyframes chat-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.96);
-  }
-}
 @media (min-width: 1100px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 4.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: end;
+  }
+  .hero-copy {
+    padding-bottom: clamp(1.5rem, 4vw, 3.5rem);
   }
   .hero-visual {
-    width: min(470px, 100%);
-    margin-right: 1.5rem;
+    width: min(520px, 100%);
+    margin-right: 0;
+    justify-self: end;
   }
 }
 
@@ -414,126 +413,6 @@
   }
 }
 
-/* ================= Service index list ================= */
-.svc-index {
-  display: grid;
-  gap: 3rem;
-}
-.svc-list {
-  border-top: 1px solid var(--line);
-}
-.svc-list a {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 1.1rem;
-  align-items: center;
-  padding: 1.15rem 0.75rem 1.15rem 0.5rem;
-  border-bottom: 1px solid var(--line);
-  border-radius: 2px;
-  transition:
-    background-color 0.15s,
-    padding 0.2s;
-}
-.svc-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--violet-100);
-  color: var(--violet-700);
-  transition:
-    background-color 0.15s,
-    color 0.15s;
-}
-.svc-text {
-  display: grid;
-  gap: 0.15rem;
-}
-.svc-name {
-  font-family: var(--font-display);
-  font-size: var(--step-1);
-  letter-spacing: -0.015em;
-  color: var(--violet-950);
-}
-.svc-short {
-  color: var(--ink-2);
-  font-size: var(--step--1);
-}
-.svc-chev {
-  color: var(--ink-3);
-  transition:
-    transform 0.2s,
-    color 0.15s;
-}
-.svc-list a:hover,
-.svc-list a.is-active {
-  background: var(--violet-50);
-}
-.svc-list a:hover .svc-icon,
-.svc-list a.is-active .svc-icon {
-  background: var(--violet-700);
-  color: #fff;
-}
-.svc-list a:hover .svc-chev,
-.svc-list a.is-active .svc-chev {
-  transform: translateX(4px);
-  color: var(--violet-700);
-}
-.svc-preview {
-  display: none;
-}
-@media (min-width: 960px) {
-  .svc-index {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: 4.5rem;
-    align-items: start;
-  }
-  .svc-preview {
-    display: grid;
-    gap: 1.5rem;
-    position: sticky;
-    top: calc(var(--header-h) + 2rem);
-  }
-  .svc-preview-photo {
-    position: relative;
-    aspect-ratio: 4 / 5;
-  }
-  .svc-preview-photo img {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-  }
-  .svc-preview-photo img.is-active {
-    opacity: 1;
-  }
-  .svc-preview-lead {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    line-height: 1.35;
-    letter-spacing: -0.012em;
-    color: var(--violet-900);
-    text-align: center;
-    padding-inline: 1rem;
-    min-height: 3.4em;
-  }
-  .svc-list-3 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
-    border: 0;
-  }
-  .svc-list-3 a {
-    height: 100%;
-    padding: 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    background: #fff;
-    align-items: start;
-  }
-}
-
 /* ================= Steps ================= */
 .steps-num {
   display: grid;
@@ -579,142 +458,6 @@
     right: -1.4rem;
     height: 2px;
     background: repeating-linear-gradient(90deg, var(--violet-200) 0 8px, transparent 8px 14px);
-  }
-}
-
-/* ================= Trust ================= */
-.trust {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-}
-.trust-photo .cradle {
-  aspect-ratio: 5 / 6;
-  max-width: 440px;
-}
-.trust-copy {
-  display: grid;
-  gap: 2rem;
-  justify-items: start;
-}
-.commit {
-  display: grid;
-  gap: 1.6rem;
-}
-.commit li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.1rem;
-  align-items: start;
-}
-.commit li > div {
-  display: grid;
-  gap: 0.3rem;
-}
-.commit-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--blue-100);
-  color: var(--blue-700);
-}
-@media (min-width: 900px) {
-  .trust {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 5rem;
-  }
-  .commit-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem 3.5rem;
-  }
-}
-
-/* ================= Voices ================= */
-.voices-grid {
-  display: grid;
-  gap: 3rem;
-}
-.voices-mark {
-  color: #8f6fe0;
-  margin-bottom: 1.5rem;
-}
-.voices-quote {
-  display: grid;
-  gap: 2rem;
-  animation: quote-in 0.4s ease both;
-}
-@keyframes quote-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-.voices-quote blockquote {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--step-3);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: #fff;
-  max-width: 24em;
-  text-wrap: pretty;
-}
-.voices-quote figcaption {
-  display: grid;
-  gap: 0.15rem;
-}
-.voices-quote figcaption b {
-  color: #fff;
-  font-weight: 600;
-}
-.voices-quote figcaption span {
-  color: #b7a8dd;
-}
-.voices-pick {
-  display: grid;
-  gap: 0.5rem;
-  align-content: center;
-}
-.voices-pick button {
-  display: grid;
-  gap: 0.1rem;
-  text-align: left;
-  padding: 1rem 1.25rem;
-  border-radius: var(--r-md);
-  border: 1.5px solid rgba(255, 255, 255, 0.14);
-  color: #cfc5e8;
-  transition:
-    background-color 0.15s,
-    border-color 0.15s;
-}
-.voices-pick button b {
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: #fff;
-}
-.voices-pick button span {
-  font-size: var(--step--1);
-}
-.voices-pick button:hover {
-  border-color: rgba(255, 255, 255, 0.4);
-}
-.voices-pick button.is-active {
-  background: #fff;
-  border-color: #fff;
-  color: var(--ink-2);
-}
-.voices-pick button.is-active b {
-  color: var(--violet-900);
-}
-.section-deep :focus-visible {
-  outline-color: #fff;
-}
-@media (min-width: 900px) {
-  .voices-grid {
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 5rem;
   }
 }
 
@@ -879,233 +622,9 @@
 }
 
 /* ================= Services page (catalogue) ================= */
-/* Services: a slim title line, then straight into the services */
-.sv-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
-}
-.sv-top > div {
-  display: grid;
-  gap: 0.6rem;
-}
-.sv-top h1 {
-  font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3rem);
-}
-.sv-top-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.sv-top-facts li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--r-pill);
-  background: var(--violet-50);
-  font-size: var(--step--1);
-  font-weight: 500;
-  color: var(--violet-900);
-}
-.sv-top-facts svg {
-  color: var(--violet-700);
-}
-@media (max-width: 699px) {
-  .sv-top-facts {
-    gap: 0.35rem;
-  }
-  .sv-top-facts li {
-    padding: 0.3rem 0.7rem;
-    font-size: 0.8125rem;
-  }
-}
-
-/* ---------- Bento: one composed mosaic of services ---------- */
-.bento-section {
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
-}
-.bento {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: 1fr;
-}
-.bento-tile {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  overflow: hidden;
-  border-radius: var(--r-lg);
-  background: var(--violet-50);
-  color: var(--ink);
-  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  transition:
-    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.3s;
-}
-.bento-tile:nth-child(2) { animation-delay: 0.05s; }
-.bento-tile:nth-child(3) { animation-delay: 0.1s; }
-.bento-tile:nth-child(4) { animation-delay: 0.15s; }
-.bento-tile:nth-child(5) { animation-delay: 0.2s; }
-.bento-tile:nth-child(6) { animation-delay: 0.25s; }
-.bento-tile:nth-child(7) { animation-delay: 0.3s; }
-.bento-tile:nth-child(8) { animation-delay: 0.35s; }
-.bento-tile:nth-child(9) { animation-delay: 0.4s; }
-.bento-tile:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 30px 50px -28px rgba(29, 13, 64, 0.55);
-}
-.bento-copy {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 0.55rem;
-  padding: clamp(1.4rem, 2.4vw, 2rem);
-  padding-right: 4.5rem;
-  width: 100%;
-}
-.bento-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: auto;
-  border-radius: 14px;
-  background: #fff;
-  color: var(--violet-700);
-}
-.bento-copy h2 {
-  margin-top: 1.25rem;
-  font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.4rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: inherit;
-}
-/* The tile heading link covers the whole tile */
-.bento-copy h2 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-}
-.bento-copy h2 a:focus-visible {
-  outline: none;
-}
-.bento-tile:has(h2 a:focus-visible) {
-  outline: 3px solid var(--blue-600);
-  outline-offset: 4px;
-}
-.bento-copy p {
-  max-width: 30em;
-  font-size: var(--step--1);
-  line-height: 1.5;
-  opacity: 0.88;
-}
-.bento-go {
-  position: absolute;
-  z-index: 1;
-  right: 1.1rem;
-  bottom: 1.1rem;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #fff;
-  color: var(--violet-900);
-  transition:
-    transform 0.25s,
-    background-color 0.2s,
-    color 0.2s;
-}
-.bento-tile:hover .bento-go {
-  transform: rotate(45deg);
-  background: var(--violet-700);
-  color: #fff;
-}
-
-/* Photo tiles: full-bleed image, words over a soft violet shade */
-.bento-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.bento-tile:hover .bento-bg {
-  transform: scale(1.05);
-}
-.is-photo {
-  color: #fff;
-  min-height: 340px;
-}
-.is-photo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(29, 13, 64, 0.05) 0%,
-    rgba(29, 13, 64, 0.1) 30%,
-    rgba(29, 13, 64, 0.62) 58%,
-    rgba(29, 13, 64, 0.94) 100%
-  );
-}
-.is-photo .bento-icon {
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
-  color: #fff;
-}
-.is-photo .bento-copy h2,
-.is-photo .bento-copy p {
-  text-shadow: 0 1px 14px rgba(15, 6, 36, 0.45);
-}
-.is-photo .bento-copy p {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  line-height: 1.4;
-  opacity: 0.92;
-}
-.bento-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
-}
-.bento-chips li {
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 0.8125rem;
-  font-weight: 500;
-}
-
-@media (min-width: 700px) {
-  .bento {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-  }
-  .is-photo {
-    min-height: 380px;
-  }
-}
-@media (min-width: 1100px) {
-  .is-photo {
-    min-height: 430px;
-  }
-}
+/* The catalogue lives in services.css and each service page in
+   service-page.css. The sample-week and talk-to-us styles below belong to the
+   parked sections in components/ServiceExtras.jsx. */
 
 /* ---------- One plan: a sample week ---------- */
 .wk-section {
@@ -2089,6 +1608,16 @@
   padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2rem, 4vw, 3rem);
   text-align: center;
 }
+/* The title and the four steps keep the lettering they were signed off
+   with, from before the site moved to Alexandria and IBM Plex Sans Arabic */
+.hw-top,
+.hw-steps-section {
+  font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+}
+.hw-top h1,
+.hw-steps-section h2 {
+  font-family: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+}
 .hw-top .wrap {
   display: grid;
   justify-items: center;
@@ -2334,74 +1863,6 @@
 }
 
 /* WhatsApp: a dark chapter of its own */
-.hw-wa {
-  background:
-    radial-gradient(40rem 26rem at 100% 100%, rgba(14, 124, 66, 0.3), transparent 70%),
-    radial-gradient(36rem 24rem at 0% 0%, rgba(40, 99, 216, 0.3), transparent 70%),
-    var(--violet-950);
-  color: #e3d9f7;
-}
-.hw-wa-grid {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-}
-.hw-wa-copy {
-  display: grid;
-  gap: 1.25rem;
-  justify-items: start;
-}
-.hw-wa h2 {
-  color: #fff;
-  font-size: var(--step-4);
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  max-width: 12em;
-}
-.hw-wa .lede {
-  color: #cfc3ee;
-}
-.hw-wa-note {
-  color: #a99bd4;
-}
-@media (min-width: 960px) {
-  .hw-wa-grid {
-    grid-template-columns: minmax(0, 1fr) 400px;
-    gap: 5rem;
-  }
-}
-
-.hw-faq-title {
-  margin-bottom: 2rem;
-  text-align: center;
-  font-size: var(--step-4);
-  letter-spacing: -0.03em;
-}
-
-/* Closing */
-.hw-end-section {
-  padding-bottom: var(--section);
-}
-.hw-end {
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
-  border-radius: var(--r-lg);
-  background:
-    radial-gradient(30rem 18rem at 50% 120%, rgba(40, 99, 216, 0.16), transparent 70%),
-    linear-gradient(180deg, var(--violet-50), var(--violet-100));
-  text-align: center;
-}
-.hw-end h2 {
-  font-size: var(--step-4);
-  letter-spacing: -0.03em;
-}
-.hw-end .btn-row {
-  justify-content: center;
-  margin-top: 0.75rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hw-top h1,
   .hw-top .lede,

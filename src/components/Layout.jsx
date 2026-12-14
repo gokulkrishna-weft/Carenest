@@ -4,6 +4,8 @@ import { ChevronRight, Clock, Mail, MapPin, Menu, Phone, TriangleAlert, X } from
 import { nav, site, waLink } from '../data/site'
 import { services } from '../data/services'
 import { WhatsAppIcon } from './Icon'
+import { EnquiryProvider } from './Enquiry'
+import { useEnquiry } from '../lib/enquiry'
 
 function Brand() {
   return (
@@ -19,6 +21,7 @@ function Brand() {
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const enquiry = useEnquiry()
   const [stuck, setStuck] = useState(false)
   const { pathname } = useLocation()
 
@@ -55,9 +58,9 @@ function Header() {
               <Phone size={18} aria-hidden="true" />
               {site.phone}
             </a>
-            <Link className="btn btn-primary btn-sm" to="/contact">
+            <button className="btn btn-primary btn-sm" type="button" onClick={() => enquiry.open()}>
               Request a callback
-            </Link>
+            </button>
           </div>
           <button
             className="menu-toggle"
@@ -107,15 +110,9 @@ function Footer() {
               <span>{site.name}</span>
             </Link>
             <p>
-              Nursing, doctor visits, physiotherapy and elder care, delivered at home across {site.city} by a
-              verified clinical team.
+              Nursing, doctor visits, physiotherapy and elder care, delivered at home across {site.city} by a verified
+              clinical team.
             </p>
-            <div className="btn-row">
-              <a className="btn btn-wa btn-sm" href={waLink()} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={18} />
-                Chat on WhatsApp
-              </a>
-            </div>
           </div>
           <div className="footer-col">
             <h3>Services</h3>
@@ -193,6 +190,7 @@ function Footer() {
 }
 
 function ActionBar() {
+  const enquiry = useEnquiry()
   return (
     <>
       <nav className="action-bar" aria-label="Quick contact">
@@ -204,9 +202,9 @@ function ActionBar() {
           <WhatsAppIcon size={18} />
           WhatsApp
         </a>
-        <Link className="is-enquire" to="/contact">
+        <button className="is-enquire" type="button" onClick={() => enquiry.open()}>
           Request callback
-        </Link>
+        </button>
       </nav>
       <a className="wa-fab" href={waLink()} target="_blank" rel="noreferrer">
         <WhatsAppIcon size={30} />
@@ -230,7 +228,7 @@ function ScrollToTop() {
 
 export default function Layout() {
   return (
-    <>
+    <EnquiryProvider>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -241,6 +239,6 @@ export default function Layout() {
       </main>
       <Footer />
       <ActionBar />
-    </>
+    </EnquiryProvider>
   )
 }

@@ -1,30 +1,20 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  BadgeCheck,
-  ChevronRight,
-  ClipboardList,
-  Clock,
-  FileCheck2,
-  IdCard,
-  MapPin,
-  MessagesSquare,
-  Phone,
-  ShieldCheck,
-  Stethoscope,
-  UserCheck,
-} from 'lucide-react'
-import { photo, site, waLink } from '../data/site'
+import { ArrowRight, ChevronRight, Phone, ShieldCheck } from 'lucide-react'
+import { site, waLink } from '../data/site'
 import { commitments } from '../data/content'
-import Icon, { WhatsAppIcon } from '../components/Icon'
+import { services } from '../data/services'
+import { WhatsAppIcon } from '../components/Icon'
 import { Seo } from '../components/Shared'
 import useReveal from '../lib/useReveal'
+import '../styles/about.css'
 
 const CHECKS = [
-  { icon: FileCheck2, title: 'Qualifications', body: 'Certificates and DHA licence checked at the source.' },
-  { icon: IdCard, title: 'Identity', body: 'Government ID and home address confirmed in person.' },
-  { icon: MessagesSquare, title: 'References', body: 'We speak with previous employers and families.' },
-  { icon: Stethoscope, title: 'Skills', body: 'A senior nurse watches their clinical and bedside skills.' },
-  { icon: UserCheck, title: 'Supervised start', body: 'A supervisor visits during the first week of every placement.' },
+  { title: 'Qualifications', body: 'Certificates and DHA licence checked at the source.' },
+  { title: 'Identity', body: 'Government ID and home address confirmed in person.' },
+  { title: 'References', body: 'We speak with previous employers and families.' },
+  { title: 'Skills', body: 'A senior nurse watches their clinical and bedside skills.' },
+  { title: 'Supervised start', body: 'A supervisor visits during the first week of every placement.' },
 ]
 
 export default function About() {
@@ -36,170 +26,99 @@ export default function About() {
         description="Carenest is a home healthcare team in Dubai. Learn why we started, what we promise every family and how we choose the people we send."
       />
 
-      {/* Opening: words on the left, a cradle of photos on the right */}
-      <section className="ab-top">
-        <div className="wrap ab-top-grid">
-          <div className="ab-top-copy">
-            <nav className="crumbs" aria-label="Breadcrumb">
-              <Link to="/">Home</Link>
-              <ChevronRight size={14} aria-hidden="true" />
-              <span aria-current="page">About</span>
-            </nav>
-            <h1>Good care belongs at home</h1>
-            <p className="lede">
-              Carenest is a {site.city} team of nurses, doctors, therapists and care coordinators. We bring clinical care
-              to the people who need it, in the place they know best.
-            </p>
-            <ul className="ab-facts">
-              <li>
-                <b>8</b>
-                <span>kinds of care at home</span>
-              </li>
-              <li>
-                <b>24/7</b>
-                <span>care team on call</span>
-              </li>
-              <li>
-                <b>Free</b>
-                <span>first nurse visit</span>
-              </li>
-            </ul>
+      {/* Opening: the heading held in the two-tone arc from the logo's hands,
+          drawn as the page loads */}
+      <section className="abx-hero">
+        <div className="wrap abx-hero-inner">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">About</span>
+          </nav>
+          <div className="abx-cradle">
+            <h1>
+              <span>Good care</span> <span>belongs at home</span>
+            </h1>
+            <svg className="abx-arc" viewBox="0 0 560 100" aria-hidden="true">
+              <path d="M6 6 A274 88 0 0 0 272 94" pathLength="1" />
+              <path d="M554 6 A274 88 0 0 1 288 94" pathLength="1" />
+            </svg>
           </div>
-
-          <div className="ab-collage">
-            <div className="ab-arch">
-              <img
-                src={photo('photo-1631217868264-e5b90bb7e133', 760, 940)}
-                alt="A Carenest doctor smiling while reviewing notes with a patient"
-              />
-            </div>
-            <div className="ab-round">
-              <img src={photo('photo-1584515933487-779824d29309', 360, 360)} alt="" />
-            </div>
-            <div className="ab-note">
-              <span>
-                <ClipboardList size={20} aria-hidden="true" />
-              </span>
-              <p>
-                <b>A written plan</b>
-                for every family we care for
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why: one large statement, then the story */}
-      <section className="section ab-why">
-        <div className="wrap">
-          <p className="ab-statement" data-reveal>
-            People recover better, and age better, in the place they know. Our job is to make that safe.
+          <p className="abx-hero-lede">
+            Carenest is a {site.city} team of nurses, doctors, therapists and care coordinators. We bring clinical care
+            to the people who need it, in the place they know best.
           </p>
-          <div className="ab-story" data-reveal-stagger>
-            <h2>Why we started Carenest</h2>
-            <div className="ab-story-cols">
-              <p>
-                Hospital stays are getting shorter and families are spread further apart. A parent comes home after
-                surgery and the family is suddenly managing dressings, medicines and physiotherapy alone, often from
-                another city or another country.
-              </p>
-              <p>
-                Carenest fills that gap with clinical care that is organised, accountable and kind. Every family gets a
-                written plan, a named coordinator and staff we would trust with our own parents.
-              </p>
-            </div>
+          <ul className="abx-hero-facts">
+            <li>
+              <b>{services.length} kinds of care at home</b>
+              <Link to="/services">
+                See them all <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </li>
+            <li>
+              <b>Care team on call</b>
+              <span>24 hours, every day</span>
+            </li>
+            <li>
+              <b>Free first nurse visit</b>
+              <span>before any care starts</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* Why we started: what we believe, then the short story */}
+      <section className="section abx-why">
+        <div className="wrap abx-why-grid">
+          <h2 data-reveal>Why we started Carenest</h2>
+          <div className="abx-why-copy" data-reveal-stagger>
+            <p className="abx-why-big">
+              People recover better, and age better, in the place they know. Our job is to make that safe.
+            </p>
+            <p>
+              Hospital stays are getting shorter and families are spread further apart. Carenest fills that gap with
+              clinical care that is organised, accountable and kind: a written plan, a named coordinator and staff we
+              would trust with our own parents.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* The promise, written like a letter */}
-      <section className="ab-letter-section">
-        <div className="wrap">
-          <div className="ab-letter" data-reveal="zoom">
-            <div className="ab-letter-head">
-              <img src="/brand/logo-mark.png" alt="" width="56" height="56" />
-              <h2>Our promise to every family</h2>
-            </div>
-            <ul className="ab-promises" data-reveal-stagger>
+      {/* The promise, set like a signed letter */}
+      <section className="section abx-promise">
+        <div className="wrap abx-promise-grid">
+          <header className="abx-promise-head" data-reveal>
+            <img src="/brand/logo-mark.png" alt="" width="52" height="52" />
+            <h2>Our promise to every family</h2>
+          </header>
+          <div className="abx-promise-body">
+            <ul className="abx-promises" data-reveal-stagger>
               {commitments.map((c) => (
                 <li key={c.title}>
-                  <span className="ab-promise-ico">
-                    <Icon name={c.icon} size={24} />
-                  </span>
                   <h3>{c.title}</h3>
                   <p>{c.body}</p>
                 </li>
               ))}
             </ul>
-            <p className="ab-sign" data-reveal>The Carenest care team</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Vetting: five checks, ending in a clearance */}
-      <section className="section">
-        <div className="wrap">
-          <div className="ab-head" data-reveal-stagger>
-            <h2>Five checks before anyone enters your home</h2>
-            <p className="lede">Every nurse and caregiver passes all five, however experienced they are.</p>
-          </div>
-          <ol className="ab-checks" data-reveal-stagger>
-            {CHECKS.map((c, i) => (
-              <li key={c.title}>
-                <span className="ab-check-ico">
-                  <c.icon size={24} aria-hidden="true" />
-                  <span className="ab-check-num">{i + 1}</span>
-                </span>
-                <h3>{c.title}</h3>
-                <p>{c.body}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="ab-cleared" data-reveal="zoom">
-            <ShieldCheck size={22} aria-hidden="true" />
-            Cleared for a first visit
-          </p>
-        </div>
-      </section>
-
-      {/* Where we work */}
-      <section className="section ab-areas-section">
-        <div className="wrap ab-areas">
-          <div data-reveal="left">
-            <h2>We come to you, across {site.city}</h2>
-            <p className="lede">Homes, apartments and villas in these communities, and nearby. Just outside them? Ask and we will check.</p>
-            <p className="ab-hours">
-              <Clock size={18} aria-hidden="true" />
-              {site.hours}
+            <p className="abx-sign" data-reveal>
+              The Carenest care team
             </p>
           </div>
-          <ul data-reveal-stagger>
-            {site.areas.map((a) => (
-              <li key={a}>
-                <MapPin size={16} aria-hidden="true" />
-                {a}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
+
+      <Checks />
 
       {/* Closing */}
-      <section className="section ab-end-section">
-        <div className="wrap ab-end">
-          <div className="ab-end-photo" data-reveal="left">
-            <img
-              src={photo('photo-1609220136736-443140cffec6', 900, 700)}
-              alt="A smiling father carrying his two young children"
-              loading="lazy"
-            />
-          </div>
-          <div className="ab-end-copy" data-reveal-stagger>
-            <BadgeCheck size={28} aria-hidden="true" />
+      <section className="section abx-end">
+        <div className="wrap abx-end-grid">
+          <div className="abx-end-copy" data-reveal>
             <h2>Tell us about your family</h2>
-            <p className="lede">
+            <p>
               A care coordinator will listen, answer your questions and suggest what would help. There is no obligation.
             </p>
+          </div>
+          <div className="abx-end-actions" data-reveal>
             <div className="btn-row">
               <Link className="btn btn-primary" to="/contact">
                 Request a callback
@@ -208,14 +127,94 @@ export default function About() {
                 <WhatsAppIcon size={20} />
                 WhatsApp
               </a>
-              <a className="btn btn-ghost" href={site.phoneHref}>
-                <Phone size={18} aria-hidden="true" />
-                Call
-              </a>
             </div>
+            <p className="abx-end-call">
+              <Phone size={18} aria-hidden="true" />
+              <span>
+                Or call <a href={site.phoneHref}>{site.phone}</a>
+              </span>
+            </p>
           </div>
         </div>
       </section>
     </>
+  )
+}
+
+/* The five checks. As the list scrolls up the screen a line runs down through
+   the steps, lighting each one, and ends on "Cleared for a first visit".
+   The line follows the scroll position; with reduced motion it is drawn in full. */
+function Checks() {
+  const track = useRef(null)
+
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    const steps = Array.from(el.querySelectorAll('[data-step]'))
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+
+    // Centre of a step's numbered node, measured from the top of the track
+    // (the track is the nodes' offset parent)
+    const centre = (step) => {
+      const node = step.querySelector('.abx-node')
+      return node.offsetTop + node.offsetHeight / 2
+    }
+
+    const update = () => {
+      frame = 0
+      const first = centre(steps[0])
+      const length = centre(steps.at(-1)) - first
+      const reach = still.matches ? length : window.innerHeight * 0.62 - el.getBoundingClientRect().top - first
+      const fill = Math.min(length, Math.max(0, reach))
+      el.style.setProperty('--line-top', `${first}px`)
+      el.style.setProperty('--line', `${length}px`)
+      el.style.setProperty('--fill', `${fill}px`)
+      steps.forEach((step) => step.toggleAttribute('data-lit', centre(step) - first <= fill + 1))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  return (
+    <section className="abx-checks-section">
+      <div className="wrap abx-checks-grid">
+        <div className="abx-checks-head" data-reveal>
+          <h2>Five checks before anyone enters your home</h2>
+          <p>Every nurse and caregiver passes all five, however experienced they are.</p>
+        </div>
+        <div className="abx-track" ref={track}>
+          <ol className="abx-checks">
+            {CHECKS.map((c, i) => (
+              <li key={c.title} data-step>
+                <span className="abx-node" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="abx-cleared" data-step>
+            <span className="abx-node" aria-hidden="true">
+              <ShieldCheck size={20} />
+            </span>
+            <b>Cleared for a first visit</b>
+          </p>
+        </div>
+      </div>
+    </section>
   )
 }

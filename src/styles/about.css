@@ -1,0 +1,420 @@
+/* =====================================================================
+   About page (src/pages/About.jsx)
+   No photographs: type on colour, with the two-tone arc from the logo's
+   hands as the one brand mark. The arc draws itself under the heading when
+   the page opens, and the five checks carry the one scroll animation.
+   ===================================================================== */
+
+/* ---------- Opening ---------- */
+.abx-hero {
+  background: var(--violet-50);
+  overflow: hidden;
+}
+.abx-hero-inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3rem, 7vw, 5rem);
+}
+.abx-hero .crumbs {
+  justify-self: start;
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* The heading, with the arc cradling its second line */
+.abx-cradle {
+  position: relative;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding: 0 clamp(1.5rem, 5vw, 4.5rem) clamp(2.75rem, 6vw, 4.5rem);
+}
+.abx-hero h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.9rem, 1.4rem + 5.6vw, 6.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  animation: rise 0.9s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (min-width: 640px) {
+  .abx-hero h1 span {
+    display: block;
+  }
+}
+.abx-arc {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 100;
+  overflow: visible;
+  fill: none;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.abx-arc path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: abx-draw 1.4s 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.abx-arc path:first-child {
+  stroke: var(--violet-600);
+}
+.abx-arc path:last-child {
+  stroke: var(--blue-600);
+}
+@keyframes abx-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.abx-hero-lede {
+  max-width: 34em;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  animation: rise 0.9s 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.abx-hero-facts {
+  display: grid;
+  width: min(100%, 52rem);
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--violet-200);
+  animation: rise 0.9s 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.abx-hero-facts li {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding-block: 1.1rem;
+}
+.abx-hero-facts b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--violet-950);
+}
+.abx-hero-facts span,
+.abx-hero-facts a {
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.abx-hero-facts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--violet-700);
+}
+.abx-hero-facts a svg {
+  transition: translate 0.2s;
+}
+.abx-hero-facts a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.abx-hero-facts a:hover svg {
+  translate: 3px 0;
+}
+@media (max-width: 559px) {
+  .abx-hero-facts li + li {
+    border-top: 1px solid var(--violet-200);
+  }
+}
+@media (min-width: 560px) {
+  .abx-hero-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .abx-hero-facts li {
+    padding: 1.25rem 1rem 0;
+  }
+  .abx-hero-facts li + li {
+    border-left: 1px solid var(--violet-200);
+  }
+}
+
+/* ---------- Why we started ---------- */
+.abx-why-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 900px) {
+  .abx-why-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+}
+.abx-why-copy {
+  display: grid;
+  gap: 1.5rem;
+}
+.abx-why-copy p {
+  max-width: 36em;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.abx-why-copy .abx-why-big {
+  max-width: 19em;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.1rem + 1.9vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: var(--violet-950);
+}
+
+/* ---------- Promise ---------- */
+.abx-promise {
+  background: var(--violet-50);
+}
+.abx-promise-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.abx-promise-head {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 26rem;
+}
+.abx-promise-head img {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0.5rem;
+}
+@media (min-width: 960px) {
+  .abx-promise-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .abx-promise-head {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+}
+.abx-promises li {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--violet-200);
+}
+.abx-promises li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.abx-promises h3 {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.abx-promises p {
+  max-width: 34em;
+  color: var(--ink-2);
+}
+.abx-sign {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  color: var(--violet-700);
+}
+.abx-sign::before {
+  content: '';
+  width: 2.5rem;
+  height: 2px;
+  background: currentColor;
+}
+
+/* ---------- Five checks ---------- */
+.abx-checks-section {
+  padding-block: var(--section);
+  background: var(--violet-950);
+  color: #e9e2f8;
+}
+.abx-checks-section h2,
+.abx-checks-section h3 {
+  color: #fff;
+}
+.abx-checks-section :focus-visible {
+  outline-color: #fff;
+}
+.abx-checks-grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3.5rem);
+}
+.abx-checks-head {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  max-width: 30rem;
+}
+.abx-checks-head p {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  color: rgba(233, 226, 248, 0.78);
+}
+@media (min-width: 900px) {
+  .abx-checks-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+  .abx-checks-head {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+}
+
+/* The line runs between the first and last node; --line-top, --line and
+   --fill are set from the scroll position in About.jsx */
+.abx-track {
+  position: relative;
+  --node: 44px;
+}
+.abx-track::before,
+.abx-track::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--node) / 2 - 1px);
+  top: var(--line-top, 22px);
+  width: 2px;
+  border-radius: 2px;
+}
+.abx-track::before {
+  height: var(--line, 0px);
+  background: rgba(255, 255, 255, 0.14);
+}
+.abx-track::after {
+  height: var(--fill, 0px);
+  background: var(--violet-200);
+}
+.abx-checks li,
+.abx-cleared {
+  display: grid;
+  grid-template-columns: var(--node) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.abx-checks li {
+  padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.abx-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  background: var(--violet-950);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.24);
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    box-shadow 0.35s;
+}
+.abx-checks h3,
+.abx-cleared b {
+  padding-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.35s;
+}
+.abx-checks p {
+  margin-top: 0.35rem;
+  max-width: 30em;
+  color: rgba(233, 226, 248, 0.6);
+  transition: color 0.35s;
+}
+[data-lit] > .abx-node {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #fff;
+  color: var(--violet-950);
+}
+.abx-checks [data-lit] h3,
+.abx-cleared[data-lit] b {
+  color: #fff;
+}
+.abx-checks [data-lit] p {
+  color: rgba(233, 226, 248, 0.82);
+}
+.abx-cleared {
+  align-items: center;
+}
+.abx-cleared b {
+  padding-top: 0;
+}
+.abx-cleared[data-lit] > .abx-node {
+  background: #1f9d57;
+  box-shadow: 0 0 0 7px rgba(31, 157, 87, 0.22);
+  color: #fff;
+}
+
+/* ---------- Closing ---------- */
+.abx-end-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .abx-end-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+}
+.abx-end-copy {
+  display: grid;
+  gap: 1.25rem;
+}
+.abx-end-copy h2 {
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.abx-end-copy p {
+  max-width: 32em;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  color: var(--ink-2);
+}
+.abx-end-actions {
+  display: grid;
+  gap: 1.25rem;
+}
+.abx-end-call {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.abx-end-call svg {
+  flex: none;
+  color: var(--violet-700);
+}
+.abx-end-call a {
+  font-weight: 600;
+  color: var(--violet-900);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--violet-200);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.abx-end-call a:hover {
+  text-decoration-color: var(--violet-700);
+}

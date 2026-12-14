@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { CheckCheck, CircleAlert, Copy, LoaderCircle, Lock } from 'lucide-react'
+import { CheckCheck, CircleAlert, Copy, Gift, LoaderCircle, Lock, X } from 'lucide-react'
 import { services } from '../data/services'
 import { site, waLink } from '../data/site'
 import { addLead, normalisePhone } from '../lib/leads'
@@ -8,6 +8,7 @@ import LocationPicker from './LocationPicker'
 
 const WHO = ['Myself', 'My parent', 'My spouse', 'Another family member']
 const WHEN = ['As soon as possible', 'Within a week', 'Later, I am planning ahead']
+const TIMES = ['Morning, 8 am to 12 pm', 'Afternoon, 12 to 4 pm', 'Evening, 4 to 8 pm', 'Night, 8 pm onwards']
 
 const validators = {
   name: (v) => (v.trim().length < 2 ? 'Enter your name so we know who to ask for.' : ''),
@@ -17,17 +18,46 @@ const validators = {
   area: (v) => (v.trim() ? '' : 'Search for your area, or use your current location, so we can check we cover it.'),
 }
 
-const empty = { name: '', phone: '', service: '', area: '', who: '', when: WHEN[0], note: '', website: '' }
+const empty = {
+  name: '',
+  phone: '',
+  service: '',
+  care: '',
+  date: '',
+  time: '',
+  area: '',
+  who: '',
+  when: WHEN[0],
+  note: '',
+  website: '',
+}
+
+const isoDay = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+const longDay = (iso) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
 const noLoc = { address: '', lat: null, lng: null }
 
-export default function EnquiryForm({ defaultService = '', compact = false, heading = 'Request a callback' }) {
+/* Optional, used by the service pages:
+   options   the ways that service can be booked ("12-hour shift"), offered as "Type of care"
+   schedule  ask for a preferred date and time instead of "When should care start?" */
+export default function EnquiryForm({
+  defaultService = '',
+  compact = false,
+  heading = 'Request a callback',
+  offer = null,
+  options = null,
+  schedule = false,
+}) {
   const uid = useId()
+  const [today] = useState(() => isoDay(new Date()))
   const [values, setValues] = useState({ ...empty, service: defaultService })
   const [loc, setLoc] = useState(noLoc)
   const [errors, setErrors] = useState({})
   const [state, setState] = useState('idle') // idle | sending | done
   const [lead, setLead] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [claim, setClaim] = useState(offer)
   const formRef = useRef(null)
   const doneRef = useRef(null)
 
@@ -70,7 +100,19 @@ export default function EnquiryForm({ defaultService = '', compact = false, head
         address: loc.address.trim(),
         lat: loc.lat,
         lng: loc.lng,
-        note: [values.who && `Care for: ${values.who}`, values.when, values.note.trim()].filter(Boolean).join('. '),
+        offer: claim ? claim.title : '',
+        note: [
+          values.care && `Type of care: ${values.care}`,
+          values.who && `Care for: ${values.who}`,
+          schedule
+            ? values.date
+              ? `Preferred start: ${longDay(values.date)}${values.time ? `, ${values.time.toLowerCase()}` : ''}`
+              : values.time && `Preferred time: ${values.time}`
+            : !compact && values.when,
+          values.note.trim(),
+        ]
+          .filter(Boolean)
+          .join('. '),
       })
       setLead(saved)
       setState('done')
@@ -116,6 +158,12 @@ export default function EnquiryForm({ defaultService = '', compact = false, head
           <div className="bubble bubble-in">
             Hello {first}, thank you for contacting Carenest Home Healthcare. We have your enquiry about{' '}
             <b>{lead.service.toLowerCase()}</b> in {lead.area}.
+            {lead.offer && (
+              <>
+                {' '}
+                Offer noted: <b>{lead.offer}</b>.
+              </>
+            )}
             <br />
             <br />
             Reference: <b>{lead.ref}</b>
@@ -185,6 +233,19 @@ export default function EnquiryForm({ defaultService = '', compact = false, head
         </p>
       </div>
 
+      {claim && (
+        <div className="enquiry-offer">
+          <Gift size={20} aria-hidden="true" />
+          <span>
+            <small>Offer</small>
+            {claim.title}
+          </span>
+          <button type="button" onClick={() => setClaim(null)} aria-label="Remove this offer from the enquiry">
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
       <div className="field-grid">
         {field('name', 'Your name', <input type="text" autoComplete="name" {...common('name')} />)}
         {field(
@@ -206,7 +267,32 @@ export default function EnquiryForm({ defaultService = '', compact = false, head
             <option value="Not sure yet">Not sure yet, please advise</option>
           </select>,
         )}
+        {options &&
+          field(
+            'care',
+            'Type of care',
+            <select {...common('care')}>
+              <option value="">Not sure yet, please advise</option>
+              {options.map((o) => (
+                <option key={o}>{o}</option>
+              ))}
+            </select>,
+          )}
+        {schedule && field('date', 'Preferred date', <input type="date" min={today} {...common('date')} />)}
+        {schedule &&
+          field(
+            'time',
+            'Preferred time',
+            <select {...common('time')}>
+              <option value="">Any time</option>
+              {TIMES.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>,
+            'We confirm the exact time with you on the call.',
+          )}
         {!compact &&
+          !schedule &&
           field(
             'when',
             'When should care start?',

@@ -29,8 +29,11 @@ export const site = {
 export const waLink = (text = 'Hello Carenest, I would like to ask about care at home.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
 
-export const photo = (id, w = 900, h) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=70&w=${w}${h ? `&h=${h}` : ''}`
+// Photos live in public/photos (free-licence images from Pexels, chosen to
+// show families and clinicians from the region). The size arguments are kept
+// so callers can say what they need once an image service is added.
+// eslint-disable-next-line no-unused-vars
+export const photo = (name, w, h) => `/photos/${name}.jpg`
 
 export const nav = [
   { to: '/services', label: 'Services' },

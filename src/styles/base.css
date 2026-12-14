@@ -22,8 +22,13 @@
   --amber: #a15c00;
 
   /* Type */
-  --font-display: 'Lexend', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  /* Both families include Arabic, ready for an Arabic version of the site */
+  --font-display: 'Alexandria', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
+  /* The wordmark keeps the lettering of the Carenest logo */
+  --font-brand: 'Lexend', 'Segoe UI', system-ui, sans-serif;
+  /* A warm serif for large headlines. Used in the home hero first. */
+  --font-serif: 'DM Serif Display', 'Georgia', 'Times New Roman', serif;
   --step--1: 0.9375rem;
   --step-0: 1.0625rem;
   --step-1: 1.25rem;
@@ -213,6 +218,9 @@ p {
 .section-deep h3 {
   color: #fff;
 }
+.section-deep :focus-visible {
+  outline-color: #fff;
+}
 .section-head {
   display: grid;
   gap: 1rem;
@@ -294,6 +302,15 @@ p {
 .btn-wa:hover {
   background: #0a6234;
 }
+.btn-wa-outline {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: var(--wa);
+  color: var(--wa);
+}
+.btn-wa-outline:hover {
+  background: var(--wa);
+  color: #fff;
+}
 .btn-ghost {
   border-color: var(--violet-200);
   color: var(--violet-900);
@@ -370,14 +387,14 @@ p {
   line-height: 1;
 }
 .brand-name {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-weight: 600;
   font-size: 1.45rem;
   letter-spacing: -0.03em;
   color: var(--violet-700);
 }
 .brand-desc {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   color: var(--ink-2);
@@ -389,6 +406,7 @@ p {
 .nav a {
   position: relative;
   padding: 0.5rem 0.1rem;
+  white-space: nowrap;
   font-weight: 500;
   color: var(--ink);
   transition: color 0.15s;
@@ -474,6 +492,16 @@ p {
     display: none;
   }
 }
+/* Narrow desktops: tighter links, and the number gives way to the button
+   (it stays in the footer, the contact page and the WhatsApp button) */
+@media (min-width: 1040px) and (max-width: 1239px) {
+  .nav {
+    gap: 1.35rem;
+  }
+  .header-phone {
+    display: none;
+  }
+}
 
 /* ---------- Mobile action bar and WhatsApp button ---------- */
 .action-bar {
@@ -490,7 +518,8 @@ p {
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--line);
 }
-.action-bar a {
+.action-bar a,
+.action-bar button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -573,7 +602,7 @@ p {
   gap: 0.75rem;
 }
 .footer-logo span {
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-weight: 600;
   font-size: 1.6rem;
   letter-spacing: -0.03em;
