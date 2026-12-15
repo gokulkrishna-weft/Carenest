@@ -6,8 +6,8 @@
 
 /* ---------- 2. Service rail ---------- */
 .hm-svc {
-  padding-top: clamp(4.5rem, 9vw, 7.5rem); /* first section under the hero's offer banner */
-  padding-bottom: clamp(9.5rem, 17vw, 14rem); /* room for the portrait that rises from the next band */
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
   overflow: hidden;
 }
 .hm-svc-head {
@@ -213,132 +213,128 @@
   }
 }
 
-/* ---------- 3. The promise (dark band) ---------- */
+/* ---------- 3. The promise (dark band) ----------
+   The headline across the top, the four promises in a row beneath it,
+   divided by hairlines. No photo. */
 .hm-promise {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   background: var(--violet-950);
   color: #cfc4ea;
-  padding-bottom: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(4rem, 9vw, 7.5rem);
 }
-/* Rings behind the portrait, the same ripple that sits behind the hero house */
+/* Faint rings from the top right corner, the same ripple as behind the hero house */
 .hm-promise::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  overflow: hidden;
   background: repeating-radial-gradient(
-    circle at 22% 46%,
+    circle at 92% 0%,
     transparent 0 5.4rem,
     rgba(255, 255, 255, 0.045) 5.4rem calc(5.4rem + 1.5px)
   );
-  -webkit-mask-image: radial-gradient(circle at 22% 46%, #000 0, transparent 46rem);
-  mask-image: radial-gradient(circle at 22% 46%, #000 0, transparent 46rem);
+  -webkit-mask-image: radial-gradient(circle at 92% 0%, #000 0, transparent 40rem);
+  mask-image: radial-gradient(circle at 92% 0%, #000 0, transparent 40rem);
 }
-.hm-promise-grid {
+.hm-promise-head {
   display: grid;
-  gap: clamp(2.25rem, 5vw, 3.5rem);
+  gap: 1.5rem;
+  align-items: end;
 }
-.hm-promise-photo {
-  width: min(72%, 20rem);
-  aspect-ratio: 4 / 5;
-  margin-top: clamp(-6rem, -9vw, -4rem);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--violet-900);
-  box-shadow: 0 40px 70px -34px rgba(0, 0, 0, 0.7);
-}
-.hm-promise-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 18%;
-}
-.hm-promise-copy h2 {
+.hm-promise-head h2 {
   color: #fff;
-  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem);
-  line-height: 1.1;
-  max-width: 15em;
-}
-.hm-commit {
-  display: grid;
-  gap: 0 clamp(1.75rem, 4vw, 3.5rem);
-  margin: clamp(2rem, 4vw, 3.25rem) 0 0;
-}
-.hm-commit > div {
-  padding: 1.35rem 0 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-.hm-commit dt {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.14rem;
-  letter-spacing: -0.012em;
-  color: #fff;
-}
-.hm-commit dd {
-  margin: 0.45rem 0 0;
-  font-size: 0.98rem;
-  line-height: 1.6;
-  max-width: 26rem;
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  max-width: 14em;
 }
 .hm-promise-link {
-  display: inline-block;
-  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
   color: #fff;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.35);
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
   transition: text-decoration-color 0.15s;
 }
+.hm-promise-link svg {
+  transition: translate 0.2s;
+}
 .hm-promise-link:hover {
   text-decoration-color: #fff;
+}
+.hm-promise-link:hover svg {
+  translate: 3px 0;
 }
 .hm-promise :focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
+.hm-commit {
+  display: grid;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.hm-commit li {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hm-commit-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+}
+.hm-commit h3 {
+  color: #fff;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+.hm-commit p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 26rem;
+}
 @media (min-width: 640px) {
   .hm-commit {
     grid-template-columns: 1fr 1fr;
-  }
-}
-/* Tablets: portrait and headline side by side, the four promises beneath */
-@media (min-width: 640px) and (max-width: 959px) {
-  .hm-promise-grid {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    align-items: end;
-    gap: 0 clamp(1.75rem, 5vw, 3rem);
-  }
-  .hm-promise-photo {
-    width: 100%;
-  }
-  .hm-promise-copy {
-    display: contents;
-  }
-  .hm-commit,
-  .hm-promise-link {
-    grid-column: 1 / -1;
-  }
-  .hm-promise-link {
-    justify-self: start;
+    column-gap: clamp(1.75rem, 4vw, 3rem);
   }
 }
 @media (min-width: 960px) {
-  .hm-promise-grid {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: clamp(3rem, 6vw, 5.5rem);
-    align-items: start;
+  .hm-promise-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
   }
-  .hm-promise-photo {
-    width: 100%;
-    aspect-ratio: 3 / 4.3;
+  .hm-commit {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+    border-bottom: 0;
   }
-  .hm-promise-copy {
-    padding-top: clamp(4rem, 7vw, 6.5rem);
+  .hm-commit li {
+    padding: 2rem clamp(1.25rem, 2.2vw, 2rem) 0.5rem;
+    border-bottom: 0;
+  }
+  .hm-commit li:first-child {
+    padding-left: 0;
+  }
+  .hm-commit li + li {
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
   }
 }
 
@@ -441,6 +437,178 @@
   .hm-panel img,
   .hm-panel-go,
   .hm-rail-btn {
+    transition: none;
+  }
+}
+
+/* ---------- How quickly care can start ---------- */
+.hm-jr {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+.hm-jr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.hm-jr-head h2 {
+  max-width: 13ch;
+  font-size: clamp(2.2rem, 1.4rem + 3.2vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.hm-jr-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--violet-700);
+  border-bottom: 2px solid var(--violet-200);
+  transition: border-color 0.2s;
+}
+.hm-jr-more:hover {
+  border-color: var(--violet-700);
+}
+.hm-jr-more svg {
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hm-jr-more:hover svg {
+  translate: 3px 0;
+}
+
+/* Phones: the stops run down a line on the left */
+.hm-jr-line {
+  --line: rgba(82, 34, 168, 0.16);
+  position: relative;
+  display: grid;
+  gap: 2.25rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-left: 2.25rem;
+}
+.hm-jr-line::before,
+.hm-jr-line::after {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 2px;
+  background: var(--line);
+}
+.hm-jr-line::after {
+  background: linear-gradient(180deg, var(--violet-700), var(--blue-600));
+  transform-origin: top;
+  transform: scaleY(0);
+}
+.hm-jr-line li {
+  position: relative;
+}
+.hm-jr-dot {
+  position: absolute;
+  left: -2.25rem;
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--violet-200);
+  transition:
+    background-color 0.4s,
+    box-shadow 0.4s;
+  transition-delay: calc(0.25s + var(--i) * 0.3s);
+}
+.hm-jr-time small {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-3);
+}
+.hm-jr-time b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 0.4rem + 2.9vw, 3rem);
+  line-height: 1.05;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+  color: var(--violet-700);
+}
+.hm-jr-line h3 {
+  margin-top: 0.85rem;
+  font-size: 1.2rem;
+}
+.hm-jr-text {
+  max-width: 17rem;
+  margin-top: 0.35rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+/* Wide screens: the stops sit along one line across the page */
+@media (min-width: 900px) {
+  .hm-jr-line {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    padding-left: 0;
+    padding-top: 2.4rem;
+  }
+  .hm-jr-line::before,
+  .hm-jr-line::after {
+    left: 0;
+    right: 0;
+    top: 0.45rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .hm-jr-line::after {
+    background: linear-gradient(90deg, var(--violet-700), var(--blue-600));
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .hm-jr-dot {
+    left: 0;
+    top: -2.4rem;
+  }
+}
+
+/* Arrival: the line draws, each stop fills as the line reaches it and its
+   words rise in after */
+.hm-jr-line[data-reveal='line'][data-in] {
+  animation: none;
+}
+.hm-jr-line[data-in]::after {
+  transform: none;
+  transition: transform 1.4s cubic-bezier(0.45, 0, 0.2, 1) 0.15s;
+}
+.hm-jr-line[data-in] .hm-jr-dot {
+  background: var(--violet-700);
+  box-shadow:
+    inset 0 0 0 2px var(--violet-700),
+    0 0 0 5px rgba(82, 34, 168, 0.14);
+}
+.hm-jr-line li > :not(.hm-jr-dot) {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.6s,
+    translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(0.35s + var(--i) * 0.3s);
+}
+.hm-jr-line[data-in] li > :not(.hm-jr-dot) {
+  opacity: 1;
+  translate: 0 0;
+}
+.hm-jr-line[data-reveal='line']:not([data-in]) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-jr-line::after,
+  .hm-jr-dot,
+  .hm-jr-line li > :not(.hm-jr-dot) {
     transition: none;
   }
 }

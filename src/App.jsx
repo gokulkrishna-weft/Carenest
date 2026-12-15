@@ -6,6 +6,8 @@ import { ServiceDetail, Services } from './pages/Services'
 import Contact from './pages/Contact'
 import About from './pages/About'
 import Plans from './pages/Plans'
+import PackageDetail from './pages/Package'
+import Packages from './pages/Packages'
 import HowItWorks from './pages/HowItWorks'
 import { Article, NotFound, Resources } from './pages/Resources'
 
@@ -22,6 +24,8 @@ export default function App() {
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="how-it-works" element={<HowItWorks />} />
           <Route path="care-plans" element={<Plans />} />
+          <Route path="packages" element={<Packages />} />
+          <Route path="packages/:slug" element={<PackageDetail />} />
           <Route path="resources" element={<Resources />} />
           <Route path="resources/:slug" element={<Article />} />
           <Route path="contact" element={<Contact />} />

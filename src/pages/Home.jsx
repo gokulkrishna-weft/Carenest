@@ -6,7 +6,8 @@ import { services } from '../data/services'
 import { commitments } from '../data/content'
 import Icon, { WhatsAppIcon } from '../components/Icon'
 import { EnquirySection } from '../components/Enquiry'
-import { HeroOffer, OfferShowcase } from '../components/Offers'
+import { HeroOffer } from '../components/Offers'
+import PackageShowcase from '../components/PackageShowcase'
 import { useLiveOffers } from '../lib/offers'
 import useReveal from '../lib/useReveal'
 
@@ -78,8 +79,7 @@ function Hero() {
                 </a>
               </div>
               <p className="hero-promise">
-                <PhoneCall size={18} aria-hidden="true" />
-                A coordinator calls you back {site.callbackPromise}.
+                <PhoneCall size={18} aria-hidden="true" />A coordinator calls you back {site.callbackPromise}.
               </p>
             </div>
           </div>
@@ -127,7 +127,11 @@ function Hero() {
                 </mask>
               </defs>
               <g mask="url(#hero-thin-mask)">
-                <path className="hero-ring-thin" pathLength="1" d="M 50 -0.5 A 46.5 46.5 0 1 0 50 92.5 A 46.5 46.5 0 1 0 50 -0.5" />
+                <path
+                  className="hero-ring-thin"
+                  pathLength="1"
+                  d="M 50 -0.5 A 46.5 46.5 0 1 0 50 92.5 A 46.5 46.5 0 1 0 50 -0.5"
+                />
               </g>
               <g mask="url(#hero-ring-mask)">
                 <path className="hero-ring-main" pathLength="1" d="M 50 3 A 43 43 0 1 0 50 89 A 43 43 0 1 0 50 3" />
@@ -239,38 +243,38 @@ function ServiceRail() {
           <ArrowRight size={22} aria-hidden="true" />
         </button>
         <div className="hm-rail" ref={rail}>
-        <ul>
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link className="hm-panel" to={`/services/${s.slug}`}>
-                <img
-                  src={photo(RAIL_PHOTO[s.slug] || s.photo, 640, 880)}
-                  alt=""
-                  loading="lazy"
-                  style={{ objectPosition: RAIL_FOCUS[s.slug] }}
-                />
-                <span className="hm-panel-go" aria-hidden="true">
-                  <ArrowUpRight size={18} />
-                </span>
+          <ul>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link className="hm-panel" to={`/services/${s.slug}`}>
+                  <img
+                    src={photo(RAIL_PHOTO[s.slug] || s.photo, 640, 880)}
+                    alt=""
+                    loading="lazy"
+                    style={{ objectPosition: RAIL_FOCUS[s.slug] }}
+                  />
+                  <span className="hm-panel-go" aria-hidden="true">
+                    <ArrowUpRight size={18} />
+                  </span>
+                  <span className="hm-panel-text">
+                    <span className="hm-panel-name">{s.name}</span>
+                    <span className="hm-panel-short">{s.short}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link className="hm-panel hm-panel-all" to="/services">
                 <span className="hm-panel-text">
-                  <span className="hm-panel-name">{s.name}</span>
-                  <span className="hm-panel-short">{s.short}</span>
+                  <span className="hm-panel-name">All services</span>
+                  <span className="hm-panel-short">See every service, who it helps and how it is booked.</span>
+                </span>
+                <span className="hm-panel-go" aria-hidden="true">
+                  <ArrowRight size={18} />
                 </span>
               </Link>
             </li>
-          ))}
-          <li>
-            <Link className="hm-panel hm-panel-all" to="/services">
-              <span className="hm-panel-text">
-                <span className="hm-panel-name">All services</span>
-                <span className="hm-panel-short">See every service, who it helps and how it is booked.</span>
-              </span>
-              <span className="hm-panel-go" aria-hidden="true">
-                <ArrowRight size={18} />
-              </span>
-            </Link>
-          </li>
-        </ul>
+          </ul>
         </div>
       </div>
     </section>
@@ -282,28 +286,25 @@ function ServiceRail() {
 function Pledge() {
   return (
     <section className="hm-promise">
-      <div className="wrap hm-promise-grid">
-        <div className="hm-promise-photo" data-reveal>
-          <img
-            src={photo('doctor-portrait', 800, 1000)}
-            alt="A doctor in a white coat with a stethoscope around his neck"
-            loading="lazy"
-          />
-        </div>
-        <div className="hm-promise-copy">
+      <div className="wrap">
+        <div className="hm-promise-head">
           <h2 data-reveal>You are letting someone into your home. We take that seriously.</h2>
-          <dl className="hm-commit" data-reveal-stagger>
-            {commitments.map((c) => (
-              <div key={c.title}>
-                <dt>{c.title}</dt>
-                <dd>{c.body}</dd>
-              </div>
-            ))}
-          </dl>
           <Link className="hm-promise-link" to="/about" data-reveal>
             More about how we work
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
+        <ul className="hm-commit" data-reveal-stagger>
+          {commitments.map((c) => (
+            <li key={c.title}>
+              <span className="hm-commit-icon">
+                <Icon name={c.icon} size={22} />
+              </span>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -311,6 +312,65 @@ function Pledge() {
 
 /* 4 is the offers (components/Offers.jsx).
    5. Where we work: one photograph of the city, shaped like the hero stage. */
+/* How quickly care can start: the four steps from first message to first
+   visit, with the time each one takes set large. The line draws across as
+   the section arrives and each stop lights in turn. */
+const JOURNEY = [
+  {
+    pre: 'Takes',
+    big: '2 minutes',
+    title: 'You contact us',
+    text: 'Call, send a WhatsApp message or fill in the form.',
+  },
+  {
+    pre: 'Usually within',
+    big: '30 minutes',
+    title: 'We call you back',
+    text: 'A care coordinator calls to understand what you need.',
+  },
+  {
+    pre: 'Often the',
+    big: 'Same day',
+    title: 'A nurse visits you',
+    text: 'The nurse writes a care plan and tells you the cost.',
+  },
+  {
+    pre: 'Start date',
+    big: 'You decide',
+    title: 'Care begins',
+    text: 'Your nurse or caregiver begins, with an update on WhatsApp after every visit.',
+  },
+]
+
+function Journey() {
+  return (
+    <section className="hm-jr" aria-labelledby="hm-jr-title">
+      <div className="wrap">
+        <div className="hm-jr-head" data-reveal>
+          <h2 id="hm-jr-title">How quickly care can start</h2>
+          <Link className="hm-jr-more" to="/how-it-works">
+            See how it works
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <ol className="hm-jr-line" data-reveal="line">
+          {JOURNEY.map((j, i) => (
+            <li key={j.title} style={{ '--i': i }}>
+              <span className="hm-jr-dot" aria-hidden="true" />
+              <p className="hm-jr-time">
+                <small>{j.pre}</small>
+                <b>{j.big}</b>
+              </p>
+              <h3>{j.title}</h3>
+              <p className="hm-jr-text">{j.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
 function Areas() {
   return (
     <section className="hm-areas" aria-labelledby="hm-areas-title">
@@ -346,9 +406,10 @@ export default function Home() {
     <>
       <title>Carenest Home Healthcare | Nursing, doctors and elder care at home in Dubai</title>
       <Hero />
+      <PackageShowcase />
       <ServiceRail />
       <Pledge />
-      <OfferShowcase />
+      <Journey />
       <Areas />
       <EnquirySection
         title="Book a free nurse visit"

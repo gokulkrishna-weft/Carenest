@@ -40,7 +40,8 @@ const noLoc = { address: '', lat: null, lng: null }
 
 /* Optional, used by the service pages:
    options   the ways that service can be booked ("12-hour shift"), offered as "Type of care"
-   schedule  ask for a preferred date and time instead of "When should care start?" */
+   schedule  ask for a preferred date and time instead of "When should care start?"
+   topic     what the enquiry is about, saved at the start of the note ("Package: Shift care") */
 export default function EnquiryForm({
   defaultService = '',
   compact = false,
@@ -48,6 +49,7 @@ export default function EnquiryForm({
   offer = null,
   options = null,
   schedule = false,
+  topic = '',
 }) {
   const uid = useId()
   const [today] = useState(() => isoDay(new Date()))
@@ -102,6 +104,7 @@ export default function EnquiryForm({
         lng: loc.lng,
         offer: claim ? claim.title : '',
         note: [
+          topic,
           values.care && `Type of care: ${values.care}`,
           values.who && `Care for: ${values.who}`,
           schedule
