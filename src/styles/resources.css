@@ -1,0 +1,221 @@
+/* =========================================================
+   RESOURCES AND BLOG (/resources, the Resources component in pages/Resources.jsx)
+   A light blog index: title, topic links, the newest article large,
+   the rest in a grid, and one line offering a nurse's advice.
+   The article pages (/resources/:slug) keep their styles in pages2.css.
+   ========================================================= */
+
+.bl {
+  padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(4rem, 8vw, 6rem);
+}
+
+/* ---------- Heading and topics ---------- */
+.bl-head h1 {
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--violet-950);
+}
+.bl-head > p {
+  max-width: 48ch;
+  margin-top: 0.75rem;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Topic links, underlined when chosen */
+.bl-topics {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin: clamp(1.75rem, 4vw, 2.5rem) calc(var(--gutter) * -1) 0;
+  padding: 0 var(--gutter);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+.bl-topics::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 760px) {
+  .bl-topics {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+.bl-topics a {
+  position: relative;
+  flex: none;
+  padding-block: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 0.18s;
+}
+.bl-topics a:hover {
+  color: var(--violet-950);
+}
+.bl-topics a[aria-current='page'] {
+  color: var(--violet-950);
+}
+.bl-topics a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--violet-700);
+}
+
+/* ---------- Shared article bits ---------- */
+.bl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.bl-topic {
+  font-weight: 600;
+  color: var(--violet-700);
+}
+.bl-excerpt {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.bl-date {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+.bl-lead h2 a,
+.bl-card h3 a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+.bl-lead h2 a:hover,
+.bl-card h3 a:hover {
+  text-decoration-color: var(--violet-200);
+}
+.bl-lead-photo,
+.bl-card-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--violet-50);
+}
+.bl-lead-photo img,
+.bl-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bl-lead:hover .bl-lead-photo img,
+.bl-card:hover .bl-card-photo img {
+  transform: scale(1.03);
+}
+
+/* ---------- The newest article ---------- */
+.bl-lead {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4.5vw, 3rem);
+}
+@media (min-width: 900px) {
+  .bl-lead {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+}
+.bl-lead-photo {
+  aspect-ratio: 3 / 2;
+}
+.bl-lead-text {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.bl-lead h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--violet-950);
+}
+.bl-lead .bl-excerpt {
+  max-width: 46ch;
+  font-size: var(--step-1);
+}
+
+/* ---------- The other articles ---------- */
+.bl-more {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+.bl-grid {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 3rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+@media (min-width: 640px) {
+  .bl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .bl-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.bl-card {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+.bl-card-photo {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0.35rem;
+}
+.bl-card h3 {
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--violet-950);
+}
+.bl-card .bl-excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-size: 0.9375rem;
+}
+
+/* ---------- One line of help ---------- */
+.bl-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(3.5rem, 7vw, 5rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border-radius: 18px;
+  background: var(--violet-50);
+}
+.bl-cta p {
+  max-width: 60ch;
+  color: var(--ink-2);
+}
+.bl-cta b {
+  color: var(--violet-950);
+}

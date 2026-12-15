@@ -74,11 +74,7 @@ export function ServiceCard({ service: s, eager = false }) {
   )
 }
 
-const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
-
 export default function ServiceCatalogue() {
-  const count = COUNT[services.length] ?? services.length
-
   return (
     <section className="sv">
       <div className="wrap">
@@ -90,9 +86,7 @@ export default function ServiceCatalogue() {
           </nav>
           <div className="sv-intro-row">
             <h1>Our services</h1>
-            <p>
-              {count} kinds of care at home, from one team in {site.city}.
-            </p>
+            <p>Nursing, doctor visits, therapy and everyday care at home, from one team in {site.city}.</p>
           </div>
         </header>
 

@@ -1,135 +1,160 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, ChevronRight, Clock, Info } from 'lucide-react'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { ArrowRight, BadgeCheck, CalendarDays, ChevronRight, Clock, Info } from 'lucide-react'
 import { photo, waLink } from '../data/site'
 import { WhatsAppIcon } from '../components/Icon'
 import { getPost, posts } from '../data/content'
 import { PageHero, Seo } from '../components/Shared'
 import useReveal from '../lib/useReveal'
+import '../styles/resources.css'
 
-const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+const fmt = (d) =>
+  new Date(d).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 
 function readTime(p) {
   return `${p.minutes} min read`
 }
 
+/* Resources and blog (/resources): helpful articles that bring in search
+   traffic. The newest article leads, the rest follow in a grid, and topic
+   links (/resources?topic=...) narrow the list. Articles come from
+   data/content.js (posts), newest first. */
+const topicKey = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+
+function PostCard({ post }) {
+  return (
+    <article className="bl-card">
+      <Link to={`/resources/${post.slug}`} className="bl-card-photo" tabIndex={-1} aria-hidden="true">
+        <img src={photo(post.photo, 720, 450)} alt="" loading="lazy" style={{ objectPosition: post.photoAt }} />
+      </Link>
+      <p className="bl-meta">
+        <span className="bl-topic">{post.category}</span>
+        <span>{readTime(post)}</span>
+      </p>
+      <h3>
+        <Link to={`/resources/${post.slug}`}>{post.title}</Link>
+      </h3>
+      <p className="bl-excerpt">{post.excerpt}</p>
+      <time className="bl-date" dateTime={post.date}>
+        {fmt(post.date)}
+      </time>
+    </article>
+  )
+}
+
 export function Resources() {
-  useReveal()
-  const categories = ['All', ...new Set(posts.map((p) => p.category))]
-  const [cat, setCat] = useState('All')
-  const list = cat === 'All' ? posts : posts.filter((p) => p.category === cat)
+  const [params] = useSearchParams()
+  const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date))
+  const topics = [...new Set(sorted.map((p) => p.category))]
+  const active = topics.find((t) => topicKey(t) === params.get('topic'))
+  const list = active ? sorted.filter((p) => p.category === active) : sorted
   const [lead, ...rest] = list
+  const topicsRef = useRef(null)
+
+  // On phones the topic row scrolls sideways: keep the chosen topic in view
+  useEffect(() => {
+    const row = topicsRef.current
+    const current = row?.querySelector('[aria-current="page"]')
+    if (row && current) row.scrollTo({ left: current.offsetLeft - row.offsetLeft - 20, behavior: 'smooth' })
+  }, [active])
+
+  // Tells search engines this page is a blog and which articles it lists
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Carenest resources and blog',
+    blogPost: sorted.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      description: p.excerpt,
+      datePublished: p.date,
+      url: `/resources/${p.slug}`,
+    })),
+  }
 
   return (
     <>
       <Seo
-        title="Resources for families caring at home"
-        description="Practical guides from Carenest nurses on recovery after surgery, elder care, preventing falls and arranging care while you work."
+        title={active ? `${active}: articles for families` : 'Resources and blog for families caring at home'}
+        description="Practical articles from Carenest nurses on recovery after surgery, elder care, preventing falls and arranging home care in Dubai."
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="rs-top">
-        <div className="wrap rs-top-grid">
-          <div>
-            <nav className="crumbs" aria-label="Breadcrumb">
-              <Link to="/">Home</Link>
-              <ChevronRight size={14} aria-hidden="true" />
-              <span aria-current="page">Resources</span>
-            </nav>
-            <h1>Guides for families caring at home</h1>
-            <p className="lede">Short, practical reads from our nurses, based on the questions families ask us every week.</p>
-          </div>
-          <a className="rs-ask" href={waLink('Hello, I have a question for a nurse.')} target="_blank" rel="noreferrer">
-            <span className="rs-ask-ico">
-              <WhatsAppIcon size={24} />
-            </span>
-            <span>
-              <b>Ask a nurse</b>
-              <small>Send your question on WhatsApp</small>
-            </span>
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      <section className="rs-library">
-        <div className="wrap">
-          <div className="rs-filter" role="group" aria-label="Filter guides by topic">
-            {categories.map((c) => (
-              <button key={c} className={c === cat ? 'is-active' : ''} aria-pressed={c === cat} onClick={() => setCat(c)}>
-                {c}
-              </button>
-            ))}
-          </div>
-
-          {lead && (
-            <Link key={lead.slug} to={`/resources/${lead.slug}`} className="rs-cover">
-              <img src={photo(lead.photo, 1400, 760)} alt="" />
-              <div className="rs-cover-copy">
-                <span className="rs-cat is-light">{lead.category}</span>
-                <h2>{lead.title}</h2>
-                <p>{lead.excerpt}</p>
-                <span className="rs-meta is-light">
-                  <Clock size={16} aria-hidden="true" />
-                  {readTime(lead)}
-                  <span className="rs-read">
-                    Read the guide
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </span>
-                </span>
-              </div>
+      <div className="wrap bl">
+        <header className="bl-head">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">Resources</span>
+          </nav>
+          <h1>Resources and blog</h1>
+          <p>Practical articles from our nurses for families arranging care at home.</p>
+          <nav className="bl-topics" aria-label="Topics" ref={topicsRef}>
+            <Link to="/resources" aria-current={active ? undefined : 'page'}>
+              All articles
             </Link>
-          )}
-
-          {rest.length > 0 && (
-            <ul className="rs-grid" data-reveal-stagger>
-              {rest.map((p) => (
-                <li key={p.slug}>
-                  <Link to={`/resources/${p.slug}`} className="rs-card">
-                    <div className="rs-card-photo">
-                      <img src={photo(p.photo, 720, 540)} alt="" loading="lazy" />
-                    </div>
-                    <span className="rs-cat">{p.category}</span>
-                    <h3>{p.title}</h3>
-                    <p>{p.excerpt}</p>
-                    <span className="rs-meta">
-                      <Clock size={16} aria-hidden="true" />
-                      {readTime(p)}, {fmt(p.date)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-
-      <section className="section rs-ask-section">
-        <div className="wrap rs-ask-band">
-          <div className="rs-ask-copy" data-reveal="left">
-            <h2>Have a question a guide does not answer?</h2>
-            <p className="lede">Ask on WhatsApp. A nurse from our team replies, usually within minutes during the day.</p>
-            <div className="btn-row">
-              <a className="btn btn-wa" href={waLink('Hello, I have a question for a nurse.')} target="_blank" rel="noreferrer">
-                <WhatsAppIcon size={20} />
-                Ask a nurse on WhatsApp
-              </a>
-              <Link className="btn btn-outline-light" to="/contact">
-                Request a callback
+            {topics.map((t) => (
+              <Link key={t} to={`/resources?topic=${topicKey(t)}`} aria-current={active === t ? 'page' : undefined}>
+                {t}
               </Link>
+            ))}
+          </nav>
+        </header>
+
+        {lead && (
+          <article className="bl-lead">
+            <Link to={`/resources/${lead.slug}`} className="bl-lead-photo" tabIndex={-1} aria-hidden="true">
+              <img src={photo(lead.photo, 1200, 800)} alt="" style={{ objectPosition: lead.photoAt }} />
+            </Link>
+            <div className="bl-lead-text">
+              <p className="bl-meta">
+                <span className="bl-topic">{lead.category}</span>
+                <span>{readTime(lead)}</span>
+              </p>
+              <h2>
+                <Link to={`/resources/${lead.slug}`}>{lead.title}</Link>
+              </h2>
+              <p className="bl-excerpt">{lead.excerpt}</p>
+              <time className="bl-date" dateTime={lead.date}>
+                {fmt(lead.date)}
+              </time>
             </div>
-          </div>
-          <div className="rs-chat" aria-hidden="true" data-reveal-stagger="right">
-            <p className="rs-chat-out">
-              My father gets dizzy when he stands up after his nap. Is that something to worry about?
-              <small>4:12 pm</small>
-            </p>
-            <p className="rs-chat-in">
-              Thank you for asking. A few questions first, so we can help properly. Is he on any blood pressure medicine?
-              <small>4:15 pm</small>
-            </p>
-          </div>
-        </div>
-      </section>
+          </article>
+        )}
+
+        {rest.length > 0 && (
+          <section className="bl-more" aria-labelledby="bl-more-title">
+            <h2 id="bl-more-title" className="sr-only">
+              More articles
+            </h2>
+            <div className="bl-grid">
+              {rest.map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <aside className="bl-cta">
+          <p>
+            <b>Need advice for your own family?</b> A nurse can answer on WhatsApp, usually within minutes during the
+            day.
+          </p>
+          <a
+            className="btn btn-wa"
+            href={waLink('Hello, I have a question for a nurse.')}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <WhatsAppIcon size={20} />
+            Ask a nurse
+          </a>
+        </aside>
+      </div>
     </>
   )
 }
@@ -182,7 +207,10 @@ export function Article() {
   const post = getPost(slug)
   const bar = useRef(null)
   const body = useRef(null)
-  const headings = useMemo(() => (post ? post.body.filter((b) => b.h).map((b) => ({ id: slugify(b.h), label: b.h })) : []), [post])
+  const headings = useMemo(
+    () => (post ? post.body.filter((b) => b.h).map((b) => ({ id: slugify(b.h), label: b.h })) : []),
+    [post],
+  )
   const ids = useMemo(() => headings.map((h) => h.id), [headings])
   const active = useReading(bar, body, ids)
   if (!post) return <Navigate to="/resources" replace />
@@ -226,7 +254,7 @@ export function Article() {
             </ul>
           </div>
           <div className="ar-photo">
-            <img src={photo(post.photo, 1800, 820)} alt="" />
+            <img src={photo(post.photo, 1800, 820)} alt="" style={{ objectPosition: post.photoAt }} />
           </div>
         </div>
       </header>
@@ -276,8 +304,8 @@ export function Article() {
           })}
           <p className="ar-note">
             <Info size={20} aria-hidden="true" />
-            This guide is general information and is not a substitute for advice from your own doctor. In an
-            emergency, call 998.
+            This guide is general information and is not a substitute for advice from your own doctor. In an emergency,
+            call 998.
           </p>
         </article>
       </div>
@@ -317,7 +345,7 @@ export function Article() {
               <li key={p.slug}>
                 <Link to={`/resources/${p.slug}`} className="rs-card">
                   <div className="rs-card-photo">
-                    <img src={photo(p.photo, 720, 540)} alt="" loading="lazy" />
+                    <img src={photo(p.photo, 720, 540)} alt="" loading="lazy" style={{ objectPosition: p.photoAt }} />
                   </div>
                   <span className="rs-cat">{p.category}</span>
                   <h3>{p.title}</h3>

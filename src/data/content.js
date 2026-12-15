@@ -167,7 +167,8 @@ export const posts = [
     category: 'Recovery',
     minutes: 6,
     date: '2026-11-18',
-    photo: 'discharge-wheelchair',
+    photo: 'home-discharge',
+    photoAt: '45% 40%',
     body: [
       { h: 'Before discharge day' },
       {
@@ -199,7 +200,8 @@ export const posts = [
     category: 'Choosing care',
     minutes: 4,
     date: '2026-11-04',
-    photo: 'nurse-iv',
+    photo: 'home-elder',
+    photoAt: '50% 32%',
     body: [
       { h: 'What a nurse does' },
       {
@@ -223,7 +225,8 @@ export const posts = [
     category: 'Elder care',
     minutes: 5,
     date: '2026-10-21',
-    photo: 'elder-man',
+    photo: 'home-physio',
+    photoAt: '50% 38%',
     body: [
       { h: 'Start with the bathroom' },
       {
@@ -255,7 +258,8 @@ export const posts = [
     category: 'For working families',
     minutes: 5,
     date: '2026-10-07',
-    photo: 'family-call',
+    photo: 'daughter-mother',
+    photoAt: '50% 30%',
     body: [
       { h: 'Keep one shared record' },
       {

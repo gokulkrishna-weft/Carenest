@@ -10,7 +10,6 @@ import LocationPicker from './LocationPicker'
    half of the page, beside the package photo. Saved to the same lead list
    as every other enquiry. */
 
-const NOT_SURE = 'Not sure yet, please advise'
 const TIMES = ['Morning', 'Afternoon', 'Evening', 'Night']
 
 const isoDay = (d) =>
@@ -37,7 +36,7 @@ const validators = {
   area: (v) => (v.trim() ? '' : 'Search for your area, or use your current location, so we can check we cover it.'),
 }
 
-const empty = { care: '', date: '', time: '', area: '', name: '', phone: '', website: '' }
+const empty = { date: '', time: '', area: '', name: '', phone: '', website: '' }
 const noLoc = { address: '', lat: null, lng: null }
 
 export default function PackageBooking({ pack }) {
@@ -96,7 +95,6 @@ export default function PackageBooking({ pack }) {
         offer: '',
         note: [
           `Package: ${pack.name} (from ${price} ${pack.price.per})`,
-          values.care && `Type of care: ${values.care}`,
           values.date && `Preferred start: ${longDay(values.date)}${values.time ? `, ${values.time.toLowerCase()}` : ''}`,
           !values.date && values.time && `Preferred time: ${values.time}`,
         ]
@@ -191,18 +189,6 @@ export default function PackageBooking({ pack }) {
         <h2>Book {name}</h2>
         <p>Takes about a minute. Nothing is charged now: a coordinator calls you back {site.callbackPromise}.</p>
       </div>
-
-      <fieldset className="bk-set">
-        <legend>What do you need?</legend>
-        <div className="bk-pills bk-pills-care">
-          {[...pack.options, NOT_SURE].map((o) => (
-            <label key={o} className="bk-pill">
-              <input type="radio" name="care" value={o} checked={values.care === o} onChange={set('care')} />
-              <span>{o === NOT_SURE ? 'Not sure, advise me' : o}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <fieldset className="bk-set">
         <legend>When should it start?</legend>

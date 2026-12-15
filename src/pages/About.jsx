@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronRight, Phone, ShieldCheck } from 'lucide-react'
 import { site, waLink } from '../data/site'
 import { commitments } from '../data/content'
-import { services } from '../data/services'
 import { WhatsAppIcon } from '../components/Icon'
 import { Seo } from '../components/Shared'
 import useReveal from '../lib/useReveal'
@@ -50,7 +49,7 @@ export default function About() {
           </p>
           <ul className="abx-hero-facts">
             <li>
-              <b>{services.length} kinds of care at home</b>
+              <b>Nursing, doctors, therapy and more</b>
               <Link to="/services">
                 See them all <ArrowRight size={15} aria-hidden="true" />
               </Link>

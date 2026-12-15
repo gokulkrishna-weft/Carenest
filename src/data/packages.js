@@ -15,7 +15,6 @@ import { plans } from './content'
      hours      how long the care runs ("1 to 2 hours a visit")
      price      { from: 149, per: 'per visit' }, in UAE dirhams
      includes   what is included, a short list
-     options    the ways it can be booked, offered as tiles in the booking form
      service    the service it books, as named in data/services.js ('' if none)
      photo      a photo from public/photos, without .jpg ("doctor-visit")
      photoAt    which part of the photo to keep in view ("70% center"), optional
@@ -42,7 +41,6 @@ const PACKAGES = [
     featured: true,
     hours: '1 to 2 hours a visit',
     price: { from: 149, per: 'per visit' },
-    options: ['Nursing visit', 'Doctor visit', 'Physiotherapy session', 'Lab sample collection'],
     service: '',
     photo: 'doctor-visit',
     photoAt: '68% center',
@@ -63,7 +61,6 @@ const PACKAGES = [
     featured: true,
     hours: '2 or 4 week plan',
     price: { from: 3500, per: 'per 2 weeks' },
-    options: ['2-week plan', '4-week plan'],
     service: 'Post-hospital care',
     photo: 'physio-knee',
     photoAt: '55% center',
@@ -81,10 +78,9 @@ const PACKAGES = [
     featured: true,
     hours: '8 or 12 hours a day',
     price: { from: 450, per: 'per shift' },
-    options: ['8-hour day shift', '12-hour day shift', '12-hour night shift'],
     service: '',
-    photo: 'elder-man',
-    photoAt: 'center 30%',
+    photo: 'home-elder',
+    photoAt: '55% 30%',
     whoFor: [
       'A parent who needs help through the day or the night',
       'Families who work and want someone at home with their relative',
@@ -99,7 +95,6 @@ const PACKAGES = [
     featured: true,
     hours: '24 hours a day',
     price: { from: 8000, per: 'per month' },
-    options: ['Live-in caregiver', 'Live-in nurse'],
     service: '',
     photo: 'daughter-mother',
     photoAt: 'center 40%',
@@ -117,7 +112,6 @@ export const packages = PACKAGES.filter((p) => p.name && p.price).map((p, i) => 
   ...p,
   tone: TONES.includes(p.tone) ? p.tone : TONES[i % TONES.length],
   includes: p.includes ?? [],
-  options: p.options ?? [],
   service: p.service ?? '',
   photo: p.photo || 'nurse-hands',
   photoAt: p.photoAt || 'center',

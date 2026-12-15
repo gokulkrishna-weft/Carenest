@@ -166,17 +166,17 @@ function Hero() {
 
 /* ---------- Below the hero ---------- */
 
-/* 2. The eight services as a rail of tall photographs that runs off the edge
+/* 2. The services as a rail of tall photographs that runs off the edge
       of the page. Home nursing borrows another photo here because the hero
       already shows its usual one. */
-const RAIL_PHOTO = { 'home-nursing': 'nurse-hands' }
 const RAIL_FOCUS = {
-  'home-nursing': '44% 50%',
-  'doctor-home-visits': '46% 50%',
-  'physiotherapy-at-home': '70% 50%',
-  'post-hospital-care': '40% 50%',
-  'palliative-care': '50% 20%',
-  'mother-and-newborn-care': '50% 40%',
+  'home-nursing': '50% 25%',
+  'elder-care': '62% 50%',
+  'doctor-home-visits': '50% 40%',
+  'physiotherapy-at-home': '55% 40%',
+  'post-hospital-care': '44% 50%',
+  'palliative-care': '58% 50%',
+  'mother-and-newborn-care': '45% 40%',
 }
 
 function ServiceRail() {
@@ -220,7 +220,7 @@ function ServiceRail() {
   return (
     <section className="hm-svc" aria-labelledby="hm-svc-title">
       <div className="wrap hm-svc-head" data-reveal>
-        <h2 id="hm-svc-title">Eight kinds of care, one team</h2>
+        <h2 id="hm-svc-title">Care at home, one team</h2>
         <p>Use one on its own, or let us combine them into a single plan with one coordinator.</p>
       </div>
       <div className="hm-rail-wrap" onMouseMove={onMove} onMouseLeave={() => setSide(null)}>
@@ -248,7 +248,7 @@ function ServiceRail() {
               <li key={s.slug}>
                 <Link className="hm-panel" to={`/services/${s.slug}`}>
                   <img
-                    src={photo(RAIL_PHOTO[s.slug] || s.photo, 640, 880)}
+                    src={photo(s.photo, 640, 880)}
                     alt=""
                     loading="lazy"
                     style={{ objectPosition: RAIL_FOCUS[s.slug] }}
