@@ -8,6 +8,7 @@ import useReveal from '../lib/useReveal'
 import { useLiveOffers } from '../lib/offers'
 import EnquiryForm from '../components/EnquiryForm'
 import ServiceCatalogue, { ServiceCard } from '../components/ServiceCatalogue'
+import PackageAd from '../components/PackageAd'
 import '../styles/service-page.css'
 
 export function Services() {
@@ -19,6 +20,7 @@ export function Services() {
         description="Home nursing, elder care, doctor home visits, physiotherapy, post-hospital care, palliative care, lab tests and newborn care from Carenest in Dubai."
       />
       <ServiceCatalogue />
+      <PackageAd />
     </>
   )
 }

@@ -243,7 +243,7 @@ function ServiceRail() {
           <ArrowRight size={22} aria-hidden="true" />
         </button>
         <div className="hm-rail" ref={rail}>
-          <ul>
+          <ul data-reveal-stagger>
             {services.map((s) => (
               <li key={s.slug}>
                 <Link className="hm-panel" to={`/services/${s.slug}`}>

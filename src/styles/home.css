@@ -36,7 +36,7 @@
 }
 .hm-rail-btn {
   position: absolute;
-  top: 50%;
+  top: calc(50% - 1rem);
   z-index: 3;
   display: none;
   place-items: center;
@@ -92,6 +92,8 @@
   /* same left edge as the rest of the page; runs off the right */
   --edge: max(var(--gutter), calc((100% - 1180px) / 2));
   scroll-padding-inline: var(--edge);
+  /* room below for the panels to rise from without being cut off */
+  margin-bottom: -2rem;
 }
 .hm-rail::-webkit-scrollbar {
   display: none;
@@ -101,7 +103,7 @@
   align-items: flex-start;
   gap: clamp(0.85rem, 1.5vw, 1.25rem);
   width: max-content;
-  padding: 0.5rem var(--edge) 1rem;
+  padding: 0.5rem var(--edge) 3rem;
 }
 .hm-rail li {
   scroll-snap-align: start;
@@ -211,6 +213,13 @@
   .hm-rail li:nth-child(even) {
     margin-top: 3rem;
   }
+}
+
+/* The panels arrive with the site's usual staggered reveal (reveal.css), the
+   same as the care packages. Until then, keep them painted and ready, so the
+   large photographs do not hold up the first frames. */
+.hm-rail ul:not([data-in]) li {
+  will-change: opacity, translate;
 }
 
 /* ---------- 3. The promise (dark band) ----------
