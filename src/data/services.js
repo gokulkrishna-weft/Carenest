@@ -227,8 +227,8 @@ export const services = [
     category: 'ongoing',
     name: 'Elderly care',
     icon: 'HeartHandshake',
-    photo: 'home-elder',
-    alt: 'A Carenest nurse checking an older woman’s blood pressure on the sofa at home',
+    photo: 'elder-care',
+    alt: 'A Carenest nurse in a purple uniform and hijab checking an older woman’s blood pressure at home',
     short:
       'Compassionate healthcare assistance and personalised support to promote comfort, dignity and wellbeing among elderly individuals.',
     highlights: [
@@ -367,8 +367,8 @@ export const services = [
     category: 'ongoing',
     name: 'Doctor home visits',
     icon: 'Stethoscope',
-    photo: 'home-doctor',
-    alt: 'A doctor listening to an older man’s chest with a stethoscope, on the sofa at home',
+    photo: 'doctor-visit',
+    alt: 'A doctor listening to a patient’s chest with a stethoscope',
     short: 'Convenient medical consultations and assessments at home through qualified medical professionals.',
     highlights: [
       'Consultations at home',
@@ -427,8 +427,8 @@ export const services = [
     category: 'ongoing',
     name: 'Chronic disease management',
     icon: 'HeartPulse',
-    photo: 'home-palliative',
-    alt: 'A nurse holding the hands of an older woman resting in bed at home',
+    photo: 'chronic-care',
+    alt: 'A Carenest nurse in a purple uniform and hijab checking an older woman’s knee in her living room',
     short:
       'Continuous patient monitoring and coordinated healthcare support for individuals living with chronic medical conditions.',
     highlights: [
@@ -468,8 +468,8 @@ export const services = [
     category: 'tests',
     name: 'Medication administration',
     icon: 'Pill',
-    photo: 'nurse-hijab',
-    alt: 'A nurse in a white hijab and blue uniform holding a stethoscope',
+    photo: 'medication',
+    alt: 'A clinician in a white coat and purple scrubs holding out capsules in her open hand',
     short:
       'Professional medication administration in accordance with medical prescriptions and approved clinical guidelines.',
     highlights: [

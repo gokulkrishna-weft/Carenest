@@ -2,92 +2,105 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, PhoneCall } from 'lucide-react'
 import { photo, site, waLink } from '../data/site'
-import { getService, services } from '../data/services'
+import { services } from '../data/services'
 import { commitments } from '../data/content'
 import Icon, { WhatsAppIcon } from '../components/Icon'
 import { EnquirySection } from '../components/Enquiry'
+import { HeroOffer } from '../components/Offers'
 import PackageShowcase from '../components/PackageShowcase'
 import Licence from '../components/Licence'
+import { useLiveOffers } from '../lib/offers'
 import useReveal from '../lib/useReveal'
 
-/* ---------- Hero ----------
-   A night-time stage. The IV infusion photograph fills the right and its
-   dark room runs into the page; the warm light on the nurse's face is the
-   one accent colour, kept for what the visitor should notice first.
-
-   The words change every few seconds: the promise first, then the services
-   people come for most, each with its own button. Every headline is two
-   short lines, so it fits a phone. */
+/* The words change every few seconds: the promise first, then the services
+   people come for most, each with its own button, photograph and card.
+   Every headline is a full sentence that fits two lines on a computer. */
 const SLIDES = [
   {
-    title: ['Healthcare', 'comes home.'],
-    text: `Blood tests, IV infusions, nursing and doctor visits, given in your own home by licensed nurses and doctors, anywhere in ${site.region}.`,
-    cta: 'Book a home visit',
+    title: 'Skilled healthcare that comes home to your family.',
+    text: 'Registered nurses, doctors, physiotherapists and caregivers at your door.',
+    cta: 'Request a callback',
     to: '',
+    img: 'nurse-hijab',
+    at: '50% 18%',
+    alt: 'A nurse in a white hijab and blue uniform holding out a stethoscope',
     tag: {
-      title: 'IV infusions at home',
-      text: 'Given on prescription, monitored throughout',
-      to: '/services/iv-infusion',
-    },
-  },
-  {
-    title: ['Blood tests,', 'at your door.'],
-    text: 'Book a time that suits you. A trained professional collects the sample at home, and we take it to the laboratory and share your results.',
-    cta: 'Book a blood test',
-    to: '/services/blood-sample-collection#enquire',
-    tag: {
-      title: 'Home blood tests',
-      text: 'Collected at home and taken to the laboratory',
-      to: '/services/blood-sample-collection',
-    },
-  },
-  {
-    title: ['IV infusions,', 'at home.'],
-    text: 'Prescribed IV treatment, given by a qualified nurse who checks you first and stays to monitor you until it is finished.',
-    cta: 'Book an IV infusion',
-    to: '/services/iv-infusion#enquire',
-    tag: {
-      title: 'Licensed professionals',
-      text: 'Every nurse and doctor holds a valid DHA licence',
+      icon: 'BadgeCheck',
+      title: 'Licensed nurses and doctors',
+      text: 'Qualified professionals at your door',
       to: '/about',
     },
   },
   {
-    title: ['Nursing care,', 'day or night.'],
+    title: 'Blood tests taken at home, at a time that suits you.',
+    text: 'A trained professional collects the sample at home, and we take it to the laboratory and share your results.',
+    cta: 'Book a blood test',
+    to: '/services/blood-sample-collection#enquire',
+    img: 'home-elder',
+    at: '38% 50%',
+    alt: 'A Carenest nurse checking the blood pressure of an older woman at home',
+    tag: {
+      icon: 'TestTubeDiagonal',
+      title: 'Home blood tests',
+      text: 'Collected at home, results shared',
+      to: '/services/blood-sample-collection',
+    },
+  },
+  {
+    title: 'Nursing care at home, by day or through the night.',
     text: 'Registered nurses for injections, dressings, care after surgery and long-term conditions, for an hour or around the clock.',
     cta: 'Book nursing care',
     to: '/services/home-nursing#enquire',
+    img: 'nurse-portrait',
+    at: '50% 20%',
+    alt: 'A smiling nurse in a red hijab and blue scrubs with a stethoscope',
     tag: {
+      icon: 'Syringe',
       title: 'Home nursing care',
-      text: 'Short-term, long-term or after a hospital stay',
+      text: 'Short or long term, day or night',
       to: '/services/home-nursing',
+    },
+  },
+  {
+    title: 'Doctor visits at home, for consultations and checks.',
+    text: 'Medical consultations and assessments in your own home, by qualified doctors, so you do not have to travel to a clinic.',
+    cta: 'Book a doctor visit',
+    to: '/services/doctor-home-visits#enquire',
+    img: 'doctor-visit',
+    at: '58% 50%',
+    alt: 'A doctor listening to a patient’s chest with a stethoscope',
+    tag: {
+      icon: 'Stethoscope',
+      title: 'Doctor home visits',
+      text: 'Consultations and checks at home',
+      to: '/services/doctor-home-visits',
     },
   },
 ]
 const HOLD = 8000 // how long each slide stays
-const LEAVE = 650 // how long the old words take to leave
+const LEAVE = 600 // how long the old words take to leave
 
 function useSlides() {
   const [i, setI] = useState(0)
   const [leaving, setLeaving] = useState(false)
-  const [turned, setTurned] = useState(false) // after the first change the words swap quickly
+  const [turned, setTurned] = useState(false) // after the first change the words come in sooner
   const [paused, setPaused] = useState(false)
   const swap = useRef(null)
-
-  const go = () => {
-    clearTimeout(swap.current)
-    setLeaving(true)
-    swap.current = setTimeout(() => {
-      setI((n) => (n + 1) % SLIDES.length)
-      setTurned(true)
-      setLeaving(false)
-    }, LEAVE)
-  }
 
   useEffect(() => {
     if (paused) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const t = setTimeout(() => go(), HOLD + (turned ? 0 : 2500))
+    const t = setTimeout(
+      () => {
+        setLeaving(true)
+        swap.current = setTimeout(() => {
+          setI((n) => (n + 1) % SLIDES.length)
+          setTurned(true)
+          setLeaving(false)
+        }, LEAVE)
+      },
+      HOLD + (turned ? 0 : 2000),
+    )
     return () => clearTimeout(t)
   }, [i, paused, turned])
 
@@ -95,115 +108,116 @@ function useSlides() {
   return { i, leaving, turned, setPaused }
 }
 
-/* Under the banner: the services people come for most, one tap away */
-const QUICK = [
-  { slug: 'blood-sample-collection', name: 'Home blood tests', note: 'At a time that suits you' },
-  { slug: 'iv-infusion', name: 'IV infusions', note: 'On prescription' },
-  { slug: 'home-nursing', name: 'Nursing care', note: 'Short or long term' },
-  { slug: 'doctor-home-visits', name: 'Doctor visits', note: 'Consultations at home' },
-]
-
-function QuickServices() {
-  return (
-    <nav className="h-quick" aria-label="Popular services">
-      <ul>
-        {QUICK.map((q) => {
-          const s = getService(q.slug)
-          if (!s) return null
-          return (
-            <li key={q.slug}>
-              <Link to={`/services/${q.slug}`}>
-                <span className="h-quick-icon">
-                  <Icon name={s.icon} size={22} />
-                </span>
-                <span className="h-quick-text">
-                  <b>{q.name}</b>
-                  <small>{q.note}</small>
-                </span>
-              </Link>
-            </li>
-          )
-        })}
-        <li className="h-quick-all">
-          <Link to="/services">
-            All {services.length} services
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </li>
-      </ul>
-    </nav>
-  )
-}
-
 function Hero() {
+  // The strip under the hero shows the leading offer; with no offer running it
+  // falls back to the list of services.
+  const live = useLiveOffers()
   const { i, leaving, turned, setPaused } = useSlides()
   const slide = SLIDES[i]
-  // The first slide rises in with the page; later ones swap quickly
-  const enter = turned ? 'h-swap' : 'h-rise'
+  const pause = {
+    onMouseEnter: () => setPaused(true),
+    onMouseLeave: () => setPaused(false),
+    onFocus: () => setPaused(true),
+    onBlur: () => setPaused(false),
+  }
+  const lead = live.find((o) => o.inBar) || live[0]
   return (
-    <section className="h-hero">
-      <div className="h-hero-stage">
-        <img
-          className="h-hero-photo"
-          src={photo('nurse-iv', 1600, 2400)}
-          width="1600"
-          height="2400"
-          alt="A Carenest nurse in a hijab and face mask checks an IV infusion before giving it"
-          fetchPriority="high"
-        />
-        <div
-          className={`wrap h-hero-copy${leaving ? ' is-leaving' : ''}`}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
-        >
-          {/* Screen readers hear the promise once, not every change */}
-          <h1 aria-label={SLIDES[0].title.join(' ')}>
-            {slide.title.map((line, n) => (
-              <span className="h-line" key={`${i}-${n}`} aria-hidden="true">
-                <span style={{ '--i': n }}>{line}</span>
-              </span>
-            ))}
-          </h1>
-          <p className={`h-hero-lede ${enter}`} key={`t${i}`} style={{ '--d': turned ? '0.3s' : '0.55s' }}>
-            {slide.text}
-          </p>
-          <div className={`btn-row ${enter}`} key={`b${i}`} style={{ '--d': turned ? '0.45s' : '0.7s' }}>
-            {slide.to ? (
-              <Link className="btn h-btn-lit" to={slide.to}>
-                {slide.cta}
-                <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            ) : (
-              <a className="btn h-btn-lit" href="#enquire">
-                {slide.cta}
-                <ArrowRight size={18} aria-hidden="true" />
-              </a>
-            )}
-            <a className="btn btn-outline-light h-hero-wa" href={waLink()} target="_blank" rel="noreferrer">
-              <WhatsAppIcon size={20} />
-              Chat on WhatsApp
-            </a>
+    <section className="hero">
+      <div className="hero-stage">
+        <img className="hero-sky" src={photo('hero-skyline', 1672, 941)} alt="" fetchPriority="high" />
+        <div className="wrap hero-grid">
+          <div className={`hero-copy${leaving ? ' is-leaving' : ''}`} {...pause}>
+            <p className="hero-live hero-rise" style={{ '--d': '0.05s' }}>
+              <span className="hero-dot" aria-hidden="true" />
+              Care team on call now in {site.city}
+            </p>
+            {/* Each word rises from behind a mask; the label keeps the heading readable as one sentence */}
+            <h1 key={`h${i}`} aria-label={slide.title}>
+              {slide.title.split(' ').map((word, n) => (
+                <span key={n} aria-hidden="true">
+                  <span className="hero-word">
+                    <span style={{ '--i': n }}>{word}</span>
+                  </span>{' '}
+                </span>
+              ))}
+            </h1>
+            <p key={`p${i}`} className="hero-lede hero-rise" style={{ '--d': turned ? '0.35s' : '0.8s' }}>
+              {slide.text}
+            </p>
+            {/* The callback promise sits with the buttons, where it answers "what happens if I press this?" */}
+            <div className="hero-act hero-rise" style={{ '--d': '0.95s' }}>
+              <div key={`b${i}`} className="btn-row hero-rise" style={{ '--d': turned ? '0.45s' : '0s' }}>
+                {slide.to ? (
+                  <Link className="btn btn-primary" to={slide.to}>
+                    {slide.cta}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <a className="btn btn-primary" href="#enquire">
+                    {slide.cta}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </a>
+                )}
+                <a className="btn btn-wa-outline" href={waLink()} target="_blank" rel="noreferrer">
+                  <WhatsAppIcon size={20} />
+                  Chat on WhatsApp
+                </a>
+              </div>
+              <p className="hero-promise">
+                <PhoneCall size={18} aria-hidden="true" />A coordinator calls you back {site.callbackPromise}.
+              </p>
+            </div>
           </div>
-          <p className="h-hero-promise h-rise" style={{ '--d': '0.85s' }}>
-            <PhoneCall size={18} aria-hidden="true" />A coordinator calls you back {site.callbackPromise}.
-          </p>
+
+          {/* An arched window, the shape of the arches in homes across the UAE.
+              The photograph inside follows the words; the card names the service. */}
+          <div className="hero-visual" {...pause}>
+            <span className="hv-echo" aria-hidden="true" />
+            <div className="hv-arch">
+              {SLIDES.map((sl, n) => (
+                <img
+                  key={sl.img}
+                  className={`hero-shot${n === i ? ' is-on' : ''}`}
+                  src={photo(sl.img)}
+                  alt={n === i ? sl.alt : ''}
+                  aria-hidden={n === i ? undefined : true}
+                  style={{ objectPosition: sl.at }}
+                  fetchPriority={n === 0 ? 'high' : undefined}
+                />
+              ))}
+            </div>
+            <Link key={`t${i}`} className={`hv-card${leaving ? ' is-leaving' : ''}`} to={slide.tag.to}>
+              <span className="hv-card-icon" aria-hidden="true">
+                <Icon name={slide.tag.icon} size={22} />
+              </span>
+              <span className="hv-card-text">
+                <b>{slide.tag.title}</b>
+                <small>{slide.tag.text}</small>
+              </span>
+              <ArrowUpRight className="hv-card-go" size={18} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-        {/* The tag on the photograph changes with the words */}
-        <Link
-          className={`h-hero-tag ${enter}${leaving ? ' is-leaving' : ''}`}
-          key={`g${i}`}
-          style={{ '--d': turned ? '0.55s' : '1.1s' }}
-          to={slide.tag.to}
-        >
-          <span>{slide.tag.title}</span>
-          {slide.tag.text}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
       </div>
-      <div className="wrap h-hero-book h-rise" style={{ '--d': '1s' }}>
-        <QuickServices />
+
+      <div className="wrap">
+        {lead ? (
+          <HeroOffer offers={[lead, ...live.filter((o) => o !== lead)]} />
+        ) : (
+          <div className="need">
+            <h2 className="need-title">What do you need help with?</h2>
+            <ul className="need-list">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link to={`/services/${s.slug}`}>
+                    <Icon name={s.icon} size={20} />
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   )
@@ -222,7 +236,7 @@ const RAIL_FOCUS = {
   'post-operative-care': '44% 50%',
   'doctor-home-visits': '50% 40%',
   'chronic-disease-management': '58% 50%',
-  'medication-administration': '50% 30%',
+  'medication-administration': '52% 45%',
 }
 
 function ServiceRail() {

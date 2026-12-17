@@ -1,392 +1,224 @@
-/* ---------- Hero ----------
-   A night-time stage. The IV infusion photograph fills the right and its
-   dark room runs into the page; the warm light on the nurse's face is the
-   one accent colour (--lit), kept for what the visitor should notice first. */
-.h-hero {
-  --lit: #ffc677;
-  position: relative;
-  isolation: isolate;
-  color: #fff;
-}
-.h-hero :focus-visible {
-  outline-color: var(--lit);
-}
-.h-btn-lit {
-  background: var(--lit);
-  color: var(--violet-950);
-}
-.h-btn-lit:hover {
-  background: #fff;
-}
-.h-rise {
-  animation: h-rise 0.9s var(--d, 0s) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes h-rise {
-  from {
-    opacity: 0;
-    translate: 0 26px;
-  }
-}
-.h-hero-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background:
-    radial-gradient(70% 90% at 0% 0%, rgba(101, 52, 194, 0.55), rgba(101, 52, 194, 0) 70%),
-    linear-gradient(180deg, #1d0d40, #120a22 60%, #0b090a);
-}
-.h-hero-copy {
-  position: relative;
-  z-index: 1;
-  padding-block: 0.5rem 5.5rem;
-}
-.h-hero h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  color: #fff;
-  font-size: clamp(3.25rem, 1rem + 11vw, 6.5rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-}
-.h-line {
-  display: block;
-  overflow: hidden;
-  /* room for descenders and the full stop inside the mask */
-  padding: 0 0.08em 0.12em 0;
-  margin-bottom: -0.12em;
-}
-.h-line > span {
-  display: block;
-  animation: h-line 1s calc(0.15s + var(--i) * 0.12s) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes h-line {
-  from {
-    transform: translateY(105%);
-  }
-}
-/* Later headlines rise without the page-load delay */
-.h-hero h1 .h-line > span {
-  animation-delay: calc(0.1s + var(--i) * 0.14s);
-  animation-duration: 1.1s;
-}
-.h-hero h1:not(:has(~ .h-swap)) .h-line > span {
-  animation-delay: calc(0.15s + var(--i) * 0.12s);
-}
-/* The old words leave before the next ones arrive: the headline slides up
-   out of its mask, the paragraph and button fade */
-.is-leaving .h-line > span {
-  animation: h-line-out 0.65s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-.is-leaving .h-hero-lede,
-.is-leaving .btn-row,
-.h-hero-tag.is-leaving {
-  animation: h-fade-out 0.5s ease-in-out forwards;
-}
-@keyframes h-fade-out {
-  to {
-    opacity: 0;
-    translate: 0 -8px;
-  }
-}
-.h-swap {
-  animation: h-swap 0.9s var(--d, 0s) cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes h-swap {
-  from {
-    opacity: 0;
-    translate: 0 14px;
-  }
-}
-@keyframes h-line-out {
-  to {
-    transform: translateY(-105%);
-  }
-}
-.h-hero-lede {
-  max-width: 29em;
-  min-height: calc(4 * 1.5em);
-  margin: clamp(1.25rem, 2vw, 1.75rem) 0 clamp(1.5rem, 2.4vw, 2.25rem);
-  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
-  line-height: 1.5;
-  color: #e2d8f7;
-}
-.h-hero-promise {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
-  color: #cdbff0;
-}
-.h-hero-promise svg {
-  flex: none;
-}
-
-/* The photograph. On a phone it sits under the copy and fades in from above. */
-.h-hero-photo {
-  width: 100%;
-  height: 300px;
-  margin-top: -1rem;
-  object-fit: cover;
-  object-position: 50% 74%;
-  mask-image: linear-gradient(180deg, transparent, #000 30%, #000 80%, transparent);
-  animation: h-photo 1.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes h-photo {
-  from {
-    opacity: 0;
-    scale: 1.06;
-  }
-}
-
-/* What the photograph shows, and where to read more */
-.h-hero-tag {
-  position: absolute;
-  z-index: 1;
-  display: none;
-  right: var(--gutter);
-  bottom: 84px;
-  grid-template-columns: 1fr auto;
-  column-gap: 1rem;
-  max-width: 19rem;
-  padding: 0.85rem 1rem 0.85rem 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
-  background: rgba(20, 12, 36, 0.55);
-  backdrop-filter: blur(12px);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: #d9cff0;
-  transition: border-color 0.2s;
-}
-.h-hero-tag span {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1rem;
-  color: #fff;
-}
-.h-hero-tag svg {
-  grid-area: 1 / 2 / 3 / 3;
-  align-self: center;
-  color: var(--lit);
-  transition: translate 0.25s;
-}
-.h-hero-tag:hover {
-  border-color: rgba(255, 198, 119, 0.6);
-}
-.h-hero-tag:hover svg {
-  translate: 2px -2px;
-}
-
-/* The popular services, half on the stage and half off it */
-.h-hero-book {
-  position: relative;
-  z-index: 2;
-  margin-top: -52px;
-}
-.h-quick ul {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  overflow: hidden;
-  border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 30px 60px -34px rgba(29, 13, 64, 0.55);
-}
-.h-quick li {
-  border-bottom: 1px solid var(--line);
-}
-.h-quick li:nth-child(odd):not(.h-quick-all) {
-  border-right: 1px solid var(--line);
-}
-.h-quick a {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  height: 100%;
-  padding: 1.1rem 1rem;
-  color: var(--violet-950);
-  transition: background-color 0.2s;
-}
-.h-quick a:hover {
-  background: var(--violet-50);
-}
-.h-quick-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--violet-100);
-  color: var(--violet-700);
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-.h-quick li:nth-child(-n + 2) .h-quick-icon {
-  background: var(--blue-100);
-  color: var(--blue-700);
-}
-.h-quick a:hover .h-quick-icon {
-  background: var(--violet-700);
-  color: #fff;
-}
-.h-quick-text {
-  display: grid;
-  line-height: 1.3;
-}
-.h-quick-text b {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
-}
-.h-quick-text small {
-  margin-top: 0.15rem;
-  font-size: 0.875rem;
-  color: var(--ink-2);
-}
-.h-quick-all {
-  grid-column: 1 / -1;
-  border-bottom: 0 !important;
-}
-.h-quick-all a {
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem;
-  font-family: var(--font-display);
-  font-weight: 500;
-  color: var(--violet-700);
-}
-.h-quick-all svg {
-  transition: translate 0.25s;
-}
-.h-quick-all a:hover svg {
-  translate: 4px 0;
-}
-@media (max-width: 459px) {
-  .h-quick li:not(.h-quick-all) a {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.65rem;
-  }
-}
-/* Four across, with the link to every service on its own row */
-@media (min-width: 640px) {
-  .h-quick ul {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .h-quick li {
-    border-bottom: 0;
-  }
-  .h-quick li:nth-child(odd):not(.h-quick-all) {
-    border-right: 0;
-  }
-  .h-quick li + li:not(.h-quick-all) {
-    border-left: 1px solid var(--line);
-  }
-  .h-quick a {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 1.25rem;
-  }
-  .h-quick-all {
-    border-top: 1px solid var(--line);
-  }
-  .h-quick-all a {
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    padding: 0.9rem;
-  }
-}
-/* One row on a wide screen */
-@media (min-width: 1200px) {
-  .h-quick ul {
-    grid-template-columns: repeat(4, 1fr) auto;
-  }
-  .h-quick a {
-    flex-direction: row;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 1.5rem 1.1rem;
-  }
-  .h-quick-icon {
-    width: 40px;
-    height: 40px;
-  }
-  .h-quick-all {
-    grid-column: auto;
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
-  .h-quick-all a {
-    padding-inline: 1.5rem 1.75rem;
-    white-space: nowrap;
-  }
-}
-
-/* On a phone the bar at the foot of the screen already has WhatsApp */
-@media (max-width: 699px) {
-  .h-hero-wa {
-    display: none;
-  }
-}
-@media (min-width: 900px) {
-  .h-hero-stage {
-    justify-content: center;
-    min-height: clamp(560px, calc(100svh - var(--header-h) - 40px), 760px);
-    background:
-      radial-gradient(60% 80% at 0% 0%, rgba(101, 52, 194, 0.5), rgba(101, 52, 194, 0) 70%),
-      linear-gradient(90deg, #1d0d40 0%, #140a28 40%, #0b090a 72%);
-  }
-  .h-hero-copy {
-    padding-block: 3rem 6.5rem;
-  }
-  .h-hero-copy > :not(h1) {
-    max-width: 36rem;
-  }
-  .h-hero-lede {
-    min-height: calc(3 * 1.5em);
-  }
-  .h-hero h1 {
-    font-size: min(7.2vw, 6.5rem);
-    white-space: nowrap;
-  }
-  .h-hero-photo {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 60%;
-    height: 100%;
-    margin: 0;
-    object-position: 50% 76%;
-    /* the IV bag stays a soft shape behind the headline; the nurse is in full view */
-    mask-image:
-      linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.4) 30%, #000 58%),
-      linear-gradient(0deg, transparent, #000 24%);
-    mask-composite: intersect;
-  }
-  .h-hero-tag {
-    display: grid;
-    right: max(var(--gutter), calc((100vw - 1180px) / 2));
-    bottom: 96px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .h-hero *,
-  .h-hero *::before,
-  .h-hero *::after {
-    animation: none !important;
-  }
-}
-
 /* ================= Home page, below the hero =================
    Each section has its own shape:
    a rail of services that runs off the page /
    one dark band for the promise / offers (sales.css) / the city as a photo
    stage / the form (sales.css).        */
+
+/* ---------- The hero's changing slides ----------
+   The stage and the skyline are in pages.css (.hero). Here: the words that
+   change every few seconds, and on the right an arched window whose
+   photograph follows them, with a card naming the service. */
+
+/* A wider column for the words, a narrower one for the arch */
+@media (min-width: 1100px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+}
+/* Even lines, never one word left on its own */
+.hero-copy h1,
+.hero-copy .hero-lede {
+  text-wrap: balance;
+}
+.hero-copy.is-leaving .hero-word > span {
+  animation: hero-word-out 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) both;
+}
+.hero-copy.is-leaving .hero-lede,
+.hero-copy.is-leaving .btn-row {
+  animation: hero-fade-out 0.45s ease both;
+}
+@keyframes hero-word-out {
+  to {
+    transform: translateY(-110%);
+  }
+}
+@keyframes hero-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+/* Every line keeps its room, so nothing jumps as the words change */
+.hero-copy h1 {
+  min-height: 3.06em;
+}
+.hero-copy .hero-lede {
+  min-height: 6em;
+}
+@media (min-width: 640px) {
+  .hero-copy .hero-lede {
+    min-height: 3em;
+  }
+}
+
+/* ----- The arched window ----- */
+.hero .hero-visual {
+  position: relative;
+  aspect-ratio: auto;
+  width: min(24rem, 84%);
+  margin: 0.5rem auto 0;
+  padding: 0 0 1.5rem 0;
+}
+@media (min-width: 1100px) {
+  .hero .hero-visual {
+    width: 100%;
+    max-width: 27rem;
+    margin: 0;
+    justify-self: end;
+    padding: 0;
+  }
+}
+.hv-arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px 28px 28px;
+  background: #d9d2f2;
+  box-shadow:
+    0 40px 70px -30px rgba(44, 19, 98, 0.45),
+    0 0 0 6px rgba(255, 255, 255, 0.55);
+  animation: hv-rise 1.1s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* A second arch drawn in a single line, set up and to the right, like the
+   arch's own echo on the wall behind it */
+.hv-echo {
+  position: absolute;
+  z-index: -1;
+  top: -1.1rem;
+  right: -1.1rem;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1.5px solid rgba(106, 72, 214, 0.45);
+  border-radius: 999px 999px 28px 28px;
+  animation: hv-echo 1.4s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes hv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes hv-echo {
+  from {
+    opacity: 0;
+    transform: translate(-1.1rem, 1.1rem);
+  }
+}
+.hero-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 1s ease,
+    transform 2.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-shot.is-on {
+  opacity: 1;
+  transform: none;
+}
+/* A soft shade at the foot of the arch, where the card sits */
+.hv-arch::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(to top, rgba(29, 13, 64, 0.35), transparent);
+  pointer-events: none;
+}
+
+/* ----- The card: the service the words are about ----- */
+.hv-card {
+  position: absolute;
+  z-index: 2;
+  left: -2.5rem;
+  bottom: 2.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  width: max-content;
+  max-width: calc(100% + 2rem);
+  padding: 0.85rem 1rem 0.85rem 0.85rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 48px -18px rgba(44, 19, 98, 0.45);
+  color: var(--ink);
+  animation: hv-card-in 0.8s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: transform 0.2s;
+}
+.hv-card:hover {
+  transform: translateY(-3px);
+}
+.hv-card:focus-visible {
+  outline: 3px solid var(--violet-700);
+  outline-offset: 3px;
+}
+.hv-card.is-leaving {
+  animation: hero-fade-out 0.45s ease both;
+}
+@keyframes hv-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.hv-card-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--violet-700);
+  color: #fff;
+}
+.hv-card-text {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.3;
+}
+/* One line each for the name and the note, on every slide */
+@media (min-width: 640px) {
+  .hv-card-text > * {
+    white-space: nowrap;
+  }
+}
+.hv-card-text b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--violet-950);
+}
+.hv-card-text small {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.hv-card-go {
+  color: var(--violet-700);
+}
+@media (max-width: 1099px) {
+  .hv-card {
+    left: -1.25rem;
+    bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-arch,
+  .hv-echo,
+  .hv-card,
+  .hv-card.is-leaving {
+    animation: none;
+  }
+  .hero-shot {
+    transition: none;
+  }
+}
 
 /* ---------- 2. Service rail ---------- */
 .hm-svc {

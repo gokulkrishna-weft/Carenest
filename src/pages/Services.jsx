@@ -32,6 +32,7 @@ const FACT_ICONS = [BadgeCheck, ClipboardCheck, ReceiptText]
 const PHOTO_AT = {
   'lab-tubes': '50% 50%',
   'nurse-iv': '50% 30%',
+  medication: '52% 45%',
 }
 
 export function ServiceDetail() {

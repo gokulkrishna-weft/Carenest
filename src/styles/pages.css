@@ -64,9 +64,8 @@
 }
 
 /* ================= Home: hero ================= */
-/* A pale lavender stage with the Dubai skyline far behind. The visual is a
-   nurse and an elderly man, held from beneath by a gradient arc: the hands
-   of the Carenest mark, drawn once at a large size. */
+/* A pale lavender stage with the Dubai skyline far behind. The words and the
+   arched window on the right change every few seconds (home.css). */
 .hero {
   padding-bottom: clamp(1rem, 3vw, 2.5rem);
 }
@@ -104,44 +103,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgba(236, 232, 251, 0.94) 0%, rgba(236, 232, 251, 0.86) 45%, rgba(236, 232, 251, 0.76) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(236, 232, 251, 0.94) 0%,
+    rgba(236, 232, 251, 0.86) 45%,
+    rgba(236, 232, 251, 0.76) 100%
+  );
   pointer-events: none;
 }
-/* The clear window: the same skyline again, unwashed, shown only inside the
-   round that the Hero component measures (--wx, --wy, --wr) */
-.hero-window {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  /* Clear within the round, feathered at the rim, and dissolving upward so the
-     top of the window has no edge at all */
-  -webkit-mask-image:
-    radial-gradient(circle var(--wr, 0px) at var(--wx, -1px) var(--wy, -1px), #000 88%, transparent 100%),
-    linear-gradient(180deg, transparent calc(var(--wy, 0px) - var(--wr, 0px)), #000 calc(var(--wy, 0px) - var(--wr, 0px) * 0.3));
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle var(--wr, 0px) at var(--wx, -1px) var(--wy, -1px), #000 88%, transparent 100%),
-    linear-gradient(180deg, transparent calc(var(--wy, 0px) - var(--wr, 0px)), #000 calc(var(--wy, 0px) - var(--wr, 0px) * 0.3));
-  mask-composite: intersect;
-  animation: win-in 1.2s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-.hero-window img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 72% 50%;
-  filter: saturate(1.5) contrast(1.18);
-  animation: sky-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes win-in {
-  from {
-    opacity: 0;
-  }
-}
-
 /* --- Opening sequence (plays once on load) --- */
 .hero-stage {
   animation: stage-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -242,101 +211,29 @@
     box-shadow: 0 0 0 9px rgba(61, 220, 132, 0);
   }
 }
-/* --- The window, the ring and the pair --- */
-/* Everything is drawn from one round: centre 50% / 46%, radius 43% of the square */
-.hero-visual {
-  position: relative;
-  width: min(520px, 100%);
-  margin-inline: auto;
-  aspect-ratio: 1;
-  /* the round sits whole, a little above the offer strip */
-  margin-bottom: calc(-0.6 * var(--stage-pb));
-}
-/* The pair lives inside the round and is cut by it, as a photo in a frame */
-.hero-round {
-  position: absolute;
-  left: 7%;
-  top: 3%;
-  width: 86%;
-  aspect-ratio: 1;
-  clip-path: circle(50% at 50% 50%);
-}
-.hero-pair {
-  position: absolute;
-  left: -6.5%;
-  top: 16%;
-  width: 110%;
-  height: auto;
-  max-width: none;
-  filter: drop-shadow(0 20px 30px rgba(44, 19, 98, 0.28));
-  animation: pair-in 1.1s 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes pair-in {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.96);
-  }
-}
-.hero-ring {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: none;
-  stroke-linecap: round;
-  pointer-events: none;
-}
-.hero-ring-main {
-  stroke: url(#hero-ring-grad);
-  stroke-width: 2.7;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.5s 0.55s cubic-bezier(0.6, 0, 0.2, 1) forwards;
-}
-.hero-ring-thin {
-  stroke: url(#hero-thin-grad);
-  stroke-width: 0.7;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.7s 0.7s cubic-bezier(0.6, 0, 0.2, 1) forwards;
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
 @media (max-width: 1099px) {
   .hero-grid {
     gap: 1.5rem;
   }
-  .hero-visual {
-    width: min(26rem, 100%);
-    margin-top: 0.5rem;
-  }
-  /* On a tall narrow stage the skyline slides down so the Burj sits in the round,
+  /* On a tall narrow stage the skyline slides down so the Burj sits behind the arch,
      and the copy above it rests on plain lavender */
-  .hero-sky,
-  .hero-window img {
+  .hero-sky {
     top: 24%;
     object-position: 92% 50%;
   }
   .hero-stage::before {
-    background: linear-gradient(180deg, #ece8fb 0%, #ece8fb 22%, rgba(236, 232, 251, 0.8) 42%, rgba(236, 232, 251, 0.8) 100%);
+    background: linear-gradient(
+      180deg,
+      #ece8fb 0%,
+      #ece8fb 22%,
+      rgba(236, 232, 251, 0.8) 42%,
+      rgba(236, 232, 251, 0.8) 100%
+    );
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-sky,
-  .hero-window,
-  .hero-window img,
-  .hero-pair,
-  .hero-ring-main,
-  .hero-ring-thin {
+  .hero-sky {
     animation: none;
-  }
-  .hero-ring-main,
-  .hero-ring-thin {
-    stroke-dashoffset: 0;
   }
 }
 
@@ -348,11 +245,6 @@
   }
   .hero-copy {
     padding-bottom: clamp(1.5rem, 4vw, 3.5rem);
-  }
-  .hero-visual {
-    width: min(520px, 100%);
-    margin-right: 0;
-    justify-self: end;
   }
 }
 

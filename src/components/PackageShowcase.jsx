@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, ClipboardCheck, Clock, Gift, ReceiptText, Stethoscope } from 'lucide-react'
 import { featuredPackages, packages } from '../data/packages'
+import { photo } from '../data/site'
 import '../styles/packages.css'
 
 /* The care packages, advertised on the home page straight after the hero:
@@ -65,10 +66,11 @@ export function PackageGift() {
       <span className="pk-gift-icon" aria-hidden="true">
         <Gift size={22} />
       </span>
-      <p>
-        <b>A free lipid profile for someone you love.</b> Book a package for yourself, and a loved one gets a free lipid
-        profile, collected at home.
-      </p>
+      <div className="pk-gift-text">
+        <b>A free lipid profile for someone you love</b>
+        <p>Book a package for yourself, and a loved one gets a free lipid profile, collected at home.</p>
+      </div>
+      <img className="pk-gift-photo" src={photo('lab-tubes')} alt="" loading="lazy" />
     </aside>
   )
 }
@@ -104,10 +106,6 @@ export default function PackageShowcase() {
             {packages.length > featuredPackages.length ? `See all ${packages.length} packages` : 'See all packages'}
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
-        </div>
-
-        <div data-reveal>
-          <PackageGift />
         </div>
 
         <ul className="pk-grid" data-reveal-stagger>

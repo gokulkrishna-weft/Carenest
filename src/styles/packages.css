@@ -319,33 +319,85 @@
   color: var(--violet-950);
 }
 /* The family offer: a free lipid profile for a loved one */
+/* The gift offer: a dark band with the sample tubes fading in on the right */
 .pk-gift {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(0.9rem, 2vw, 1.25rem);
   margin-block: 0 clamp(1.25rem, 2.5vw, 1.75rem);
-  padding: 0.9rem clamp(1rem, 2.5vw, 1.4rem);
-  border: 1.5px dashed var(--blue-600);
+  padding: clamp(1rem, 2.2vw, 1.35rem) clamp(1.1rem, 3vw, 1.75rem);
+  overflow: hidden;
   border-radius: var(--r-md);
-  background: var(--blue-100);
-  color: var(--ink);
-  font-size: var(--step--1);
-  line-height: 1.45;
+  background: linear-gradient(100deg, var(--violet-950) 0%, var(--violet-900) 55%, var(--violet-700) 100%);
+  color: #fff;
+}
+.pk-gift-text {
+  max-width: 40rem;
 }
 .pk-gift b {
+  display: block;
   font-family: var(--font-display);
   font-weight: 600;
-  color: var(--blue-700);
+  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.pk-gift p {
+  margin-top: 0.2rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
 }
 .pk-gift-icon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: var(--blue-600);
-  color: #fff;
+  background: #ffc677;
+  color: var(--violet-950);
+  box-shadow: 0 0 0 6px rgba(255, 198, 119, 0.16);
+}
+.pk-gift-photo {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(40%, 440px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 65%);
+  mask-image: linear-gradient(to right, transparent, #000 65%);
+}
+/* Keeps the bright laboratory background from washing out the right edge */
+.pk-gift::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to right, transparent 60%, rgba(29, 13, 64, 0.5));
+  pointer-events: none;
+}
+@media (min-width: 760px) {
+  .pk-gift-text {
+    max-width: min(40rem, 62%);
+  }
+}
+@media (max-width: 759px) {
+  .pk-gift {
+    align-items: flex-start;
+  }
+  .pk-gift-photo {
+    display: none;
+  }
+}
+/* On /packages it sits under the page introduction */
+.pka .pk-gift {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 /* On the package page it sits above what is included */
 .px-gift {

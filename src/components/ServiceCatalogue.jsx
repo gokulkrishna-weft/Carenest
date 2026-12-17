@@ -46,7 +46,7 @@ const CARD = {
   },
   'medication-administration': {
     line: 'Medicines given as prescribed, by a qualified nurse.',
-    focus: '50% 25%',
+    focus: '52% 45%',
   },
 }
 
