@@ -1,14 +1,16 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { CalendarDays, CheckCheck, CircleAlert, Copy, LoaderCircle, Lock, PhoneCall } from 'lucide-react'
+import { CalendarDays, CheckCheck, CircleAlert, Copy, Gift, LoaderCircle, Lock, PhoneCall, X } from 'lucide-react'
 import { site, waLink } from '../data/site'
 import { formatPrice } from '../data/packages'
+import { inSentence } from '../data/services'
 import { addLead, normalisePhone } from '../lib/leads'
 import { WhatsAppIcon } from './Icon'
 import LocationPicker from './LocationPicker'
 
-/* The booking form on a care package page (pages/Package.jsx): the right
-   half of the page, beside the package photo. Saved to the same lead list
-   as every other enquiry. */
+/* The booking form on a care package page (pages/Package.jsx) and on a
+   service page (pages/Services.jsx): the right half of the page, beside the
+   photo. Pass `pack` for a package, or `service` (and any live `offer`) for a
+   service. Saved to the same lead list as every other enquiry. */
 
 const TIMES = ['Morning', 'Afternoon', 'Evening', 'Night']
 
@@ -36,10 +38,10 @@ const validators = {
   area: (v) => (v.trim() ? '' : 'Search for your area, or use your current location, so we can check we cover it.'),
 }
 
-const empty = { date: '', time: '', area: '', name: '', phone: '', website: '' }
+const empty = { date: '', time: '', care: '', area: '', name: '', phone: '', website: '' }
 const noLoc = { address: '', lat: null, lng: null }
 
-export default function PackageBooking({ pack }) {
+export default function PackageBooking({ pack, service, offer = null }) {
   const uid = useId()
   const [days] = useState(nextDays)
   const [values, setValues] = useState(empty)
@@ -49,11 +51,15 @@ export default function PackageBooking({ pack }) {
   const [state, setState] = useState('idle') // idle | sending | done
   const [lead, setLead] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [claim, setClaim] = useState(offer)
   const formRef = useRef(null)
   const doneRef = useRef(null)
 
-  const price = formatPrice(pack.price)
-  const name = pack.name.toLowerCase()
+  const price = pack ? formatPrice(pack.price) : ''
+  const name = service ? inSentence(service.name) : pack.name.toLowerCase()
+  // A single appointment (a blood test, a doctor visit) or care that begins with a free nurse visit
+  const visit = service?.booking === 'visit'
+  const askAbout = service ? name : `the ${name} package`
 
   useEffect(() => {
     if (state === 'done') {
@@ -87,15 +93,17 @@ export default function PackageBooking({ pack }) {
       const saved = addLead({
         name: values.name.trim(),
         phone: normalisePhone(values.phone),
-        service: pack.service || `${pack.name} package`,
+        service: service ? service.name : pack.service || `${pack.name} package`,
         area: values.area.trim(),
         address: loc.address.trim(),
         lat: loc.lat,
         lng: loc.lng,
-        offer: '',
+        offer: claim ? claim.title : '',
         note: [
-          `Package: ${pack.name} (from ${price} ${pack.price.per})`,
-          values.date && `Preferred start: ${longDay(values.date)}${values.time ? `, ${values.time.toLowerCase()}` : ''}`,
+          pack && `Package: ${pack.name} (from ${price} ${pack.price.per})`,
+          values.care && `Type of care: ${values.care}`,
+          values.date &&
+            `Preferred start: ${longDay(values.date)}${values.time ? `, ${values.time.toLowerCase()}` : ''}`,
           !values.date && values.time && `Preferred time: ${values.time}`,
         ]
           .filter(Boolean)
@@ -143,8 +151,8 @@ export default function PackageBooking({ pack }) {
         </span>
         <h2>Thank you, {first}. Your request is in.</h2>
         <p>
-          A care coordinator will call {lead.phone} {site.callbackPromise} to confirm {name} and arrange the free nurse
-          visit.
+          A care coordinator will call {lead.phone} {site.callbackPromise} to confirm {name} and{' '}
+          {visit ? 'the time of your visit' : 'arrange the free nurse visit'}.
         </p>
         <div className="bk-ref">
           <span>Your reference number</span>
@@ -190,8 +198,42 @@ export default function PackageBooking({ pack }) {
         <p>Takes about a minute. Nothing is charged now: a coordinator calls you back {site.callbackPromise}.</p>
       </div>
 
+      {claim && (
+        <div className="enquiry-offer bk-offer">
+          <Gift size={20} aria-hidden="true" />
+          <span>
+            <small>Offer</small>
+            {claim.title}
+          </span>
+          <button type="button" onClick={() => setClaim(null)} aria-label="Remove this offer from the booking">
+            <X size={16} />
+          </button>
+        </div>
+      )}
+
+      {service?.options && (
+        <fieldset className="bk-set">
+          <legend>What do you need?</legend>
+          <div className="bk-pills bk-care">
+            {service.options.map((o) => (
+              <label key={o} className="bk-pill">
+                <input
+                  type="radio"
+                  name="care"
+                  value={o}
+                  checked={values.care === o}
+                  onChange={set('care')}
+                  onClick={() => values.care === o && put('care', '')}
+                />
+                <span>{o}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
       <fieldset className="bk-set">
-        <legend>When should it start?</legend>
+        <legend>{visit ? 'When would you like the visit?' : 'When should it start?'}</legend>
         <div className="bk-days">
           {days.map((d) => (
             <label key={d.iso} className="bk-day">
@@ -274,7 +316,14 @@ export default function PackageBooking({ pack }) {
       <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
         <label>
           Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={values.website}
+            onChange={set('website')}
+          />
         </label>
       </div>
 
@@ -301,7 +350,7 @@ export default function PackageBooking({ pack }) {
           <PhoneCall size={15} aria-hidden="true" />
           {site.phone}
         </a>
-        <a href={waLink(`Hello Carenest, I would like to ask about the ${name} package.`)} target="_blank" rel="noreferrer">
+        <a href={waLink(`Hello Carenest, I would like to ask about ${askAbout}.`)} target="_blank" rel="noreferrer">
           <WhatsAppIcon size={15} />
           WhatsApp
         </a>

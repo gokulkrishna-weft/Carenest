@@ -1,239 +1,215 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, PhoneCall } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, PhoneCall } from 'lucide-react'
 import { photo, site, waLink } from '../data/site'
-import { getService, inSentence, services } from '../data/services'
+import { getService, services } from '../data/services'
 import { commitments } from '../data/content'
 import Icon, { WhatsAppIcon } from '../components/Icon'
 import { EnquirySection } from '../components/Enquiry'
-import { HeroOffer } from '../components/Offers'
 import PackageShowcase from '../components/PackageShowcase'
 import Licence from '../components/Licence'
-import { useLiveOffers } from '../lib/offers'
 import useReveal from '../lib/useReveal'
 
-const HEADLINE = 'Skilled healthcare that comes home to your family.'
+/* ---------- Hero ----------
+   A night-time stage. The IV infusion photograph fills the right and its
+   dark room runs into the page; the warm light on the nurse's face is the
+   one accent colour, kept for what the visitor should notice first.
+
+   The words change every few seconds: the promise first, then the services
+   people come for most, each with its own button. Every headline is two
+   short lines, so it fits a phone. */
+const SLIDES = [
+  {
+    title: ['Healthcare', 'comes home.'],
+    text: `Blood tests, IV infusions, nursing and doctor visits, given in your own home by licensed nurses and doctors, anywhere in ${site.region}.`,
+    cta: 'Book a home visit',
+    to: '',
+    tag: {
+      title: 'IV infusions at home',
+      text: 'Given on prescription, monitored throughout',
+      to: '/services/iv-infusion',
+    },
+  },
+  {
+    title: ['Blood tests,', 'at your door.'],
+    text: 'Book a time that suits you. A trained professional collects the sample at home, and we take it to the laboratory and share your results.',
+    cta: 'Book a blood test',
+    to: '/services/blood-sample-collection#enquire',
+    tag: {
+      title: 'Home blood tests',
+      text: 'Collected at home and taken to the laboratory',
+      to: '/services/blood-sample-collection',
+    },
+  },
+  {
+    title: ['IV infusions,', 'at home.'],
+    text: 'Prescribed IV treatment, given by a qualified nurse who checks you first and stays to monitor you until it is finished.',
+    cta: 'Book an IV infusion',
+    to: '/services/iv-infusion#enquire',
+    tag: {
+      title: 'Licensed professionals',
+      text: 'Every nurse and doctor holds a valid DHA licence',
+      to: '/about',
+    },
+  },
+  {
+    title: ['Nursing care,', 'day or night.'],
+    text: 'Registered nurses for injections, dressings, care after surgery and long-term conditions, for an hour or around the clock.',
+    cta: 'Book nursing care',
+    to: '/services/home-nursing#enquire',
+    tag: {
+      title: 'Home nursing care',
+      text: 'Short-term, long-term or after a hospital stay',
+      to: '/services/home-nursing',
+    },
+  },
+]
+const HOLD = 8000 // how long each slide stays
+const LEAVE = 650 // how long the old words take to leave
+
+function useSlides() {
+  const [i, setI] = useState(0)
+  const [leaving, setLeaving] = useState(false)
+  const [turned, setTurned] = useState(false) // after the first change the words swap quickly
+  const [paused, setPaused] = useState(false)
+  const swap = useRef(null)
+
+  const go = () => {
+    clearTimeout(swap.current)
+    setLeaving(true)
+    swap.current = setTimeout(() => {
+      setI((n) => (n + 1) % SLIDES.length)
+      setTurned(true)
+      setLeaving(false)
+    }, LEAVE)
+  }
+
+  useEffect(() => {
+    if (paused) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const t = setTimeout(() => go(), HOLD + (turned ? 0 : 2500))
+    return () => clearTimeout(t)
+  }, [i, paused, turned])
+
+  useEffect(() => () => clearTimeout(swap.current), [])
+  return { i, leaving, turned, setPaused }
+}
+
+/* Under the banner: the services people come for most, one tap away */
+const QUICK = [
+  { slug: 'blood-sample-collection', name: 'Home blood tests', note: 'At a time that suits you' },
+  { slug: 'iv-infusion', name: 'IV infusions', note: 'On prescription' },
+  { slug: 'home-nursing', name: 'Nursing care', note: 'Short or long term' },
+  { slug: 'doctor-home-visits', name: 'Doctor visits', note: 'Consultations at home' },
+]
+
+function QuickServices() {
+  return (
+    <nav className="h-quick" aria-label="Popular services">
+      <ul>
+        {QUICK.map((q) => {
+          const s = getService(q.slug)
+          if (!s) return null
+          return (
+            <li key={q.slug}>
+              <Link to={`/services/${q.slug}`}>
+                <span className="h-quick-icon">
+                  <Icon name={s.icon} size={22} />
+                </span>
+                <span className="h-quick-text">
+                  <b>{q.name}</b>
+                  <small>{q.note}</small>
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+        <li className="h-quick-all">
+          <Link to="/services">
+            All {services.length} services
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  )
+}
 
 function Hero() {
-  // The strip under the hero shows the leading offer; with no offer running it
-  // falls back to the list of services.
-  const live = useLiveOffers()
-  const lead = live.find((o) => o.inBar) || live[0]
-  // The round window is a clear spot on the stage's own washed skyline, so the
-  // city inside and outside line up. Its centre and radius are measured from
-  // the round that holds the pair and handed to the stage as CSS variables.
-  const stageRef = useRef(null)
-  const roundRef = useRef(null)
-  useLayoutEffect(() => {
-    const stage = stageRef.current
-    const round = roundRef.current
-    if (!stage || !round) return undefined
-    const place = () => {
-      const s = stage.getBoundingClientRect()
-      const r = round.getBoundingClientRect()
-      stage.style.setProperty('--wx', `${r.left - s.left + r.width / 2}px`)
-      stage.style.setProperty('--wy', `${r.top - s.top + r.height / 2}px`)
-      stage.style.setProperty('--wr', `${r.width / 2}px`)
-    }
-    place()
-    const ro = new ResizeObserver(place)
-    ro.observe(stage)
-    ro.observe(round)
-    return () => ro.disconnect()
-  }, [])
+  const { i, leaving, turned, setPaused } = useSlides()
+  const slide = SLIDES[i]
+  // The first slide rises in with the page; later ones swap quickly
+  const enter = turned ? 'h-swap' : 'h-rise'
   return (
-    <section className="hero">
-      <div className="hero-stage" ref={stageRef}>
-        <img className="hero-sky" src={photo('hero-skyline', 1672, 941)} alt="" fetchPriority="high" />
-        <div className="hero-window" aria-hidden="true">
-          <img src={photo('hero-skyline', 1672, 941)} alt="" />
-        </div>
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="hero-live hero-rise" style={{ '--d': '0.05s' }}>
-              <span className="hero-dot" aria-hidden="true" />
-              Care team on call now in {site.city}
-            </p>
-            {/* Each word rises from behind a mask; the label keeps the heading readable as one sentence */}
-            <h1 aria-label={HEADLINE}>
-              {HEADLINE.split(' ').map((word, i) => (
-                <span key={i} aria-hidden="true">
-                  <span className="hero-word">
-                    <span style={{ '--i': i }}>{word}</span>
-                  </span>{' '}
-                </span>
-              ))}
-            </h1>
-            <p className="hero-lede hero-rise" style={{ '--d': '0.8s' }}>
-              Registered nurses, doctors, physiotherapists and caregivers at your door.
-            </p>
-            {/* The callback promise sits with the buttons, where it answers "what happens if I press this?" */}
-            <div className="hero-act hero-rise" style={{ '--d': '0.95s' }}>
-              <div className="btn-row">
-                <a className="btn btn-primary" href="#enquire">
-                  Request a callback
-                  <ArrowRight size={18} aria-hidden="true" />
-                </a>
-                <a className="btn btn-wa-outline" href={waLink()} target="_blank" rel="noreferrer">
-                  <WhatsAppIcon size={20} />
-                  Chat on WhatsApp
-                </a>
-              </div>
-              <p className="hero-promise">
-                <PhoneCall size={18} aria-hidden="true" />A coordinator calls you back {site.callbackPromise}.
-              </p>
-            </div>
+    <section className="h-hero">
+      <div className="h-hero-stage">
+        <img
+          className="h-hero-photo"
+          src={photo('nurse-iv', 1600, 2400)}
+          width="1600"
+          height="2400"
+          alt="A Carenest nurse in a hijab and face mask checks an IV infusion before giving it"
+          fetchPriority="high"
+        />
+        <div
+          className={`wrap h-hero-copy${leaving ? ' is-leaving' : ''}`}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
+          {/* Screen readers hear the promise once, not every change */}
+          <h1 aria-label={SLIDES[0].title.join(' ')}>
+            {slide.title.map((line, n) => (
+              <span className="h-line" key={`${i}-${n}`} aria-hidden="true">
+                <span style={{ '--i': n }}>{line}</span>
+              </span>
+            ))}
+          </h1>
+          <p className={`h-hero-lede ${enter}`} key={`t${i}`} style={{ '--d': turned ? '0.3s' : '0.55s' }}>
+            {slide.text}
+          </p>
+          <div className={`btn-row ${enter}`} key={`b${i}`} style={{ '--d': turned ? '0.45s' : '0.7s' }}>
+            {slide.to ? (
+              <Link className="btn h-btn-lit" to={slide.to}>
+                {slide.cta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            ) : (
+              <a className="btn h-btn-lit" href="#enquire">
+                {slide.cta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            )}
+            <a className="btn btn-outline-light h-hero-wa" href={waLink()} target="_blank" rel="noreferrer">
+              <WhatsAppIcon size={20} />
+              Chat on WhatsApp
+            </a>
           </div>
-
-          <div className="hero-visual">
-            {/* The pair, held inside the round */}
-            <div className="hero-round" ref={roundRef}>
-              <img
-                className="hero-pair"
-                src={photo('hero-pair', 1376, 1143).replace('.jpg', '.webp')}
-                width="1376"
-                height="1143"
-                alt="A Carenest nurse in a white hijab and blue uniform smiling with an elderly man in a white kandura and ghutra"
-                fetchPriority="high"
-              />
-            </div>
-            {/* The ring hugs the round: deep violet beneath, dissolving as it rises.
-                A thin second ring keeps it company on the outside. */}
-            <svg className="hero-ring" viewBox="0 0 100 100" aria-hidden="true">
-              <defs>
-                <linearGradient id="hero-ring-grad" gradientUnits="userSpaceOnUse" x1="7" y1="46" x2="93" y2="46">
-                  <stop offset="0" stopColor="#4b1fa5" />
-                  <stop offset="0.45" stopColor="#6a48d6" />
-                  <stop offset="1" stopColor="#b6bff5" />
-                </linearGradient>
-                <linearGradient id="hero-ring-fade" gradientUnits="userSpaceOnUse" x1="0" y1="38" x2="0" y2="64">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0" />
-                  <stop offset="1" stopColor="#fff" stopOpacity="1" />
-                </linearGradient>
-                <linearGradient id="hero-thin-grad" gradientUnits="userSpaceOnUse" x1="4" y1="46" x2="96" y2="46">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
-                  <stop offset="1" stopColor="#bfc6f6" />
-                </linearGradient>
-                <linearGradient id="hero-thin-fade" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="88">
-                  <stop offset="0" stopColor="#fff" stopOpacity="0" />
-                  <stop offset="0.32" stopColor="#fff" stopOpacity="1" />
-                  <stop offset="0.6" stopColor="#fff" stopOpacity="1" />
-                  <stop offset="1" stopColor="#fff" stopOpacity="0" />
-                </linearGradient>
-                <mask id="hero-ring-mask">
-                  <rect x="-10" y="-10" width="120" height="120" fill="url(#hero-ring-fade)" />
-                </mask>
-                <mask id="hero-thin-mask">
-                  <rect x="-10" y="-10" width="120" height="120" fill="url(#hero-thin-fade)" />
-                </mask>
-              </defs>
-              <g mask="url(#hero-thin-mask)">
-                <path
-                  className="hero-ring-thin"
-                  pathLength="1"
-                  d="M 50 -0.5 A 46.5 46.5 0 1 0 50 92.5 A 46.5 46.5 0 1 0 50 -0.5"
-                />
-              </g>
-              <g mask="url(#hero-ring-mask)">
-                <path className="hero-ring-main" pathLength="1" d="M 50 3 A 43 43 0 1 0 50 89 A 43 43 0 1 0 50 3" />
-              </g>
-            </svg>
-          </div>
+          <p className="h-hero-promise h-rise" style={{ '--d': '0.85s' }}>
+            <PhoneCall size={18} aria-hidden="true" />A coordinator calls you back {site.callbackPromise}.
+          </p>
         </div>
+        {/* The tag on the photograph changes with the words */}
+        <Link
+          className={`h-hero-tag ${enter}${leaving ? ' is-leaving' : ''}`}
+          key={`g${i}`}
+          style={{ '--d': turned ? '0.55s' : '1.1s' }}
+          to={slide.tag.to}
+        >
+          <span>{slide.tag.title}</span>
+          {slide.tag.text}
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
       </div>
-
-      <div className="wrap">
-        {lead ? (
-          <HeroOffer offers={[lead, ...live.filter((o) => o !== lead)]} />
-        ) : (
-          <div className="need">
-            <h2 className="need-title">What do you need help with?</h2>
-            <ul className="need-list">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link to={`/services/${s.slug}`}>
-                    <Icon name={s.icon} size={20} />
-                    {s.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+      <div className="wrap h-hero-book h-rise" style={{ '--d': '1s' }}>
+        <QuickServices />
       </div>
     </section>
   )
 }
 
 /* ---------- Below the hero ---------- */
-
-/* 1. The two services Carenest leads with, side by side and given equal
-      weight: home blood sample collection and IV infusion. */
-const KEY = [
-  { slug: 'blood-sample-collection', cta: 'Book a home blood test', tone: 'blue' },
-  { slug: 'iv-infusion', cta: 'Book an IV infusion', tone: 'violet' },
-]
-const KEY_FOCUS = { 'blood-sample-collection': '50% 45%', 'iv-infusion': '50% 66%' }
-
-function KeyServices() {
-  const items = KEY.map((k) => ({ ...k, service: getService(k.slug) })).filter((k) => k.service)
-  return (
-    <section className="hm-key" aria-labelledby="hm-key-title">
-      <div className="wrap">
-        <div className="hm-key-head" data-reveal>
-          <h2 id="hm-key-title">Blood tests and IV infusions, at home</h2>
-          <p>Booked at a time that suits you and carried out by licensed professionals, in your own home.</p>
-        </div>
-        <div className="hm-key-grid" data-reveal-stagger>
-          {items.map(({ slug, cta, tone, service: s }) => (
-            <article key={slug} className={`hm-key-card is-${tone}`}>
-              <div className="hm-key-photo">
-                <img
-                  src={photo(s.photo, 900, 560)}
-                  alt={s.alt}
-                  loading="lazy"
-                  style={{ objectPosition: KEY_FOCUS[slug] }}
-                />
-                <span className="hm-key-icon">
-                  <Icon name={s.icon} size={26} />
-                </span>
-              </div>
-              <div className="hm-key-body">
-                <h3>
-                  <Link to={`/services/${slug}`}>{s.name}</Link>
-                </h3>
-                <p>{s.short}</p>
-                <ul className="hm-key-points">
-                  {s.highlights.map((h) => (
-                    <li key={h}>
-                      <Check size={17} strokeWidth={2.5} aria-hidden="true" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-                <div className="hm-key-act">
-                  <Link className="btn btn-primary" to={`/services/${slug}#enquire`}>
-                    {cta}
-                    <ArrowRight size={18} aria-hidden="true" />
-                  </Link>
-                  <a
-                    className="btn btn-ghost"
-                    href={waLink(`Hello Carenest, I would like to book ${inSentence(s.name)}.`)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <WhatsAppIcon size={18} />
-                    WhatsApp
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 
 /* 2. Every service as a rail of tall photographs that runs off the edge of
       the page, in Carenest's own order. Where each photograph's subject sits: */
@@ -479,7 +455,6 @@ export default function Home() {
     <>
       <title>Carenest Home Healthcare | Blood tests, IV infusions, nursing and doctor visits at home in the UAE</title>
       <Hero />
-      <KeyServices />
       <PackageShowcase />
       <ServiceRail />
       <Licence />
