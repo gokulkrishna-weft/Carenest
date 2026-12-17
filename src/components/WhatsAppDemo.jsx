@@ -16,11 +16,13 @@ const flow = {
     ],
   },
   services: {
-    bot: ['We bring nursing, doctor visits, physiotherapy, elder care, lab tests and newborn care to your home. Which one are you looking for?'],
+    bot: [
+      'We bring blood tests, IV infusions, nursing, elderly care and doctor visits to your home. Which one are you looking for?',
+    ],
     options: [
+      { label: 'Blood test at home', next: 'who', set: { service: 'a home blood test' } },
+      { label: 'IV infusion', next: 'who', set: { service: 'an IV infusion' } },
       { label: 'Home nursing', next: 'who', set: { service: 'home nursing' } },
-      { label: 'Elder care', next: 'who', set: { service: 'elder care' } },
-      { label: 'Physiotherapy', next: 'who', set: { service: 'physiotherapy' } },
       { label: 'Something else', next: 'who', set: { service: 'care at home' } },
     ],
   },
@@ -37,19 +39,19 @@ const flow = {
     skipTo: 'area',
     bot: ['Which service do you need?'],
     options: [
+      { label: 'Blood test at home', next: 'area', set: { service: 'a home blood test' } },
       { label: 'Home nursing', next: 'area', set: { service: 'home nursing' } },
-      { label: 'Elder care', next: 'area', set: { service: 'elder care' } },
       { label: 'Doctor visit', next: 'area', set: { service: 'a doctor visit' } },
       { label: 'Not sure yet', next: 'area', set: { service: 'care at home' } },
     ],
   },
   area: {
-    bot: ['Which area are you in?'],
+    bot: ['Which emirate are you in?'],
     options: [
-      { label: 'Dubai Marina', next: 'done', set: { area: 'Dubai Marina' } },
-      { label: 'Jumeirah', next: 'done', set: { area: 'Jumeirah' } },
-      { label: 'Al Barsha', next: 'done', set: { area: 'Al Barsha' } },
-      { label: 'Somewhere else', next: 'done', set: { area: 'your area' } },
+      { label: 'Dubai', next: 'done', set: { area: 'Dubai' } },
+      { label: 'Abu Dhabi', next: 'done', set: { area: 'Abu Dhabi' } },
+      { label: 'Sharjah', next: 'done', set: { area: 'Sharjah' } },
+      { label: 'Another emirate', next: 'done', set: { area: 'your area' } },
     ],
   },
   done: {
@@ -60,7 +62,9 @@ const flow = {
     options: [],
   },
   human: {
-    bot: ['Of course. A care coordinator will join this chat shortly. You can type your question here in the meantime.'],
+    bot: [
+      'Of course. A care coordinator will join this chat shortly. You can type your question here in the meantime.',
+    ],
     options: [],
   },
 }

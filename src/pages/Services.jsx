@@ -1,7 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowRight, BadgeCheck, Check, ChevronRight, ClipboardCheck, PhoneCall, ReceiptText } from 'lucide-react'
 import { site, waLink } from '../data/site'
-import { getService, services } from '../data/services'
+import { getService, inSentence, movedServices, services } from '../data/services'
 import { WhatsAppIcon } from '../components/Icon'
 import { Faq, Seo } from '../components/Shared'
 import useReveal from '../lib/useReveal'
@@ -16,8 +16,8 @@ export function Services() {
   return (
     <>
       <Seo
-        title="Home healthcare services in Dubai"
-        description="Home nursing, elder care, doctor home visits, physiotherapy, post-hospital care, palliative care, lab tests and newborn care from Carenest in Dubai."
+        title="Home healthcare services in the UAE"
+        description="Home blood sample collection, IV infusions, home nursing, elderly care, wound care, post-operative care, doctor home visits, chronic disease management and medication administration, all over the UAE."
       />
       <ServiceCatalogue />
       <PackageAd />
@@ -25,14 +25,27 @@ export function Services() {
   )
 }
 
-const NEXT = [
-  { title: 'A coordinator calls you', text: `Usually ${site.callbackPromise}, to understand what is needed.` },
-  { title: 'Free nurse assessment', text: 'At home, before any care starts.' },
-  { title: 'A written quote', text: 'You decide before anything is booked.' },
-]
+// What happens after the form is sent. A single appointment (a blood test, an
+// infusion, a doctor visit) is booked straight away; ongoing care starts with
+// a free nurse assessment.
+const NEXT = {
+  plan: [
+    { title: 'A coordinator calls you', text: `Usually ${site.callbackPromise}, to understand what is needed.` },
+    { title: 'Free nurse assessment', text: 'At home, before any care starts.' },
+    { title: 'A written quote', text: 'You decide before anything is booked.' },
+  ],
+  visit: [
+    { title: 'A coordinator calls you', text: `Usually ${site.callbackPromise}, to confirm what is needed.` },
+    { title: 'A time that suits you', text: 'Your appointment is confirmed on WhatsApp.' },
+    { title: 'We come to you', text: 'A licensed professional arrives at your home.' },
+  ],
+}
+
+const FACT_ICONS = [BadgeCheck, ClipboardCheck, ReceiptText]
 
 export function ServiceDetail() {
   const { slug } = useParams()
+  if (movedServices[slug]) return <Navigate to={`/services/${movedServices[slug]}`} replace />
   const service = getService(slug)
   if (!service) return <Navigate to="/services" replace />
   // A fresh page, and a fresh form, for each service
@@ -45,11 +58,12 @@ function ServicePage({ service }) {
   const offer = useLiveOffers().find((o) => o.service === service.name) ?? null
   const idx = services.findIndex((s) => s.slug === service.slug)
   const others = [1, 2, 3].map((n) => services[(idx + n) % services.length])
-  const ask = `Hello Carenest, I would like to ask about ${service.name.toLowerCase()}.`
+  const name = inSentence(service.name)
+  const ask = `Hello Carenest, I would like to ask about ${name}.`
 
   return (
     <>
-      <Seo title={`${service.name} in Dubai`} description={`${service.short} ${service.lead}`} />
+      <Seo title={`${service.name} at home in the UAE`} description={`${service.short} ${service.lead}`} />
 
       <section className="rq">
         <div className="wrap rq-grid">
@@ -62,38 +76,35 @@ function ServicePage({ service }) {
               <span aria-current="page">{service.name}</span>
             </nav>
             <h1>{service.name}</h1>
-            <p className="rq-lead">{service.lead}</p>
-            <ul className="rq-facts" aria-label="Before care starts">
-              <li>
-                <BadgeCheck size={18} aria-hidden="true" />
-                DHA-licensed clinicians
-              </li>
-              <li>
-                <ClipboardCheck size={18} aria-hidden="true" />
-                Free nurse assessment first
-              </li>
-              <li>
-                <ReceiptText size={18} aria-hidden="true" />
-                Written quote before care starts
-              </li>
+            <p className="rq-lead">{service.short}</p>
+            <ul className="rq-facts" aria-label="Good to know">
+              {service.facts.map((f, i) => {
+                const FactIcon = FACT_ICONS[i % FACT_ICONS.length]
+                return (
+                  <li key={f}>
+                    <FactIcon size={18} aria-hidden="true" />
+                    {f}
+                  </li>
+                )
+              })}
             </ul>
           </header>
 
           <div className="rq-form" id="enquire">
             <EnquiryForm
               defaultService={service.name}
-              heading={`Request ${service.name.toLowerCase()}`}
+              heading={`Request ${name}`}
               options={service.options}
               schedule
               offer={offer}
             />
           </div>
 
-          <aside className="rq-side" aria-label={`About ${service.name.toLowerCase()}`}>
+          <aside className="rq-side" aria-label={`About ${name}`}>
             <div className="rq-side-block">
               <h2>What happens next</h2>
               <ol className="rq-next">
-                {NEXT.map((n, i) => (
+                {(NEXT[service.booking] ?? NEXT.plan).map((n, i) => (
                   <li key={n.title}>
                     <span aria-hidden="true">{i + 1}</span>
                     <div>
@@ -106,7 +117,7 @@ function ServicePage({ service }) {
             </div>
 
             <div className="rq-side-block">
-              <h2>Included in {service.name.toLowerCase()}</h2>
+              <h2>Included in {name}</h2>
               <ul className="rq-incl">
                 {service.includes.map((item) => (
                   <li key={item}>
@@ -133,10 +144,30 @@ function ServicePage({ service }) {
         </div>
       </section>
 
+      {/* How the service works at home, step by step */}
+      <section className="rq-how" aria-labelledby="rq-how-title">
+        <div className="wrap">
+          <h2 id="rq-how-title" data-reveal>
+            How it works, step by step
+          </h2>
+          <ol className="rq-how-steps" data-reveal-stagger>
+            {service.steps.map((st, i) => (
+              <li key={st.title}>
+                <span className="rq-how-n" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="section rq-info-section">
         <div className="wrap rq-info">
           <div className="rq-about" data-reveal="left">
-            <h2>About {service.name.toLowerCase()}</h2>
+            <h2>About {name}</h2>
             <p>{service.summary}</p>
             <h3>Who it helps</h3>
             <ul className="rq-who">
@@ -155,7 +186,7 @@ function ServicePage({ service }) {
       <section className="rq-more">
         <div className="wrap">
           <div className="rq-more-head">
-            <h2>Families often add</h2>
+            <h2>Other services</h2>
             <Link className="rq-all" to="/services">
               All services
               <ArrowRight size={18} aria-hidden="true" />

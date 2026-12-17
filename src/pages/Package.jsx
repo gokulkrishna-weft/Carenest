@@ -5,7 +5,7 @@ import { formatPrice, getPackage, packages, relatedPackages } from '../data/pack
 import { Seo } from '../components/Shared'
 import useReveal from '../lib/useReveal'
 import PackageBooking from '../components/PackageBooking'
-import { PackageCard } from '../components/PackageShowcase'
+import { PackageCard, PackageGift } from '../components/PackageShowcase'
 import '../styles/package-page.css'
 
 /* One care package (/packages/:slug). Every package uses this one template,
@@ -34,16 +34,11 @@ function PackagePage({ pack }) {
 
   return (
     <>
-      <Seo title={`Book ${name} in ${site.city}`} description={`${pack.summary} From ${price} ${pack.price.per}.`} />
+      <Seo title={`Book ${name} in ${site.region}`} description={`${pack.summary} From ${price} ${pack.price.per}.`} />
 
       <section className={`px tone-${pack.tone}`} aria-labelledby="px-title">
         <div className="px-media">
-          <img
-            src={`/photos/${pack.photo}.jpg`}
-            alt=""
-            style={{ objectPosition: pack.photoAt }}
-            fetchPriority="high"
-          />
+          <img src={`/photos/${pack.photo}.jpg`} alt="" style={{ objectPosition: pack.photoAt }} fetchPriority="high" />
           <div className="px-media-in">
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link to="/">Home</Link>
@@ -88,6 +83,9 @@ function PackagePage({ pack }) {
       </section>
 
       <section className="section px-more">
+        <div className="wrap px-gift">
+          <PackageGift />
+        </div>
         <div className="wrap px-more-grid">
           {/* On phones the photo is shorter, so what is included is listed here */}
           <div className="px-incl-mobile">

@@ -1,13 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, PhoneCall } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, PhoneCall } from 'lucide-react'
 import { photo, site, waLink } from '../data/site'
-import { services } from '../data/services'
+import { getService, inSentence, services } from '../data/services'
 import { commitments } from '../data/content'
 import Icon, { WhatsAppIcon } from '../components/Icon'
 import { EnquirySection } from '../components/Enquiry'
 import { HeroOffer } from '../components/Offers'
 import PackageShowcase from '../components/PackageShowcase'
+import Licence from '../components/Licence'
 import { useLiveOffers } from '../lib/offers'
 import useReveal from '../lib/useReveal'
 
@@ -166,17 +167,86 @@ function Hero() {
 
 /* ---------- Below the hero ---------- */
 
-/* 2. The services as a rail of tall photographs that runs off the edge
-      of the page. Home nursing borrows another photo here because the hero
-      already shows its usual one. */
+/* 1. The two services Carenest leads with, side by side and given equal
+      weight: home blood sample collection and IV infusion. */
+const KEY = [
+  { slug: 'blood-sample-collection', cta: 'Book a home blood test', tone: 'blue' },
+  { slug: 'iv-infusion', cta: 'Book an IV infusion', tone: 'violet' },
+]
+const KEY_FOCUS = { 'blood-sample-collection': '50% 45%', 'iv-infusion': '50% 66%' }
+
+function KeyServices() {
+  const items = KEY.map((k) => ({ ...k, service: getService(k.slug) })).filter((k) => k.service)
+  return (
+    <section className="hm-key" aria-labelledby="hm-key-title">
+      <div className="wrap">
+        <div className="hm-key-head" data-reveal>
+          <h2 id="hm-key-title">Blood tests and IV infusions, at home</h2>
+          <p>Booked at a time that suits you and carried out by licensed professionals, in your own home.</p>
+        </div>
+        <div className="hm-key-grid" data-reveal-stagger>
+          {items.map(({ slug, cta, tone, service: s }) => (
+            <article key={slug} className={`hm-key-card is-${tone}`}>
+              <div className="hm-key-photo">
+                <img
+                  src={photo(s.photo, 900, 560)}
+                  alt={s.alt}
+                  loading="lazy"
+                  style={{ objectPosition: KEY_FOCUS[slug] }}
+                />
+                <span className="hm-key-icon">
+                  <Icon name={s.icon} size={26} />
+                </span>
+              </div>
+              <div className="hm-key-body">
+                <h3>
+                  <Link to={`/services/${slug}`}>{s.name}</Link>
+                </h3>
+                <p>{s.short}</p>
+                <ul className="hm-key-points">
+                  {s.highlights.map((h) => (
+                    <li key={h}>
+                      <Check size={17} strokeWidth={2.5} aria-hidden="true" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+                <div className="hm-key-act">
+                  <Link className="btn btn-primary" to={`/services/${slug}#enquire`}>
+                    {cta}
+                    <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                  <a
+                    className="btn btn-ghost"
+                    href={waLink(`Hello Carenest, I would like to book ${inSentence(s.name)}.`)}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <WhatsAppIcon size={18} />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* 2. Every service as a rail of tall photographs that runs off the edge of
+      the page, in Carenest's own order. Where each photograph's subject sits: */
 const RAIL_FOCUS = {
+  'blood-sample-collection': '50% 45%',
+  'iv-infusion': '40% 60%',
   'home-nursing': '50% 25%',
   'elder-care': '62% 50%',
+  'wound-care': '45% 55%',
+  'post-operative-care': '44% 50%',
   'doctor-home-visits': '50% 40%',
-  'physiotherapy-at-home': '55% 40%',
-  'post-hospital-care': '44% 50%',
-  'palliative-care': '58% 50%',
-  'mother-and-newborn-care': '45% 40%',
+  'chronic-disease-management': '58% 50%',
+  'medication-administration': '50% 30%',
 }
 
 function ServiceRail() {
@@ -220,8 +290,11 @@ function ServiceRail() {
   return (
     <section className="hm-svc" aria-labelledby="hm-svc-title">
       <div className="wrap hm-svc-head" data-reveal>
-        <h2 id="hm-svc-title">Care at home, one team</h2>
-        <p>Use one on its own, or let us combine them into a single plan with one coordinator.</p>
+        <h2 id="hm-svc-title">Complete healthcare at home</h2>
+        <p>
+          From a blood test to round-the-clock nursing. Use one service on its own, or let us combine them into one
+          plan.
+        </p>
       </div>
       <div className="hm-rail-wrap" onMouseMove={onMove} onMouseLeave={() => setSide(null)}>
         <button
@@ -378,18 +451,18 @@ function Areas() {
         <img
           className="hm-areas-photo"
           src={photo('dubai-palm', 1600, 1200)}
-          alt="Waterfront villas in Dubai seen from the air, with the Marina skyline behind"
+          alt="Waterfront villas seen from the air, with a city skyline behind"
           loading="lazy"
         />
         <div className="wrap hm-areas-inner" data-reveal-stagger>
-          <h2 id="hm-areas-title">We come to you, across {site.city}</h2>
+          <h2 id="hm-areas-title">We come to you, all over {site.region}</h2>
           <ul className="hm-areas-list">
             {site.areas.map((a) => (
               <li key={a}>{a}</li>
             ))}
           </ul>
           <p className="hm-areas-ask">
-            Just outside these areas?{' '}
+            Not sure we reach your area?{' '}
             <a href={waLink('Hello Carenest, do you cover my area?')} target="_blank" rel="noreferrer">
               Ask us and we will check
             </a>
@@ -404,10 +477,12 @@ export default function Home() {
   useReveal()
   return (
     <>
-      <title>Carenest Home Healthcare | Nursing, doctors and elder care at home in Dubai</title>
+      <title>Carenest Home Healthcare | Blood tests, IV infusions, nursing and doctor visits at home in the UAE</title>
       <Hero />
+      <KeyServices />
       <PackageShowcase />
       <ServiceRail />
+      <Licence />
       <Pledge />
       <Journey />
       <Areas />

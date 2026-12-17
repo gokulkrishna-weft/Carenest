@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { CheckCheck, CircleAlert, Copy, Gift, LoaderCircle, Lock, X } from 'lucide-react'
-import { services } from '../data/services'
+import { inSentence, services } from '../data/services'
 import { site, waLink } from '../data/site'
 import { addLead, normalisePhone } from '../lib/leads'
 import { WhatsAppIcon } from './Icon'
@@ -12,8 +12,7 @@ const TIMES = ['Morning, 8 am to 12 pm', 'Afternoon, 12 to 4 pm', 'Evening, 4 to
 
 const validators = {
   name: (v) => (v.trim().length < 2 ? 'Enter your name so we know who to ask for.' : ''),
-  phone: (v) =>
-    normalisePhone(v) ? '' : 'Enter a UAE mobile number, for example 050 123 4567.',
+  phone: (v) => (normalisePhone(v) ? '' : 'Enter a UAE mobile number, for example 050 123 4567.'),
   service: (v) => (v ? '' : 'Choose the service you are asking about.'),
   area: (v) => (v.trim() ? '' : 'Search for your area, or use your current location, so we can check we cover it.'),
 }
@@ -160,7 +159,7 @@ export default function EnquiryForm({
           </div>
           <div className="bubble bubble-in">
             Hello {first}, thank you for contacting Carenest Home Healthcare. We have your enquiry about{' '}
-            <b>{lead.service.toLowerCase()}</b> in {lead.area}.
+            <b>{inSentence(lead.service)}</b> in {lead.area}.
             {lead.offer && (
               <>
                 {' '}
@@ -170,8 +169,7 @@ export default function EnquiryForm({
             <br />
             <br />
             Reference: <b>{lead.ref}</b>
-            <br />
-            A care coordinator will call you {site.callbackPromise}.
+            <br />A care coordinator will call you {site.callbackPromise}.
             <span className="bubble-time">
               {new Date(lead.createdAt).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' })}
             </span>
@@ -325,13 +323,7 @@ export default function EnquiryForm({
             <div className="choice-row">
               {WHO.map((w) => (
                 <label key={w} className="choice">
-                  <input
-                    type="radio"
-                    name="who"
-                    value={w}
-                    checked={values.who === w}
-                    onChange={set('who')}
-                  />
+                  <input type="radio" name="who" value={w} checked={values.who === w} onChange={set('who')} />
                   <span>{w}</span>
                 </label>
               ))}
@@ -340,7 +332,11 @@ export default function EnquiryForm({
           {field(
             'note',
             'Anything we should know? (optional)',
-            <textarea rows={3} placeholder="For example: discharge date, current condition, preferred timings" {...common('note')} />,
+            <textarea
+              rows={3}
+              placeholder="For example: discharge date, current condition, preferred timings"
+              {...common('note')}
+            />,
           )}
         </>
       )}
@@ -349,7 +345,14 @@ export default function EnquiryForm({
       <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }}>
         <label>
           Website
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={values.website}
+            onChange={set('website')}
+          />
         </label>
       </div>
 

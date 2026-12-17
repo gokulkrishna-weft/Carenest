@@ -30,7 +30,7 @@ const plan = (slug) => {
   return p ? { name: p.name, fit: p.fit, summary: p.summary, includes: p.includes } : {}
 }
 
-/* PRICES ARE PLACEHOLDERS, set from typical Dubai market rates, not
+/* PRICES ARE PLACEHOLDERS, set from typical UAE market rates, not
    Carenest's own price list. Replace them before the site goes live. */
 const PACKAGES = [
   {
@@ -53,20 +53,20 @@ const PACKAGES = [
   {
     slug: 'recovery',
     name: 'Recovery care',
-    fit: 'For the weeks after a hospital stay',
-    summary: 'Nursing, physiotherapy and a doctor review combined into one plan after surgery.',
-    includes: ['Nursing visits', 'Physiotherapy sessions', 'A doctor review', 'One coordinator for the whole plan'],
+    fit: 'For the weeks after an operation',
+    summary: 'Nursing, wound care, medicines and a doctor review combined into one plan after surgery.',
+    includes: ['Nursing visits', 'Wound care and dressings', 'A doctor review', 'One coordinator for the whole plan'],
     category: 'After hospital',
     tone: 'blue',
     featured: true,
     hours: '2 or 4 week plan',
     price: { from: 3500, per: 'per 2 weeks' },
-    service: 'Post-hospital care',
-    photo: 'physio-knee',
-    photoAt: '55% center',
+    service: 'Post-operative care',
+    photo: 'home-discharge',
+    photoAt: '45% 40%',
     whoFor: [
       'Coming home after surgery or a hospital stay',
-      'Rebuilding strength and movement with physiotherapy',
+      'Wounds, dressings and medicines to look after at home',
       'Families who want one plan instead of booking each visit',
     ],
   },
@@ -119,10 +119,10 @@ export const packages = PACKAGES.filter((p) => p.name && p.price).map((p, i) => 
 }))
 
 // Four for the home page: the featured ones first
-export const featuredPackages = [
-  ...packages.filter((p) => p.featured),
-  ...packages.filter((p) => !p.featured),
-].slice(0, 4)
+export const featuredPackages = [...packages.filter((p) => p.featured), ...packages.filter((p) => !p.featured)].slice(
+  0,
+  4,
+)
 
 // Each category that has packages, in the order of CATEGORIES
 export const packagesByCategory = [

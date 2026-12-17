@@ -2,20 +2,100 @@
 // Enquiries are kept in localStorage so the form, confirmation and admin
 // dashboard work end to end. Swap these functions for API calls later.
 
-const KEY = 'carenest.leads.v3'
+// carenest.leads.v4: sample enquiries use the client's service names (December 2026)
+const KEY = 'carenest.leads.v4'
 
 export const STATUSES = ['New', 'In progress', 'Resolved']
 
 const seed = () => {
   const ago = (h) => new Date(Date.now() - h * 3600 * 1000).toISOString()
   return [
-    { ref: 'CN-1211-4821', name: 'Priya Nair', phone: '+971 50 123 4567', service: 'Elder care', area: 'Mirdif', source: 'WhatsApp', status: 'New', createdAt: ago(0.4), address: 'Villa 14, Street 23, Mirdif', lat: 25.2203, lng: 55.4206, note: 'For her mother, 78. Wants a day caregiver.' },
-    { ref: 'CN-1211-4790', name: 'Omar Haddad', phone: '+971 55 234 5678', service: 'Post-hospital care', area: 'Dubai Marina', source: 'Website', status: 'New', createdAt: ago(2), address: 'Marina Gate 2, Dubai Marina', lat: 25.087, lng: 55.1477, note: 'Father discharged Friday after knee replacement.' },
-    { ref: 'CN-1210-4712', name: 'Fatima Al Hashimi', phone: '+971 52 345 6789', service: 'Home nursing', area: 'Al Barsha', source: 'Website', status: 'In progress', createdAt: ago(20), note: 'Daily dressing, twice a day.' },
-    { ref: 'CN-1210-4688', name: 'James Whitfield', phone: '+971 56 456 7890', service: 'Physiotherapy at home', area: 'Arabian Ranches', source: 'WhatsApp', status: 'In progress', createdAt: ago(27), address: 'Saheel 2, Arabian Ranches', lat: 25.0566, lng: 55.2672, note: 'Stroke rehab, assessment booked.' },
-    { ref: 'CN-1209-4633', name: 'Ayesha Khan', phone: '+971 50 567 8901', service: 'Lab tests at home', area: 'Business Bay', source: 'WhatsApp', status: 'Resolved', createdAt: ago(50), note: 'Fasting sugar and lipid profile.' },
-    { ref: 'CN-1209-4601', name: 'Joseph Mathew', phone: '+971 54 678 9012', service: 'Doctor home visits', area: 'Jumeirah', source: 'Website', status: 'Resolved', createdAt: ago(58), note: 'Fever review for elderly mother.' },
-    { ref: 'CN-1208-4577', name: 'Layla Saeed', phone: '+971 58 789 0123', service: 'Mother and newborn care', area: 'Downtown Dubai', source: 'Website', status: 'Resolved', createdAt: ago(80), note: 'Due in January. Night care.' },
+    {
+      ref: 'CN-1211-4821',
+      name: 'Priya Nair',
+      phone: '+971 50 123 4567',
+      service: 'Elderly care',
+      area: 'Mirdif',
+      source: 'WhatsApp',
+      status: 'New',
+      createdAt: ago(0.4),
+      address: 'Villa 14, Street 23, Mirdif',
+      lat: 25.2203,
+      lng: 55.4206,
+      note: 'For her mother, 78. Wants a day caregiver.',
+    },
+    {
+      ref: 'CN-1211-4790',
+      name: 'Omar Haddad',
+      phone: '+971 55 234 5678',
+      service: 'Post-operative care',
+      area: 'Dubai Marina',
+      source: 'Website',
+      status: 'New',
+      createdAt: ago(2),
+      address: 'Marina Gate 2, Dubai Marina',
+      lat: 25.087,
+      lng: 55.1477,
+      note: 'Father discharged Friday after knee replacement.',
+    },
+    {
+      ref: 'CN-1210-4712',
+      name: 'Fatima Al Hashimi',
+      phone: '+971 52 345 6789',
+      service: 'Home nursing care',
+      area: 'Al Barsha',
+      source: 'Website',
+      status: 'In progress',
+      createdAt: ago(20),
+      note: 'Daily dressing, twice a day.',
+    },
+    {
+      ref: 'CN-1210-4688',
+      name: 'Khalid Al Mansoori',
+      phone: '+971 56 456 7890',
+      service: 'IV infusion services',
+      area: 'Al Majaz, Sharjah',
+      source: 'WhatsApp',
+      status: 'In progress',
+      createdAt: ago(27),
+      address: 'Saheel 2, Arabian Ranches',
+      lat: 25.0566,
+      lng: 55.2672,
+      note: 'Stroke rehab, assessment booked.',
+    },
+    {
+      ref: 'CN-1209-4633',
+      name: 'Ayesha Khan',
+      phone: '+971 50 567 8901',
+      service: 'Home blood sample collection',
+      area: 'Khalifa City, Abu Dhabi',
+      source: 'WhatsApp',
+      status: 'Resolved',
+      createdAt: ago(50),
+      note: 'Fasting sugar and lipid profile.',
+    },
+    {
+      ref: 'CN-1209-4601',
+      name: 'Joseph Mathew',
+      phone: '+971 54 678 9012',
+      service: 'Doctor home visits',
+      area: 'Jumeirah',
+      source: 'Website',
+      status: 'Resolved',
+      createdAt: ago(58),
+      note: 'Fever review for elderly mother.',
+    },
+    {
+      ref: 'CN-1208-4577',
+      name: 'Layla Saeed',
+      phone: '+971 58 789 0123',
+      service: 'Wound care and dressing',
+      area: 'Downtown Dubai',
+      source: 'Website',
+      status: 'Resolved',
+      createdAt: ago(80),
+      note: 'Due in January. Night care.',
+    },
   ]
 }
 
@@ -71,14 +151,29 @@ export function resetLeads() {
 }
 
 export function toCsv(leads) {
-  const cols = ['ref', 'createdAt', 'name', 'phone', 'service', 'area', 'address', 'lat', 'lng', 'source', 'status', 'note']
+  const cols = [
+    'ref',
+    'createdAt',
+    'name',
+    'phone',
+    'service',
+    'area',
+    'address',
+    'lat',
+    'lng',
+    'source',
+    'status',
+    'note',
+  ]
   const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
   return [cols.join(','), ...leads.map((l) => cols.map((c) => esc(l[c])).join(','))].join('\n')
 }
 
 // UAE mobile numbers: 05X XXX XXXX, also accepted as +971 5X / 00971 5X.
 export function normalisePhone(input) {
-  const digits = String(input).replace(/\D/g, '').replace(/^(00971|971|0)(?=5\d{8}$)/, '')
+  const digits = String(input)
+    .replace(/\D/g, '')
+    .replace(/^(00971|971|0)(?=5\d{8}$)/, '')
   if (!/^5[024568]\d{7}$/.test(digits)) return null
   return `+971 ${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`
 }

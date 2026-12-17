@@ -4,7 +4,7 @@ import { site } from '../data/site'
 import { packages, packagesByCategory } from '../data/packages'
 import { Seo } from '../components/Shared'
 import useReveal from '../lib/useReveal'
-import { PackageCard, PackageEvery } from '../components/PackageShowcase'
+import { PackageCard, PackageEvery, PackageGift } from '../components/PackageShowcase'
 import '../styles/packages.css'
 
 /* Every care package (/packages), grouped by category, with a filter to
@@ -29,7 +29,7 @@ export default function Packages() {
   return (
     <div className="pka">
       <Seo
-        title={`Care packages in ${site.city}`}
+        title={`Care packages in ${site.region}`}
         description="Home care packages with starting prices: visits, care after a hospital stay, daily shifts and live-in care."
       />
 
@@ -46,6 +46,8 @@ export default function Packages() {
             includes and book it.
           </p>
         </header>
+
+        <PackageGift />
 
         {packagesByCategory.length > 1 && (
           <nav className="pka-filter" aria-label="Filter packages by category">

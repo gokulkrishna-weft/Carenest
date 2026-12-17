@@ -5,6 +5,7 @@ import { site, waLink } from '../data/site'
 import { commitments } from '../data/content'
 import { WhatsAppIcon } from '../components/Icon'
 import { Seo } from '../components/Shared'
+import Licence from '../components/Licence'
 import useReveal from '../lib/useReveal'
 import '../styles/about.css'
 
@@ -22,7 +23,7 @@ export default function About() {
     <>
       <Seo
         title="About Carenest"
-        description="Carenest is a home healthcare team in Dubai. Learn why we started, what we promise every family and how we choose the people we send."
+        description="Carenest Home Healthcare brings quality healthcare closer to patients across the UAE through professional, compassionate and personalised care at home."
       />
 
       {/* Opening: the heading held in the two-tone arc from the logo's hands,
@@ -44,12 +45,12 @@ export default function About() {
             </svg>
           </div>
           <p className="abx-hero-lede">
-            Carenest is a {site.city} team of nurses, doctors, therapists and care coordinators. We bring clinical care
-            to the people who need it, in the place they know best.
+            Carenest Home Healthcare is dedicated to bringing quality healthcare services closer to patients through
+            professional, compassionate and personalised care at home.
           </p>
           <ul className="abx-hero-facts">
             <li>
-              <b>Nursing, doctors, therapy and more</b>
+              <b>Blood tests, IV infusions, nursing and more</b>
               <Link to="/services">
                 See them all <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -66,22 +67,27 @@ export default function About() {
         </div>
       </section>
 
-      {/* Why we started: what we believe, then the short story */}
+      {/* What we believe: Carenest's own words */}
       <section className="section abx-why">
         <div className="wrap abx-why-grid">
-          <h2 data-reveal>Why we started Carenest</h2>
+          <h2 data-reveal>What we believe</h2>
           <div className="abx-why-copy" data-reveal-stagger>
             <p className="abx-why-big">
-              People recover better, and age better, in the place they know. Our job is to make that safe.
+              We believe that healthcare should be accessible, convenient and centred around individual needs.
             </p>
             <p>
-              Hospital stays are getting shorter and families are spread further apart. Carenest fills that gap with
-              clinical care that is organised, accountable and kind: a written plan, a named coordinator and staff we
-              would trust with our own parents.
+              Our approach combines clinical professionalism, patient safety and compassionate service to deliver
+              reliable healthcare beyond traditional medical settings.
+            </p>
+            <p>
+              From home blood sample collection and IV infusion services to comprehensive nursing and patient care,
+              Carenest aims to make quality healthcare more accessible, comfortable and dependable.
             </p>
           </div>
         </div>
       </section>
+
+      <Licence />
 
       {/* The promise, set like a signed letter */}
       <section className="section abx-promise">

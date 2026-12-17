@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { CircleAlert, LoaderCircle, LocateFixed, MapPin, MapPinned, Search, X } from 'lucide-react'
 import 'leaflet/dist/leaflet.css'
-import { currentPosition, DUBAI_CENTER, inDubai, reverseGeocode, searchPlaces } from '../lib/geo'
+import { currentPosition, inUAE, reverseGeocode, searchPlaces, UAE_CENTER } from '../lib/geo'
 
 /* ---------- Map with a draggable pin (Leaflet, loaded on demand) ---------- */
 function PinMap({ place, onPin }) {
@@ -42,7 +42,7 @@ function PinMap({ place, onPin }) {
       L.current = leaflet
       map.current = leaflet
         .map(box.current, { zoomControl: true, attributionControl: true, scrollWheelZoom: false })
-        .setView(place ? [place.lat, place.lng] : DUBAI_CENTER, place ? 16 : 11)
+        .setView(place ? [place.lat, place.lng] : UAE_CENTER, place ? 16 : 9)
       leaflet
         // Standard OpenStreetMap tiles. For production traffic, use a keyed tile provider.
         .tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -123,7 +123,11 @@ export default function LocationPicker({ name = 'area', label, error, onChange, 
     setOpen(false)
     setResults([])
     setShowMap(true)
-    setNotice(inDubai(p.lat, p.lng) ? '' : 'This looks outside Dubai. Send the enquiry anyway and we will confirm whether we can cover it.')
+    setNotice(
+      inUAE(p.lat, p.lng)
+        ? ''
+        : 'This looks outside the UAE. Send the enquiry anyway and we will confirm whether we can cover it.',
+    )
     onChange({ area: p.area, address: p.address, lat: p.lat, lng: p.lng })
     if (!fromPin) onBlur?.()
   }
@@ -134,7 +138,10 @@ export default function LocationPicker({ name = 'area', label, error, onChange, 
       choose(await reverseGeocode(lat, lng), { fromPin: true })
     } catch {
       const fallback = `${lat.toFixed(5)}, ${lng.toFixed(5)}`
-      choose({ title: 'Pinned location', detail: fallback, area: 'Pinned location', address: fallback, lat, lng }, { fromPin: true })
+      choose(
+        { title: 'Pinned location', detail: fallback, area: 'Pinned location', address: fallback, lat, lng },
+        { fromPin: true },
+      )
     } finally {
       setLocating(false)
     }
@@ -188,7 +195,11 @@ export default function LocationPicker({ name = 'area', label, error, onChange, 
       <div className="loc-label">
         <label htmlFor={`${uid}-input`}>{label}</label>
         <button type="button" className="loc-gps" onClick={useMyLocation} disabled={locating}>
-          {locating ? <LoaderCircle size={17} className="spin" aria-hidden="true" /> : <LocateFixed size={17} aria-hidden="true" />}
+          {locating ? (
+            <LoaderCircle size={17} className="spin" aria-hidden="true" />
+          ) : (
+            <LocateFixed size={17} aria-hidden="true" />
+          )}
           {locating ? 'Finding you' : 'Use my current location'}
         </button>
       </div>
@@ -252,7 +263,9 @@ export default function LocationPicker({ name = 'area', label, error, onChange, 
           </ul>
         )}
         {open && !searching && text.trim().length >= 3 && results.length === 0 && !place && (
-          <div className="loc-list loc-none">No matches in Dubai. Try a community name, such as Al Barsha.</div>
+          <div className="loc-list loc-none">
+            No matches in the UAE. Try a community or city name, such as Al Barsha or Al Majaz.
+          </div>
         )}
       </div>
 
@@ -279,7 +292,9 @@ export default function LocationPicker({ name = 'area', label, error, onChange, 
         <div className="loc-map">
           <PinMap place={place} onPin={pin} />
           <p className="loc-map-hint">
-            {place ? 'Drag the pin to your exact building if it is not quite right.' : 'Tap the map to drop a pin on your home.'}
+            {place
+              ? 'Drag the pin to your exact building if it is not quite right.'
+              : 'Tap the map to drop a pin on your home.'}
           </p>
         </div>
       )}

@@ -5,16 +5,26 @@
 
 const API = 'https://photon.komoot.io'
 
-// Dubai emirate, coastal and inland communities: minLon, minLat, maxLon, maxLat
-export const DUBAI_BBOX = [54.89, 24.74, 55.65, 25.36]
-export const DUBAI_CENTER = [25.15, 55.25]
+// The seven emirates: minLon, minLat, maxLon, maxLat
+export const UAE_BBOX = [51.5, 22.6, 56.4, 26.1]
+// The map opens over the northern emirates, where most people live
+export const UAE_CENTER = [25.0, 55.4]
 
-export const inDubai = (lat, lng) =>
-  lng >= DUBAI_BBOX[0] && lng <= DUBAI_BBOX[2] && lat >= DUBAI_BBOX[1] && lat <= DUBAI_BBOX[3]
+export const inUAE = (lat, lng) => lng >= UAE_BBOX[0] && lng <= UAE_BBOX[2] && lat >= UAE_BBOX[1] && lat <= UAE_BBOX[3]
 
 // Some OpenStreetMap entries only carry the Arabic name for the city.
 const AR = /[\u0600-\u06FF]/
-const en = (v) => (v && AR.test(v) ? (v.includes('دبي') ? 'Dubai' : '') : v)
+const EMIRATES = [
+  ['دبي', 'Dubai'],
+  ['أبوظبي', 'Abu Dhabi'],
+  ['أبو ظبي', 'Abu Dhabi'],
+  ['الشارقة', 'Sharjah'],
+  ['عجمان', 'Ajman'],
+  ['أم القيوين', 'Umm Al Quwain'],
+  ['رأس الخيمة', 'Ras Al Khaimah'],
+  ['الفجيرة', 'Fujairah'],
+]
+const en = (v) => (v && AR.test(v) ? (EMIRATES.find(([ar]) => v.includes(ar))?.[1] ?? '') : v)
 
 const unique = (parts) => parts.filter((p, i) => p && parts.indexOf(p) === i)
 
@@ -50,7 +60,7 @@ async function get(path, signal) {
 
 export function searchPlaces(query, signal) {
   const q = encodeURIComponent(query.trim())
-  return get(`/api/?q=${q}&limit=6&lang=en&bbox=${DUBAI_BBOX.join(',')}`, signal)
+  return get(`/api/?q=${q}&limit=6&lang=en&bbox=${UAE_BBOX.join(',')}`, signal)
 }
 
 export async function reverseGeocode(lat, lng, signal) {

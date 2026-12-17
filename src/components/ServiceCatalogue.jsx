@@ -12,37 +12,41 @@ import '../styles/services.css'
 /* For each service: a one-line description condensed from its own summary,
    and where the subject sits in the photograph so the square crop keeps them. */
 const CARD = {
+  'blood-sample-collection': {
+    line: 'Samples collected at home and taken to the laboratory.',
+    focus: '50% 40%',
+  },
+  'iv-infusion': {
+    line: 'Prescribed IV treatment, given and monitored by a nurse.',
+    focus: '55% 62%',
+  },
   'home-nursing': {
-    line: 'Injections, wound care, IV therapy and daily clinical care.',
+    line: 'Short-term, long-term and specialised nursing at home.',
     focus: '50% 20%',
   },
   'elder-care': {
-    line: 'Help with bathing, meals, mobility and company.',
+    line: 'Comfort, dignity and daily support for older people.',
     focus: '50% 34%',
   },
-  'doctor-home-visits': {
-    line: 'Consultations, reviews and prescriptions at your door.',
-    focus: '46% 50%',
+  'wound-care': {
+    line: 'Wound assessment, dressing changes and ongoing care.',
+    focus: '45% 55%',
   },
-  'physiotherapy-at-home': {
-    line: 'For stroke, joint replacement, pain and mobility.',
-    focus: '70% 50%',
-  },
-  'post-hospital-care': {
-    line: 'Nursing, physiotherapy and doctor reviews after discharge.',
+  'post-operative-care': {
+    line: 'Nursing support while you recover from surgery.',
     focus: '26% 50%',
   },
-  'palliative-care': {
-    line: 'Comfort-focused nursing and support in serious illness.',
+  'doctor-home-visits': {
+    line: 'Consultations and assessments by a doctor at home.',
+    focus: '46% 50%',
+  },
+  'chronic-disease-management': {
+    line: 'Regular monitoring and support for long-term conditions.',
     focus: '50% 18%',
   },
-  'lab-tests-at-home': {
-    line: 'Samples collected at home, reports sent to your phone.',
-    focus: '52% 50%',
-  },
-  'mother-and-newborn-care': {
-    line: 'Postnatal care for the first weeks with your baby.',
-    focus: '50% 46%',
+  'medication-administration': {
+    line: 'Medicines given as prescribed, by a qualified nurse.',
+    focus: '50% 25%',
   },
 }
 
@@ -153,7 +157,7 @@ export default function ServiceCatalogue() {
           </nav>
           <div className="sv-intro-row">
             <h1>Our services</h1>
-            <p>Nursing, doctor visits, therapy and everyday care at home, from one team in {site.city}.</p>
+            <p>Blood tests, IV infusions, nursing and doctor visits at home, all over {site.region}.</p>
           </div>
         </header>
 

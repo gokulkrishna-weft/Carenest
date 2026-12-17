@@ -72,6 +72,77 @@ const KEEPS = [
   },
 ]
 
+/* What to expect from a home visit, from booking to follow-up. The same for
+   every service: a blood test, an infusion, a doctor visit or nursing care.
+   Draft wording: confirm with Carenest before launch. */
+const EXPECT = [
+  {
+    when: 'Booking',
+    title: 'How appointments are arranged',
+    points: [
+      'Call, send a WhatsApp message or fill in the form, on any day.',
+      'A coordinator confirms the service, your address and a time that suits you.',
+      'We tell you what to have ready, such as a doctor’s prescription, or fasting before a blood test.',
+    ],
+  },
+  {
+    when: 'Before the visit',
+    title: 'Who is coming, and when',
+    points: [
+      'You receive the time and the name of the professional coming to you on WhatsApp.',
+      'Every professional holds a valid DHA licence and has been checked by our team.',
+      'They arrive in Carenest uniform, with everything the visit needs.',
+    ],
+  },
+  {
+    when: 'At the visit',
+    title: 'How care is given at home',
+    points: [
+      'Care follows your doctor’s prescription, a clinical assessment and our safety protocols.',
+      'Sterile, single-use equipment is used and disposed of safely.',
+      'The professional explains each step and answers your questions.',
+    ],
+  },
+  {
+    when: 'After the visit',
+    title: 'What happens next',
+    points: [
+      'Notes from the visit are recorded and shared with you, and with your doctor if you wish.',
+      'Samples go to the laboratory, and results are shared as soon as they are ready.',
+      'Your coordinator arranges any follow-up visits.',
+    ],
+  },
+]
+
+function Expect() {
+  return (
+    <section className="hw-expect" aria-labelledby="hw-expect-title">
+      <div className="wrap hw-expect-grid">
+        <div className="hw-expect-head" data-reveal>
+          <h2 id="hw-expect-title">What to expect when we come to your home</h2>
+          <p className="lede">
+            Every home visit follows the same careful routine, whether it is a blood test, an IV infusion, a doctor
+            visit or nursing care.
+          </p>
+        </div>
+        <ol className="hw-expect-list">
+          {EXPECT.map((e) => (
+            <li key={e.title} data-reveal>
+              <p className="hw-expect-when">{e.when}</p>
+              <h3>{e.title}</h3>
+              <ul>
+                {e.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
 /* What the family sees on their phone at each step. Sample messages only. */
 function Screen({ n }) {
   if (n === 1) {
@@ -283,7 +354,7 @@ export default function HowItWorks() {
     <>
       <Seo
         title="How Carenest works"
-        description="Getting care at home in Dubai takes four simple steps: contact us, we call you back, a nurse visits for free, and care starts."
+        description="How Carenest home healthcare works across the UAE: how appointments are arranged, what to expect at a home visit, and how our licensed professionals deliver care at home."
       />
 
       <section className="hw-top">
@@ -347,6 +418,8 @@ export default function HowItWorks() {
           </ul>
         </div>
       </section>
+
+      <Expect />
 
       <PhonePreview />
 

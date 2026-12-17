@@ -1,5 +1,6 @@
-// Placeholder business details. Replace with Carenest's confirmed
-// phone number, WhatsApp number, email, address and service areas.
+// Business details. The address, the service area (all of the UAE) and the
+// DHA licence are Carenest's own. The phone, WhatsApp and email are still
+// placeholders: replace them with Carenest's confirmed contacts.
 export const site = {
   name: 'Carenest',
   descriptor: 'Home Healthcare',
@@ -7,23 +8,19 @@ export const site = {
   phoneHref: 'tel:+971500000000',
   whatsapp: '971500000000',
   email: 'care@carenest.example',
+  // Where the office is (used by the home page banner)
   city: 'Dubai',
-  address: 'Carenest Home Healthcare, Dubai, United Arab Emirates',
+  // Where care is given
+  region: 'the UAE',
+  address: 'Unit 204, Almurr Saeed Ali Bin Helweh Alktebi Building, Hor Al Anz, Dubai, United Arab Emirates',
+  // The DHA facility licence number. Leave empty until Carenest confirms it;
+  // the licence section shows it as soon as it is filled in.
+  dhaLicence: '',
   hours: 'Care team on call 24 hours, every day',
   officeHours: 'Office open 8 am to 8 pm, Saturday to Thursday',
   callbackPromise: 'within 30 minutes',
-  areas: [
-    'Dubai Marina',
-    'Jumeirah',
-    'Downtown Dubai',
-    'Business Bay',
-    'Al Barsha',
-    'Jumeirah Village Circle',
-    'Arabian Ranches',
-    'Mirdif',
-    'Deira',
-    'Bur Dubai',
-  ],
+  // Care is given in every emirate
+  areas: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Umm Al Quwain', 'Ras Al Khaimah', 'Fujairah'],
 }
 
 export const waLink = (text = 'Hello Carenest, I would like to ask about care at home.') =>

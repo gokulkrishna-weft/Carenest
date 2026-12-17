@@ -110,8 +110,8 @@ function Footer() {
               <span>{site.name}</span>
             </Link>
             <p>
-              Nursing, doctor visits, physiotherapy and elder care, delivered at home across {site.city} by a verified
-              clinical team.
+              Blood tests, IV infusions, nursing and doctor visits, delivered at home all over {site.region} by licensed
+              healthcare professionals.
             </p>
           </div>
           <div className="footer-col">

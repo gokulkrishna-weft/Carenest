@@ -80,7 +80,7 @@ export function Resources() {
     <>
       <Seo
         title={active ? `${active}: articles for families` : 'Resources and blog for families caring at home'}
-        description="Practical articles from Carenest nurses on recovery after surgery, elder care, preventing falls and arranging home care in Dubai."
+        description="Practical articles from Carenest nurses on recovery after surgery, elder care, preventing falls and arranging home care in the UAE."
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 

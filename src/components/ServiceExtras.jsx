@@ -12,8 +12,8 @@ import { WhatsAppIcon } from './Icon'
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const WEEK = [
   { name: 'Nurse visit', time: '8:00', tone: 'violet', days: [0, 1, 2, 3, 4, 5, 6] },
-  { name: 'Physiotherapy', time: '16:00', tone: 'blue', days: [0, 2, 4] },
-  { name: 'Lab tests', time: '7:30', tone: 'sky', days: [0] },
+  { name: 'IV infusion', time: '16:00', tone: 'blue', days: [0, 2, 4] },
+  { name: 'Blood test', time: '7:30', tone: 'sky', days: [0] },
   { name: 'Doctor review', time: '11:00', tone: 'green', days: [4] },
 ]
 
@@ -24,8 +24,8 @@ export function OnePlan() {
         <div className="wk-copy">
           <h2>Need more than one service? We make it one plan.</h2>
           <p className="lede">
-            After a hospital stay a family might need a nurse every morning, physiotherapy three times a week and
-            a doctor on Friday. You should not have to juggle three providers to arrange that.
+            After a hospital stay a family might need a nurse every morning, an IV infusion three times a week and a
+            doctor on Friday. You should not have to juggle three providers to arrange that.
           </p>
           <ul className="wk-points">
             <li>
@@ -92,8 +92,7 @@ export function OnePlan() {
             </tbody>
           </table>
           <p className="wk-foot">
-            <WhatsAppIcon size={18} />
-            A short update on WhatsApp after every visit
+            <WhatsAppIcon size={18} />A short update on WhatsApp after every visit
           </p>
         </figure>
       </div>
@@ -108,11 +107,7 @@ export function TalkToUs() {
       <div className="wrap">
         <div className="talk">
           <div className="talk-photo">
-            <img
-              src={photo('doctor-portrait', 640, 760)}
-              alt="A Carenest doctor in a white coat"
-              loading="lazy"
-            />
+            <img src={photo('doctor-portrait', 640, 760)} alt="A Carenest doctor in a white coat" loading="lazy" />
           </div>
           <div className="talk-body">
             <h2>Not sure which service fits?</h2>

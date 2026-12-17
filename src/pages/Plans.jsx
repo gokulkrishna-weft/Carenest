@@ -53,7 +53,7 @@ function Dial({ slug }) {
 
 const ROWS = [
   ['Injections, dressings and vitals', [true, true, true]],
-  ['Doctor, physiotherapy and lab visits', [true, 'Add on', 'Add on']],
+  ['Doctor visits, blood tests and IV infusions', [true, 'Add on', 'Add on']],
   ['Personal care and mobility help', [false, true, true]],
   ['Meals and feeding support', [false, true, true]],
   ['Update on WhatsApp', ['After each visit', 'After each shift', 'After each shift']],
@@ -93,7 +93,7 @@ export default function Plans() {
     <>
       <Seo
         title="Care plans and offers"
-        description="Compare Carenest care plans in Dubai: visit care, shift care and 24-hour live-in care. Every plan starts with a free nurse assessment and a written quote."
+        description="Compare Carenest care plans across the UAE: visit care, shift care and 24-hour live-in care. Every plan starts with a free nurse assessment and a written quote."
       />
 
       <section className="pl-top">

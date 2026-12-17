@@ -4,7 +4,8 @@
 import { useEffect, useState } from 'react'
 import { defaultOffers } from '../data/offers'
 
-const KEY = 'carenest.offers.v1'
+// v2: the offer list was replaced after the client's feedback (December 2026)
+const KEY = 'carenest.offers.v2'
 const EVENT = 'carenest:offers'
 
 export function getOffers() {

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, ClipboardCheck, Clock, ReceiptText, Stethoscope } from 'lucide-react'
+import { ArrowRight, Check, ClipboardCheck, Clock, Gift, ReceiptText, Stethoscope } from 'lucide-react'
 import { featuredPackages, packages } from '../data/packages'
 import '../styles/packages.css'
 
@@ -58,6 +58,21 @@ export function PackageCard({ pack }) {
   )
 }
 
+/* Carenest's own offer, wherever packages are booked */
+export function PackageGift() {
+  return (
+    <aside className="pk-gift" aria-label="Offer">
+      <span className="pk-gift-icon" aria-hidden="true">
+        <Gift size={22} />
+      </span>
+      <p>
+        <b>A free lipid profile for someone you love.</b> Book a package for yourself, and a loved one gets a free lipid
+        profile, collected at home.
+      </p>
+    </aside>
+  )
+}
+
 /* What every package includes, under the cards */
 export function PackageEvery() {
   return (
@@ -89,6 +104,10 @@ export default function PackageShowcase() {
             {packages.length > featuredPackages.length ? `See all ${packages.length} packages` : 'See all packages'}
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
+        </div>
+
+        <div data-reveal>
+          <PackageGift />
         </div>
 
         <ul className="pk-grid" data-reveal-stagger>

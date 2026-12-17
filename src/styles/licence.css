@@ -1,0 +1,110 @@
+/* ================= The DHA licence (components/Licence.jsx) =================
+   A seal on the left, the statement on the right. Used on the home page and
+   the About page. */
+
+.lic {
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+  background: linear-gradient(180deg, var(--paper), var(--violet-50));
+}
+.lic-grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+@media (min-width: 760px) {
+  .lic-grid {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+}
+
+/* ---------- The seal ---------- */
+.lic-mark {
+  position: relative;
+  width: clamp(9.5rem, 18vw, 12rem);
+  aspect-ratio: 1;
+}
+.lic-seal {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.lic-seal-edge {
+  fill: #fff;
+  stroke: var(--violet-200);
+  stroke-width: 1.5;
+}
+.lic-seal-core {
+  fill: var(--violet-700);
+}
+.lic-seal-text {
+  fill: var(--violet-900);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.lic-shield {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: #fff;
+}
+/* The ring turns slowly, once, as the section arrives */
+@media (prefers-reduced-motion: no-preference) {
+  .lic-mark[data-in] .lic-seal-text {
+    animation: lic-turn 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+    transform-origin: 100px 100px;
+  }
+}
+@keyframes lic-turn {
+  from {
+    rotate: -60deg;
+    opacity: 0;
+  }
+}
+
+/* ---------- The statement ---------- */
+.lic-copy h2 {
+  max-width: 20ch;
+  font-size: var(--step-4);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.lic-points {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.lic-points li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: var(--step-0);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.lic-points li::before {
+  content: '';
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--violet-700);
+  box-shadow: 0 0 0 4px var(--violet-100);
+}
+.lic-number {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--violet-200);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+.lic-number b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--violet-950);
+}

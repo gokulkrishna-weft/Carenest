@@ -50,24 +50,24 @@ export const commitments = [
 export const testimonials = [
   {
     quote:
-      'After my father’s hip surgery we were anxious about bringing him home. The nurse was there before we arrived, and the physiotherapist had him walking with a frame in ten days.',
+      'After my father’s hip surgery we were anxious about bringing him home. The nurse was there before we arrived, and his wound healed without a single trip back to the hospital.',
     name: 'Family of a post-surgery patient',
     place: 'Dubai Marina',
-    service: 'Post-hospital care',
+    service: 'Post-operative care',
   },
   {
     quote:
       'My husband and I both work long hours, and my mother stays with us. I get a message after every shift. For the first time in two years I am not worrying through the workday.',
     name: 'Daughter of an elder care client',
     place: 'Mirdif',
-    service: 'Elder care',
+    service: 'Elderly care',
   },
   {
     quote:
       'They were honest about what they could and could not do, and the cost never changed from what was written down. That is why we stayed.',
     name: 'Family of a home nursing patient',
     place: 'Al Barsha',
-    service: 'Home nursing',
+    service: 'Home nursing care',
   },
 ]
 
@@ -78,7 +78,7 @@ export const faqs = [
   },
   {
     q: 'Which areas do you cover?',
-    a: 'We cover communities across Dubai, including Dubai Marina, Jumeirah, Downtown Dubai, Business Bay, Al Barsha, Jumeirah Village Circle, Arabian Ranches, Mirdif, Deira and Bur Dubai. If you are just outside these, ask us and we will check.',
+    a: 'We provide care at home all over the UAE: Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah. Tell us your area when you contact us and we will confirm the visit.',
   },
   {
     q: 'How are your nurses and caregivers checked?',
@@ -104,12 +104,12 @@ export const plans = [
     name: 'Visit care',
     fit: 'For a specific task or a regular check',
     hours: '1 to 2 hours per visit',
-    summary: 'A nurse, doctor, physiotherapist or lab technician comes for a scheduled visit.',
+    summary: 'A nurse, doctor or trained professional comes for a scheduled visit.',
     includes: [
+      'Blood sample collection',
+      'IV infusions on prescription',
       'Injections, dressings and vitals checks',
       'Doctor consultations',
-      'Physiotherapy sessions',
-      'Lab sample collection',
     ],
   },
   {
@@ -149,12 +149,8 @@ export const offers = [
     body: 'A senior nurse visits, assesses needs and writes the care plan before you commit to anything.',
   },
   {
-    title: 'Recovery bundle after surgery',
-    body: 'Nursing, physiotherapy and a doctor review combined in a 2 or 4 week plan at a bundled rate.',
-  },
-  {
-    title: 'Long-term care saving',
-    body: 'A lower monthly rate when you book shift or live-in care for three months or more.',
+    title: 'A free lipid profile for someone you love',
+    body: 'Book a care package for yourself, and a loved one gets a free lipid profile, collected at home.',
   },
 ]
 

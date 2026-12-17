@@ -27,7 +27,7 @@ export default function Contact() {
     <>
       <Seo
         title="Contact Carenest"
-        description="Request a callback from Carenest Home Healthcare in Dubai, chat with us on WhatsApp or call. A care coordinator usually responds within 30 minutes."
+        description="Request a callback from Carenest Home Healthcare anywhere in the UAE, chat with us on WhatsApp or call. A care coordinator usually responds within 30 minutes."
       />
 
       <section className="rq">
@@ -121,7 +121,7 @@ export default function Contact() {
       <section className="ct-where-section">
         <div className="wrap ct-where">
           <div className="ct-where-copy" data-reveal="left">
-            <h2>We come to you, across {site.city}</h2>
+            <h2>We come to you, all over {site.region}</h2>
           </div>
           <ul className="ct-areas" data-reveal-stagger>
             {site.areas.map((a) => (
