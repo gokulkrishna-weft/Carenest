@@ -143,17 +143,6 @@ export const plans = [
   },
 ]
 
-export const offers = [
-  {
-    title: 'First nurse assessment at no charge',
-    body: 'A senior nurse visits, assesses needs and writes the care plan before you commit to anything.',
-  },
-  {
-    title: 'A free lipid profile for someone you love',
-    body: 'Book a care package for yourself, and a loved one gets a free lipid profile, collected at home.',
-  },
-]
-
 export const posts = [
   {
     slug: 'bringing-a-parent-home-after-surgery',
@@ -196,8 +185,8 @@ export const posts = [
     category: 'Choosing care',
     minutes: 4,
     date: '2026-11-04',
-    photo: 'home-elder',
-    photoAt: '50% 32%',
+    photo: 'elder-care',
+    photoAt: '50% 30%',
     body: [
       { h: 'What a nurse does' },
       {
@@ -221,8 +210,8 @@ export const posts = [
     category: 'Elder care',
     minutes: 5,
     date: '2026-10-21',
-    photo: 'home-physio',
-    photoAt: '50% 38%',
+    photo: 'chronic-care',
+    photoAt: '50% 40%',
     body: [
       { h: 'Start with the bathroom' },
       {

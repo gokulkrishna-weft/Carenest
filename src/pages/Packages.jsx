@@ -7,8 +7,8 @@ import useReveal from '../lib/useReveal'
 import { PackageCard, PackageEvery, PackageGift } from '../components/PackageShowcase'
 import '../styles/packages.css'
 
-/* Every care package (/packages), grouped by category, with a filter to
-   show one category. Packages come from data/packages.js. */
+/* Every care plan (/care-plans), grouped by category, with a filter to
+   show one category. Plans come from data/packages.js. */
 
 const toKey = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
@@ -24,40 +24,43 @@ export default function Packages() {
     ? [active]
     : packages.length >= GROUP_FROM
       ? packagesByCategory
-      : [{ name: 'All packages', items: packages, hidden: true }]
+      : [{ name: 'All care plans', items: packages, hidden: true }]
 
   return (
     <div className="pka">
       <Seo
-        title={`Care packages in ${site.region}`}
-        description="Home care packages with starting prices: visits, care after a hospital stay, daily shifts and live-in care."
+        title={`Care plans in ${site.region}`}
+        description="Home care plans with starting prices: visits, care after a hospital stay, daily shifts and live-in care."
       />
 
       <div className="wrap">
-        <header className="pka-head">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            <span aria-current="page">Care packages</span>
-          </nav>
-          <h1>Care packages</h1>
-          <p>
-            {packages.length} packages, from a single visit to a caregiver who lives in. Choose one to see what it
-            includes and book it.
-          </p>
-        </header>
+        {/* The introduction and the offer share one row, so the plans start high on the screen */}
+        <div className="pka-top">
+          <header className="pka-head">
+            <nav className="crumbs" aria-label="Breadcrumb">
+              <Link to="/">Home</Link>
+              <ChevronRight size={14} aria-hidden="true" />
+              <span aria-current="page">Care plans</span>
+            </nav>
+            <h1>Care plans</h1>
+            <p>
+              {packages.length} plans, from a single visit to a caregiver who lives in. Choose one to see what it
+              includes and book it.
+            </p>
+          </header>
+          <PackageGift />
+        </div>
 
-        <PackageGift />
-
-        {packagesByCategory.length > 1 && (
-          <nav className="pka-filter" aria-label="Filter packages by category">
-            <Link to="/packages" aria-current={active ? undefined : 'page'}>
+        {/* With only a few plans they are all on screen already, so there is nothing to filter */}
+        {(active || packages.length >= GROUP_FROM) && (
+          <nav className="pka-filter" aria-label="Filter plans by category">
+            <Link to="/care-plans" aria-current={active ? undefined : 'page'}>
               All <span>{packages.length}</span>
             </Link>
             {packagesByCategory.map((c) => (
               <Link
                 key={c.name}
-                to={`/packages?category=${toKey(c.name)}`}
+                to={`/care-plans?category=${toKey(c.name)}`}
                 aria-current={active === c ? 'page' : undefined}
               >
                 {c.name} <span>{c.items.length}</span>

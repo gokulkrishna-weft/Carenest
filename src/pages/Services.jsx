@@ -31,7 +31,7 @@ const FACT_ICONS = [BadgeCheck, ClipboardCheck, ReceiptText]
 // Where each photo is cropped in the tall left-hand panel
 const PHOTO_AT = {
   'lab-tubes': '50% 50%',
-  'nurse-iv': '50% 30%',
+  'iv-drip': '50% 30%',
   medication: '52% 45%',
 }
 
@@ -45,7 +45,7 @@ export function ServiceDetail() {
 }
 
 /* One service (/services/:slug). Every service uses this one template, filled
-   from data/services.js, laid out like a care package page: the service photo
+   from data/services.js, laid out like a care plan page: the service photo
    with its name, the client's description and three reassurances on the left
    (it stays put while you scroll), the booking form on the right. What is
    included, how it works, who it helps, questions and other services follow. */

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { CheckCheck, CircleAlert, Copy, Gift, LoaderCircle, Lock, X } from 'lucide-react'
 import { inSentence, services } from '../data/services'
 import { site, waLink } from '../data/site'
-import { addLead, normalisePhone } from '../lib/leads'
+import { addLead, normalisePhone, PHONE_ERROR } from '../lib/leads'
 import { WhatsAppIcon } from './Icon'
 import LocationPicker from './LocationPicker'
 
@@ -12,7 +12,7 @@ const TIMES = ['Morning, 8 am to 12 pm', 'Afternoon, 12 to 4 pm', 'Evening, 4 to
 
 const validators = {
   name: (v) => (v.trim().length < 2 ? 'Enter your name so we know who to ask for.' : ''),
-  phone: (v) => (normalisePhone(v) ? '' : 'Enter a UAE mobile number, for example 050 123 4567.'),
+  phone: (v) => (normalisePhone(v) ? '' : PHONE_ERROR),
   service: (v) => (v ? '' : 'Choose the service you are asking about.'),
   area: (v) => (v.trim() ? '' : 'Search for your area, or use your current location, so we can check we cover it.'),
 }
@@ -251,7 +251,7 @@ export default function EnquiryForm({
         {field('name', 'Your name', <input type="text" autoComplete="name" {...common('name')} />)}
         {field(
           'phone',
-          'Mobile number',
+          'Phone number',
           <input type="tel" inputMode="tel" autoComplete="tel" placeholder="050 123 4567" {...common('phone')} />,
           'We send your reference number to this number on WhatsApp.',
         )}

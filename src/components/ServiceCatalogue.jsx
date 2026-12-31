@@ -18,7 +18,7 @@ const CARD = {
   },
   'iv-infusion': {
     line: 'Prescribed IV treatment, given and monitored by a nurse.',
-    focus: '55% 62%',
+    focus: '50% 25%',
   },
   'home-nursing': {
     line: 'Short-term, long-term and specialised nursing at home.',

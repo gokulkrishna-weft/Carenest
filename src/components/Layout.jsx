@@ -137,7 +137,7 @@ function Footer() {
                 <Link to="/how-it-works">How it works</Link>
               </li>
               <li>
-                <Link to="/care-plans">Care plans and offers</Link>
+                <Link to="/care-plans">Care plans</Link>
               </li>
               <li>
                 <Link to="/resources">Resources</Link>

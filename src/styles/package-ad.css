@@ -211,7 +211,10 @@
   border-radius: var(--r-pill);
   background: #fff;
   font: 600 1rem/1 var(--font-display);
-  color: var(--pk-b);
+  /* A fixed colour on its own layer. Taking it from the strip's fading colour
+     redrew the label all through the fade, and it could blank out meanwhile. */
+  color: var(--violet-950);
+  will-change: transform;
   text-decoration: none;
   white-space: nowrap;
   transition:

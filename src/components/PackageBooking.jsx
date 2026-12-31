@@ -3,11 +3,11 @@ import { CalendarDays, CheckCheck, CircleAlert, Copy, Gift, LoaderCircle, Lock, 
 import { site, waLink } from '../data/site'
 import { formatPrice } from '../data/packages'
 import { inSentence } from '../data/services'
-import { addLead, normalisePhone } from '../lib/leads'
+import { addLead, normalisePhone, PHONE_ERROR } from '../lib/leads'
 import { WhatsAppIcon } from './Icon'
 import LocationPicker from './LocationPicker'
 
-/* The booking form on a care package page (pages/Package.jsx) and on a
+/* The booking form on a care plan page (pages/Package.jsx) and on a
    service page (pages/Services.jsx): the right half of the page, beside the
    photo. Pass `pack` for a package, or `service` (and any live `offer`) for a
    service. Saved to the same lead list as every other enquiry. */
@@ -34,7 +34,7 @@ const nextDays = () => {
 
 const validators = {
   name: (v) => (v.trim().length < 2 ? 'Enter your name so we know who to ask for.' : ''),
-  phone: (v) => (normalisePhone(v) ? '' : 'Enter a UAE mobile number, for example 050 123 4567.'),
+  phone: (v) => (normalisePhone(v) ? '' : PHONE_ERROR),
   area: (v) => (v.trim() ? '' : 'Search for your area, or use your current location, so we can check we cover it.'),
 }
 
@@ -59,7 +59,7 @@ export default function PackageBooking({ pack, service, offer = null }) {
   const name = service ? inSentence(service.name) : pack.name.toLowerCase()
   // A single appointment (a blood test, a doctor visit) or care that begins with a free nurse visit
   const visit = service?.booking === 'visit'
-  const askAbout = service ? name : `the ${name} package`
+  const askAbout = service ? name : `the ${name} plan`
 
   useEffect(() => {
     if (state === 'done') {
@@ -93,14 +93,14 @@ export default function PackageBooking({ pack, service, offer = null }) {
       const saved = addLead({
         name: values.name.trim(),
         phone: normalisePhone(values.phone),
-        service: service ? service.name : pack.service || `${pack.name} package`,
+        service: service ? service.name : pack.service || `${pack.name} plan`,
         area: values.area.trim(),
         address: loc.address.trim(),
         lat: loc.lat,
         lng: loc.lng,
         offer: claim ? claim.title : '',
         note: [
-          pack && `Package: ${pack.name} (from ${price} ${pack.price.per})`,
+          pack && `Care plan: ${pack.name} (from ${price} ${pack.price.per})`,
           values.care && `Type of care: ${values.care}`,
           values.date &&
             `Preferred start: ${longDay(values.date)}${values.time ? `, ${values.time.toLowerCase()}` : ''}`,
@@ -306,7 +306,7 @@ export default function PackageBooking({ pack, service, offer = null }) {
           {err('name')}
         </div>
         <div className={`field${errors.phone ? ' has-error' : ''}`}>
-          <label htmlFor={`${uid}-phone`}>Mobile number</label>
+          <label htmlFor={`${uid}-phone`}>Phone number</label>
           <input type="tel" inputMode="tel" autoComplete="tel" placeholder="050 123 4567" {...text('phone')} />
           {err('phone')}
         </div>

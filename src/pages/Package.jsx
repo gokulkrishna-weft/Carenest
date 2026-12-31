@@ -8,10 +8,10 @@ import PackageBooking from '../components/PackageBooking'
 import { PackageCard, PackageGift } from '../components/PackageShowcase'
 import '../styles/package-page.css'
 
-/* One care package (/packages/:slug). Every package uses this one template,
+/* One care plan (/care-plans/:slug). Every plan uses this one template,
    filled from data/packages.js. The first screen is split in two: the
-   package's photo with its name, price and inclusions on the left, and the
-   booking form on the right. Details and other packages follow. */
+   plan's photo with its name, price and inclusions on the left, and the
+   booking form on the right. Details and other plans follow. */
 
 const STEPS = [
   { title: 'A coordinator calls you', text: `Usually ${site.callbackPromise}, to understand what is needed.` },
@@ -22,7 +22,7 @@ const STEPS = [
 export default function PackageDetail() {
   const { slug } = useParams()
   const pack = getPackage(slug)
-  if (!pack) return <Navigate to="/packages" replace />
+  if (!pack) return <Navigate to="/care-plans" replace />
   return <PackagePage key={pack.slug} pack={pack} />
 }
 
@@ -43,7 +43,7 @@ function PackagePage({ pack }) {
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link to="/">Home</Link>
               <ChevronRight size={14} aria-hidden="true" />
-              <Link to="/packages">Care packages</Link>
+              <Link to="/care-plans">Care plans</Link>
               <ChevronRight size={14} aria-hidden="true" />
               <span aria-current="page">{pack.name}</span>
             </nav>
@@ -132,9 +132,9 @@ function PackagePage({ pack }) {
         <section className="px-others" aria-labelledby="px-others-title">
           <div className="wrap">
             <div className="px-others-head">
-              <h2 id="px-others-title">Other packages</h2>
-              <Link className="px-all" to="/packages">
-                See all {packages.length} packages
+              <h2 id="px-others-title">Other care plans</h2>
+              <Link className="px-all" to="/care-plans">
+                See all {packages.length} care plans
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
             </div>

@@ -1,18 +1,18 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, ClipboardCheck, Clock, Gift, ReceiptText, Stethoscope } from 'lucide-react'
+import { ArrowRight, Check, ClipboardCheck, Clock, ReceiptText, Stethoscope } from 'lucide-react'
 import { featuredPackages, packages } from '../data/packages'
 import { photo } from '../data/site'
 import '../styles/packages.css'
 
-/* The care packages, advertised on the home page straight after the hero:
-   the four featured ones, and a link to all of them (/packages). Each card
-   opens that package's booking page (/packages/:slug). Data lives in
+/* The care plans, advertised on the home page straight after the hero:
+   the four featured ones, and a link to all of them (/care-plans). Each card
+   opens that plan's booking page (/care-plans/:slug). Data lives in
    data/packages.js. */
 
 // What comes with every package (the same promises as data/content.js)
 const EVERY = [
   { icon: Stethoscope, text: 'A free nurse visit first' },
-  { icon: ClipboardCheck, text: 'A written care plan' },
+  { icon: ClipboardCheck, text: 'A plan written by a nurse' },
   { icon: ReceiptText, text: 'Costs agreed in writing before care starts' },
 ]
 
@@ -49,8 +49,8 @@ export function PackageCard({ pack }) {
         ))}
       </ul>
       <div className="pk-foot">
-        <Link className="btn pk-btn" to={`/packages/${pack.slug}`}>
-          View package
+        <Link className="btn pk-btn" to={`/care-plans/${pack.slug}`}>
+          View plan
           <span className="sr-only">: {pack.name.toLowerCase()}</span>
           <ArrowRight size={18} aria-hidden="true" />
         </Link>
@@ -63,14 +63,13 @@ export function PackageCard({ pack }) {
 export function PackageGift() {
   return (
     <aside className="pk-gift" aria-label="Offer">
-      <span className="pk-gift-icon" aria-hidden="true">
-        <Gift size={22} />
-      </span>
+      <div className="pk-gift-photo">
+        <img src={photo('lab-tubes')} alt="" loading="lazy" />
+      </div>
       <div className="pk-gift-text">
         <b>A free lipid profile for someone you love</b>
-        <p>Book a package for yourself, and a loved one gets a free lipid profile, collected at home.</p>
+        <p>Book a care plan for yourself, and a loved one gets a free lipid profile, collected at home.</p>
       </div>
-      <img className="pk-gift-photo" src={photo('lab-tubes')} alt="" loading="lazy" />
     </aside>
   )
 }
@@ -79,7 +78,7 @@ export function PackageGift() {
 export function PackageEvery() {
   return (
     <ul className="pk-every">
-      <li className="pk-every-title">Every package includes</li>
+      <li className="pk-every-title">Every plan includes</li>
       {EVERY.map(({ icon: Ico, text }) => (
         <li key={text}>
           <Ico size={18} aria-hidden="true" />
@@ -96,14 +95,14 @@ export default function PackageShowcase() {
       <div className="wrap">
         <div className="pk-head" data-reveal>
           <div>
-            <h2 id="pk-title">Care packages for every family</h2>
+            <h2 id="pk-title">Care plans for every family</h2>
             <p>
-              From a single visit to a caregiver who lives in. Every package starts with a free nurse visit and a
-              written plan.
+              From a single visit to a caregiver who lives in. Every plan starts with a free nurse visit and a written
+              quote.
             </p>
           </div>
-          <Link className="pk-all" to="/packages">
-            {packages.length > featuredPackages.length ? `See all ${packages.length} packages` : 'See all packages'}
+          <Link className="pk-all" to="/care-plans">
+            {packages.length > featuredPackages.length ? `See all ${packages.length} care plans` : 'See all care plans'}
             <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>

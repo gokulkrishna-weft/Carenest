@@ -1,8 +1,8 @@
 import { plans } from './content'
 
-/* Care packages. To add one, add an entry to PACKAGES below: it gets its
-   own page at /packages/<slug>, a card on /packages, a place in the
-   "Change package" menu and, if `featured`, a card on the home page.
+/* Care plans (called packages in the code). To add one, add an entry to PACKAGES below: it gets its
+   own page at /care-plans/<slug>, a card on /care-plans and, if
+   `featured`, a card on the home page.
 
    Each package needs:
      slug       the web address, lower case with dashes ("knee-recovery")
@@ -20,8 +20,8 @@ import { plans } from './content'
      photoAt    which part of the photo to keep in view ("70% center"), optional
      whoFor     who the package suits, a short list
 
-   Visit, shift and live-in care take their wording from `plans` (the Care
-   plans page), so the two pages never disagree. */
+   Visit, shift and live-in care take their wording from `plans` in
+   data/content.js. */
 
 export const CATEGORIES = ['Visits', 'After hospital', 'Ongoing care']
 

@@ -21,9 +21,9 @@ const SLIDES = [
     text: 'Registered nurses, doctors, physiotherapists and caregivers at your door.',
     cta: 'Request a callback',
     to: '',
-    img: 'nurse-hijab',
-    at: '50% 18%',
-    alt: 'A nurse in a white hijab and blue uniform holding out a stethoscope',
+    img: 'nurse-portrait',
+    at: '50% 22%',
+    alt: 'A smiling nurse in a red hijab and blue scrubs with a stethoscope',
     tag: {
       icon: 'BadgeCheck',
       title: 'Licensed nurses and doctors',
@@ -32,33 +32,33 @@ const SLIDES = [
     },
   },
   {
+    title: 'IV infusions given safely in the comfort of your home.',
+    text: 'Prescribed IV treatment, given by a qualified nurse who checks you first and stays to monitor you until it is finished.',
+    cta: 'Book an IV infusion',
+    to: '/services/iv-infusion#enquire',
+    img: 'iv-drip',
+    at: '50% 18%',
+    alt: 'Two IV infusion bags hanging from a drip stand',
+    tag: {
+      icon: 'Droplet',
+      title: 'IV infusions at home',
+      text: 'On prescription, with monitoring',
+      to: '/services/iv-infusion',
+    },
+  },
+  {
     title: 'Blood tests taken at home, at a time that suits you.',
     text: 'A trained professional collects the sample at home, and we take it to the laboratory and share your results.',
     cta: 'Book a blood test',
     to: '/services/blood-sample-collection#enquire',
-    img: 'home-elder',
-    at: '38% 50%',
-    alt: 'A Carenest nurse checking the blood pressure of an older woman at home',
+    img: 'lab-tubes',
+    at: '50% 50%',
+    alt: 'Labelled blood sample tubes in a rack, ready for the laboratory',
     tag: {
       icon: 'TestTubeDiagonal',
       title: 'Home blood tests',
       text: 'Collected at home, results shared',
       to: '/services/blood-sample-collection',
-    },
-  },
-  {
-    title: 'Nursing care at home, by day or through the night.',
-    text: 'Registered nurses for injections, dressings, care after surgery and long-term conditions, for an hour or around the clock.',
-    cta: 'Book nursing care',
-    to: '/services/home-nursing#enquire',
-    img: 'nurse-portrait',
-    at: '50% 20%',
-    alt: 'A smiling nurse in a red hijab and blue scrubs with a stethoscope',
-    tag: {
-      icon: 'Syringe',
-      title: 'Home nursing care',
-      text: 'Short or long term, day or night',
-      to: '/services/home-nursing',
     },
   },
   {
@@ -229,7 +229,7 @@ function Hero() {
       the page, in Carenest's own order. Where each photograph's subject sits: */
 const RAIL_FOCUS = {
   'blood-sample-collection': '50% 45%',
-  'iv-infusion': '40% 60%',
+  'iv-infusion': '50% 25%',
   'home-nursing': '50% 25%',
   'elder-care': '62% 50%',
   'wound-care': '45% 55%',
@@ -434,6 +434,20 @@ function Journey() {
   )
 }
 
+// Some of the Dubai communities we visit most, spread across the city
+const DUBAI_AREAS = [
+  'Dubai Marina',
+  'Downtown Dubai',
+  'Palm Jumeirah',
+  'Jumeirah',
+  'Business Bay',
+  'Al Barsha',
+  'Deira',
+  'Mirdif',
+  'Arabian Ranches',
+  'Jumeirah Village Circle',
+]
+
 function Areas() {
   return (
     <section className="hm-areas" aria-labelledby="hm-areas-title">
@@ -445,9 +459,9 @@ function Areas() {
           loading="lazy"
         />
         <div className="wrap hm-areas-inner" data-reveal-stagger>
-          <h2 id="hm-areas-title">We come to you, all over {site.region}</h2>
+          <h2 id="hm-areas-title">We come to you, all over Dubai</h2>
           <ul className="hm-areas-list">
-            {site.areas.map((a) => (
+            {DUBAI_AREAS.map((a) => (
               <li key={a}>{a}</li>
             ))}
           </ul>

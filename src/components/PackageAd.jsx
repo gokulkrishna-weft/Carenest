@@ -6,7 +6,7 @@ import '../styles/package-ad.css'
 
 const EVERY = 4500 // ms each package stays on show
 
-/* An advertisement for the care packages, in the same family as the offer
+/* An advertisement for the care plans, in the same family as the offer
    banners: a coloured strip with the price as the hook, the package beside it,
    a fanned stack of package photos, one button, and a next arrow. It sits in
    the page (never over it), springs in when scrolled to, moves on by itself
@@ -51,7 +51,7 @@ export default function PackageAd() {
   const timing = shown && !still && count > 1
 
   return (
-    <section className="pk-pop" aria-label="Care packages">
+    <section className="pk-pop" aria-label="Care plans">
       <div className="wrap">
         <div
           ref={box}
@@ -104,8 +104,8 @@ export default function PackageAd() {
           </div>
 
           <div className="pk-pop-act">
-            <Link className="pk-pop-view" to={`/packages/${pack.slug}`}>
-              View package<span className="sr-only">: {pack.name}</span>
+            <Link className="pk-pop-view" to={`/care-plans/${pack.slug}`} aria-label={`View plan: ${pack.name}`}>
+              View plan
             </Link>
             {count > 1 && (
               <div className="pk-pop-dots">
@@ -128,7 +128,7 @@ export default function PackageAd() {
                 type="button"
                 className="pk-pop-next"
                 onClick={() => setNow((n) => (n + 1) % count)}
-                aria-label="Next package"
+                aria-label="Next plan"
               >
                 <ChevronRight size={22} aria-hidden="true" />
               </button>

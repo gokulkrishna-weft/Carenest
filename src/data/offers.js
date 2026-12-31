@@ -12,7 +12,7 @@ export const defaultOffers = [
     // Carenest's own offer
     id: 'lipid-for-family',
     title: 'A free lipid profile for someone you love',
-    text: 'Book a care package for yourself, and a loved one gets a free lipid profile, collected at home.',
+    text: 'Book a care plan for yourself, and a loved one gets a free lipid profile, collected at home.',
     highlight: 'Free',
     highlightNote: 'lipid profile for family',
     service: '',
@@ -30,7 +30,6 @@ export const defaultOffers = [
     highlight: 'Free',
     highlightNote: 'assessment visit',
     service: '',
-    image: 'nurse-hijab',
     theme: 'violet',
     starts: '2026-12-01',
     ends: '',

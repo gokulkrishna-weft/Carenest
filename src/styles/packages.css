@@ -320,91 +320,67 @@
 }
 /* The family offer: a free lipid profile for a loved one */
 /* The gift offer: a dark band with the sample tubes fading in on the right */
+/* A gift voucher: the photo is the stub, torn off along the dotted line */
 .pk-gift {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  gap: clamp(0.9rem, 2vw, 1.25rem);
-  margin-block: 0 clamp(1.25rem, 2.5vw, 1.75rem);
-  padding: clamp(1rem, 2.2vw, 1.35rem) clamp(1.1rem, 3vw, 1.75rem);
+  --stub: clamp(104px, 28%, 190px);
+  --notch: 9px;
+  display: grid;
+  grid-template-columns: var(--stub) minmax(0, 1fr);
   overflow: hidden;
   border-radius: var(--r-md);
-  background: linear-gradient(100deg, var(--violet-950) 0%, var(--violet-900) 55%, var(--violet-700) 100%);
-  color: #fff;
+  background: #ffedd2;
+  color: var(--violet-950);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at var(--stub) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at var(--stub) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+}
+.pk-gift-photo {
+  position: relative;
+}
+.pk-gift-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 .pk-gift-text {
-  max-width: 40rem;
+  position: relative;
+  padding: 1.25rem clamp(1.1rem, 2.4vw, 1.75rem);
+}
+.pk-gift-text::before {
+  content: '';
+  position: absolute;
+  inset: 14px auto 14px -1px;
+  border-left: 2px dashed rgba(29, 13, 64, 0.28);
 }
 .pk-gift b {
   display: block;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(1.05rem, 0.95rem + 0.45vw, 1.3rem);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.4375rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 .pk-gift p {
-  margin-top: 0.2rem;
+  margin-top: 0.4rem;
   font-size: 0.9375rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
+  color: #4d3d63;
+  text-wrap: pretty;
 }
-.pk-gift-icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #ffc677;
-  color: var(--violet-950);
-  box-shadow: 0 0 0 6px rgba(255, 198, 119, 0.16);
+/* On /care-plans the introduction beside it is balanced to match */
+.pka-head p {
+  text-wrap: balance;
 }
-.pk-gift-photo {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 0;
-  width: min(40%, 440px);
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 22%;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 65%);
-  mask-image: linear-gradient(to right, transparent, #000 65%);
-}
-/* Keeps the bright laboratory background from washing out the right edge */
-.pk-gift::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(to right, transparent 60%, rgba(29, 13, 64, 0.5));
-  pointer-events: none;
-}
-@media (min-width: 760px) {
-  .pk-gift-text {
-    max-width: min(40rem, 62%);
-  }
-}
-@media (max-width: 759px) {
-  .pk-gift {
-    align-items: flex-start;
-  }
-  .pk-gift-photo {
-    display: none;
-  }
-}
-/* On /packages it sits under the page introduction */
-.pka .pk-gift {
-  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
-}
-/* On the package page it sits above what is included */
+/* On a plan's own page it sits above what is included */
 .px-gift {
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
-}
-.px-gift .pk-gift {
-  margin: 0;
 }
 
 .pk-note {
@@ -413,24 +389,33 @@
   color: var(--ink-3);
 }
 
-/* ---------- All packages (/packages, pages/Packages.jsx) ---------- */
+/* ---------- All care plans (/care-plans, pages/Packages.jsx) ---------- */
 .pka {
   padding-bottom: clamp(4rem, 8vw, 6.5rem);
 }
-.pka-head {
-  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+.pka-top {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+}
+@media (min-width: 960px) {
+  .pka-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+    gap: 3rem;
+    align-items: end;
+  }
 }
 .pka-head h1 {
-  margin-top: clamp(1.25rem, 3vw, 2rem);
-  font-size: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+  margin-top: 0.75rem;
+  font-size: clamp(2.125rem, 1.6rem + 1.9vw, 3rem);
   line-height: 1.02;
   letter-spacing: -0.04em;
   color: var(--violet-950);
 }
 .pka-head p {
-  max-width: 44ch;
-  margin-top: 0.75rem;
-  font-size: var(--step-1);
+  max-width: 48ch;
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -442,7 +427,7 @@
   top: var(--header-h);
   display: flex;
   gap: 0.5rem;
-  margin: clamp(1.75rem, 4vw, 2.5rem) calc(var(--gutter) * -1) 0;
+  margin: 0.75rem calc(var(--gutter) * -1) -0.75rem;
   padding: 0.75rem var(--gutter);
   overflow-x: auto;
   scrollbar-width: none;
@@ -491,7 +476,7 @@
 }
 
 .pka-group {
-  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  margin-top: clamp(1.25rem, 2.2vw, 1.75rem);
   scroll-margin-top: calc(var(--header-h) + 5rem);
 }
 .pka-group h2 {

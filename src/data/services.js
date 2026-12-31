@@ -115,8 +115,8 @@ export const services = [
     category: 'tests',
     name: 'IV infusion services',
     icon: 'Droplet',
-    photo: 'nurse-iv',
-    alt: 'A nurse in a hijab and face mask checking an IV infusion bag',
+    photo: 'iv-drip',
+    alt: 'Two IV infusion bags hanging from a drip stand',
     short:
       'Professionally administered intravenous infusion services at home, following appropriate medical prescriptions, clinical assessments and safety protocols.',
     highlights: [

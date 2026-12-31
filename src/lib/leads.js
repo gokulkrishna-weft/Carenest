@@ -169,11 +169,24 @@ export function toCsv(leads) {
   return [cols.join(','), ...leads.map((l) => cols.map((c) => esc(l[c])).join(','))].join('\n')
 }
 
-// UAE mobile numbers: 05X XXX XXXX, also accepted as +971 5X / 00971 5X.
+export const PHONE_ERROR = 'Enter a phone number. If it is not a UAE number, start with the country code, like +44.'
+
+// Accepts UAE mobiles (050 123 4567) and landlines (04 123 4567), with or
+// without +971, and numbers from any other country with their country code
+// (+44, 0044 or 44). Returns the number tidied up, or null if it is not one.
 export function normalisePhone(input) {
-  const digits = String(input)
-    .replace(/\D/g, '')
-    .replace(/^(00971|971|0)(?=5\d{8}$)/, '')
-  if (!/^5[024568]\d{7}$/.test(digits)) return null
-  return `+971 ${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`
+  // "+44 (0)7700" means the 0 is left out when calling from abroad
+  const text = String(input).trim().replace(/\(0\)/g, ' ')
+  const digits = text.replace(/\D/g, '')
+
+  const uae = digits.replace(/^(00971|971)?0?/, '')
+  if (/^5\d{8}$/.test(uae)) return `+971 ${uae.slice(0, 2)} ${uae.slice(2, 5)} ${uae.slice(5)}`
+  if (/^[234679]\d{7}$/.test(uae)) return `+971 ${uae[0]} ${uae.slice(1, 4)} ${uae.slice(4)}`
+
+  const abroad = digits.replace(/^00/, '')
+  if (/^(0|971)/.test(abroad)) return null
+  // 8 to 15 digits worldwide. Without a + or 00, a short number is probably missing its country code.
+  const coded = text.startsWith('+') || digits.startsWith('00')
+  if (abroad.length < (coded ? 8 : 11) || abroad.length > 15) return null
+  return `+${text.replace(/\D+/g, ' ').trim().replace(/^00 ?/, '')}`
 }
